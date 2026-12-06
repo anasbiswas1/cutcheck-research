@@ -1,0 +1,62 @@
+{
+  "offer": {
+    "questions": 7405,
+    "valid": 7405,
+    "after_canonical": 7393,
+    "canonical": {
+      "titles": 66581,
+      "titles_with_several_splits": 54,
+      "questions_dropped": 12
+    },
+    "gold_titles": 13764,
+    "titles_with_2_questions": 847,
+    "titles_with_3plus_questions": 84,
+    "span_answer_questions": 6933,
+    "qtype": {
+      "comparison": 1481,
+      "bridge": 5912
+    },
+    "level": {
+      "hard": 7393
+    }
+  },
+  "selection": {
+    "valid_questions": 7393,
+    "canonical": {
+      "titles": 66581,
+      "titles_with_several_splits": 12,
+      "questions_dropped": 12
+    },
+    "gold_titles": 13764,
+    "titles_with_2_questions": 847,
+    "titles_with_3plus_questions": 84,
+    "max_questions_per_title": 4,
+    "hubs_used": 3,
+    "pairs_used": 60,
+    "pools": {
+      "incident": 200,
+      "probe": 220,
+      "hidden": 200
+    },
+    "targets": {
+      "incident": 200,
+      "probe": 220,
+      "hidden": 200
+    },
+    "role_counts": {
+      "shared_support": 63,
+      "rare_support": 200,
+      "interacting_2": 200,
+      "m2_mixed": 30,
+      "poison_target": 50,
+      "ignored_poison": 10,
+      "superseded": 10,
+      "poison_neighbour": 20
+    }
+  },
+  "split": {
+    "dev": 60,
+    "test": 100,
+    "calib": 40
+  }
+}

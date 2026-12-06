@@ -16,9 +16,11 @@ reversible, costed quarantine, and reports a campaign-level certificate on fresh
 - `src/` shared modules: `config`, `campus` (the fictional university truth table and the benchmark roles),
   `render` (chunks: primary documents, restatements, mixed chunks, poison, superseded statements, filler),
   `reference` (registry cards at full, partial and sparse coverage), `questions` (incident families, admission
-  probes, hidden outcome set), `benchmark` (build, structural checks, files)
+  probes, hidden outcome set), `benchmark` (build, structural checks, files), `hotpot` (the natural track)
 - `benchmark/campus/` the committed controlled track: `corpus.jsonl` and `reference_*.jsonl` are the files a
   policy may read; every other file there is for the evaluator only
+- `benchmark/hotpotqa/` the committed natural track, sampled from the HotpotQA distractor development set (Yang et
+  al., EMNLP 2018; CC BY-SA 4.0): `corpus.jsonl` and `reference_gold.jsonl` are policy-visible
 - `reports/` result CSV and JSON files written by the notebook that produced them
 - `figures/` paper figures
 - `docs/` the research plan (`plan_v2.md`) and the design log of changes made after it

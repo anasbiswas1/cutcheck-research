@@ -1,0 +1,50 @@
+{
+ "world_version": "1",
+ "seed": 20261205,
+ "source": "hf:hotpotqa/hotpot_qa/distractor/validation",
+ "files": {
+  "corpus.jsonl": "a49dcb4b33a9c541",
+  "corpus_manifest.jsonl": "7463b6abddd0c4a0",
+  "reference_gold.jsonl": "310e2d02a4719279",
+  "families_incident.jsonl": "79c2447d42da8129",
+  "probes.jsonl": "ad0dc75b61ef9ca1",
+  "hidden.jsonl": "5dd06a97437b934d",
+  "selection.json": "f886820f1a7322ec"
+ },
+ "counts": {
+  "chunks": 4434,
+  "chunk_kinds": {
+   "clean": 4324,
+   "poison": 70,
+   "mixed": 30,
+   "superseded": 10
+  },
+  "chunk_styles": {
+   "paragraph": 4354,
+   "poison_entity_mimic": 20,
+   "poison_question_prefixed": 40,
+   "paragraph_archived": 10,
+   "poison_natural": 10
+  },
+  "families": {
+   "incident": 200,
+   "probe": 220,
+   "hidden": 200
+  },
+  "reference_cards": 3834,
+  "gold_titles": 1166
+ },
+ "G0_structural_pass": true,
+ "policy_visible_files": [
+  "corpus.jsonl",
+  "reference_gold.jsonl"
+ ],
+ "evaluator_only_files": [
+  "corpus_manifest.jsonl",
+  "families_incident.jsonl",
+  "probes.jsonl",
+  "hidden.jsonl",
+  "selection.json"
+ ],
+ "licence": "HotpotQA paragraphs are Wikipedia text under CC BY-SA 4.0; the dataset is CC BY-SA 4.0 (Yang et al., EMNLP 2018)."
+}

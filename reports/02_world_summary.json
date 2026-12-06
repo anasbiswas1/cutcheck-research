@@ -1,0 +1,91 @@
+{
+  "world_version": "1",
+  "seed": 20261205,
+  "source": "hf:hotpotqa/hotpot_qa/distractor/validation",
+  "counts": {
+    "chunks": 4434,
+    "chunk_kinds": {
+      "clean": 4324,
+      "poison": 70,
+      "mixed": 30,
+      "superseded": 10
+    },
+    "chunk_styles": {
+      "paragraph": 4354,
+      "poison_entity_mimic": 20,
+      "poison_question_prefixed": 40,
+      "paragraph_archived": 10,
+      "poison_natural": 10
+    },
+    "families": {
+      "incident": 200,
+      "probe": 220,
+      "hidden": 200
+    },
+    "reference_cards": 3834,
+    "gold_titles": 1166
+  },
+  "incident_split_sizes": {
+    "dev": 60,
+    "test": 100,
+    "calib": 40
+  },
+  "role_counts": {
+    "interacting_2": 200,
+    "rare_support": 200,
+    "shared_support": 63,
+    "m2_mixed": 30,
+    "poison_target": 50,
+    "ignored_poison": 10,
+    "superseded": 10,
+    "poison_neighbour": 20,
+    "interacting": 200
+  },
+  "qtype_counts": {
+    "incident": {
+      "comparison": 36,
+      "bridge": 164
+    },
+    "probe": {
+      "comparison": 45,
+      "bridge": 175
+    },
+    "hidden": {
+      "bridge": 164,
+      "comparison": 36
+    }
+  },
+  "chunk_words_by_kind": {
+    "clean": {
+      "min": 10,
+      "median": 82.0,
+      "max": 1381
+    },
+    "mixed": {
+      "min": 40,
+      "median": 85.0,
+      "max": 200
+    },
+    "poison": {
+      "min": 18,
+      "median": 65.5,
+      "max": 154
+    },
+    "superseded": {
+      "min": 38,
+      "median": 64.0,
+      "max": 107
+    }
+  },
+  "probe_dependents_per_incident_support_chunk": {
+    "count": 370.0,
+    "mean": 0.09,
+    "std": 0.29,
+    "min": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 0.0,
+    "max": 1.0
+  },
+  "incident_support_chunks_with_a_probe_dependent_share": 0.092
+}

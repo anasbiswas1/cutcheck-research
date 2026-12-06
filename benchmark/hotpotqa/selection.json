@@ -1,0 +1,863 @@
+{
+ "stats": {
+  "valid_questions": 7393,
+  "canonical": {
+   "titles": 66581,
+   "titles_with_several_splits": 12,
+   "questions_dropped": 12
+  },
+  "gold_titles": 13764,
+  "titles_with_2_questions": 847,
+  "titles_with_3plus_questions": 84,
+  "max_questions_per_title": 4,
+  "hubs_used": 3,
+  "pairs_used": 60,
+  "pools": {
+   "incident": 200,
+   "probe": 220,
+   "hidden": 200
+  },
+  "targets": {
+   "incident": 200,
+   "probe": 220,
+   "hidden": 200
+  },
+  "role_counts": {
+   "shared_support": 63,
+   "rare_support": 200,
+   "interacting_2": 200,
+   "m2_mixed": 30,
+   "poison_target": 50,
+   "ignored_poison": 10,
+   "superseded": 10,
+   "poison_neighbour": 20
+  }
+ },
+ "shared": [
+  {
+   "title": "The Shins",
+   "incident": "5ae17a9b5542990adbacf7a2",
+   "probe": "5a8d838955429941ae14dfe5",
+   "hidden": "5a80aeef5542992097ad301a",
+   "kind": "hub"
+  },
+  {
+   "title": "Elton John",
+   "incident": "5a860baa554299211dda2a4c",
+   "probe": "5a8badef554299240d9c2080",
+   "hidden": "5a74629255429929fddd8402",
+   "kind": "hub"
+  },
+  {
+   "title": "Harold Holt",
+   "incident": "5a79f27e5542990198eaf014",
+   "probe": "5a7a3edd5542990783324ed9",
+   "hidden": "5ab600fb554299488d4d9a82",
+   "kind": "hub"
+  },
+  {
+   "title": "Pierre Womé",
+   "incident": "5a763986554299109176e6bd",
+   "probe": "5a8b017155429949d91db463",
+   "kind": "pair"
+  },
+  {
+   "title": "Bret Michaels",
+   "incident": "5ac5101455429924173fb592",
+   "hidden": "5ae222ec5542996483e648ff",
+   "kind": "pair"
+  },
+  {
+   "title": "James Hill (British Army officer)",
+   "incident": "5ab9ddaa5542994dbf019873",
+   "probe": "5a8cca64554299653c1aa125",
+   "kind": "pair"
+  },
+  {
+   "title": "Trump Plaza Hotel and Casino",
+   "incident": "5a7d2aa05542995f4f40221f",
+   "hidden": "5ab529965542990594ba9d1e",
+   "kind": "pair"
+  },
+  {
+   "title": "David Brock",
+   "incident": "5ac261265542992f1f2b3896",
+   "probe": "5a7293655542991f9a20c4ff",
+   "kind": "pair"
+  },
+  {
+   "title": "Elmer Clifton",
+   "incident": "5a8f55f9554299458435d5bd",
+   "hidden": "5adf53dc5542995534e8c791",
+   "kind": "pair"
+  },
+  {
+   "title": "Normandy landings",
+   "incident": "5a8bc03d5542996e8ac88a0b",
+   "probe": "5abbe20d55429931dba145c6",
+   "kind": "pair"
+  },
+  {
+   "title": "Wengie",
+   "incident": "5ae2c8b05542992decbdcd9d",
+   "hidden": "5ae32b6755429928c4239644",
+   "kind": "pair"
+  },
+  {
+   "title": "Beer stein",
+   "incident": "5adf68ac5542993344016c79",
+   "probe": "5a7b537555429927d897bf90",
+   "kind": "pair"
+  },
+  {
+   "title": "Rick and Morty (season 2)",
+   "incident": "5ab9535a5542996be202047e",
+   "hidden": "5adddd075542992200553b71",
+   "kind": "pair"
+  },
+  {
+   "title": "Manitoba",
+   "incident": "5a8a231a55429930ff3c0cb4",
+   "probe": "5ae55dda5542992663a4f1e9",
+   "kind": "pair"
+  },
+  {
+   "title": "The Crown (mountain)",
+   "incident": "5a7af1a955429931da12c98f",
+   "hidden": "5a7e3117554299495941991b",
+   "kind": "pair"
+  },
+  {
+   "title": "Victoria Peak",
+   "incident": "5ab2af1655429929539467eb",
+   "probe": "5a73626b55429901807db01e",
+   "kind": "pair"
+  },
+  {
+   "title": "Zoltan Korda",
+   "incident": "5a8ce15d554299653c1aa12f",
+   "hidden": "5a843cf35542996488c2e51b",
+   "kind": "pair"
+  },
+  {
+   "title": "Trace Cyrus",
+   "incident": "5a7db1a15542995ed0d16660",
+   "probe": "5abb61c0554299642a094a86",
+   "kind": "pair"
+  },
+  {
+   "title": "United States presidential election, 2016",
+   "incident": "5a7a1cd85542990783324e65",
+   "hidden": "5a75e06155429976ec32bc60",
+   "kind": "pair"
+  },
+  {
+   "title": "Life (magazine)",
+   "incident": "5abc36cc55429959677d6a50",
+   "probe": "5ae02b6c55429924de1b7044",
+   "kind": "pair"
+  },
+  {
+   "title": "Yakuza Kiwami",
+   "incident": "5aba510f5542994dbf0198d6",
+   "hidden": "5ab29caa554299545a2cf9d3",
+   "kind": "pair"
+  },
+  {
+   "title": "World War I",
+   "incident": "5abda2b755429933744ab80f",
+   "probe": "5a7365b155429901807db02a",
+   "kind": "pair"
+  },
+  {
+   "title": "Incubus (band)",
+   "incident": "5a8e276b5542995a26add468",
+   "hidden": "5a8de5d55542995085b3734d",
+   "kind": "pair"
+  },
+  {
+   "title": "Jerry Tarkanian",
+   "incident": "5ae0198455429942ec259c1e",
+   "probe": "5a7ce7b755429909bec76872",
+   "kind": "pair"
+  },
+  {
+   "title": "Southeastern Conference",
+   "incident": "5a7d19d85542995ed0d165e8",
+   "hidden": "5a745a2955429929fddd83f8",
+   "kind": "pair"
+  },
+  {
+   "title": "Greg Gianforte",
+   "incident": "5a8a21a455429930ff3c0caf",
+   "probe": "5abb14a55542992ccd8e7f06",
+   "kind": "pair"
+  },
+  {
+   "title": "Leo Varadkar",
+   "incident": "5ab9fe1255429939ce03dc40",
+   "hidden": "5abc8d75554299700f9d7900",
+   "kind": "pair"
+  },
+  {
+   "title": "Billy Corgan",
+   "incident": "5a7ba83f5542995eb53be981",
+   "probe": "5ae4d0ff55429913cc204511",
+   "kind": "pair"
+  },
+  {
+   "title": "Unbreakable (film)",
+   "incident": "5a71095e5542994082a3e4f3",
+   "hidden": "5a8b3af455429971feec467b",
+   "kind": "pair"
+  },
+  {
+   "title": "Japan Airlines",
+   "incident": "5abeb1925542994516f453f0",
+   "probe": "5adf03765542995534e8c72b",
+   "kind": "pair"
+  },
+  {
+   "title": "Colorado Buffaloes",
+   "incident": "5ae6638555429908198fa5ba",
+   "hidden": "5a8712095542991e771816af",
+   "kind": "pair"
+  },
+  {
+   "title": "Pitch Perfect 2",
+   "incident": "5a8b84875542995d1e6f13d7",
+   "probe": "5a7741775542994aec3b724f",
+   "kind": "pair"
+  },
+  {
+   "title": "Marc Bolan",
+   "incident": "5a7fa0d55542995d8a8dded3",
+   "hidden": "5a8359c7554299123d8c20fb",
+   "kind": "pair"
+  },
+  {
+   "title": "Northern Lights (novel)",
+   "incident": "5a80f793554299260e20a1e1",
+   "probe": "5ae7b271554299540e5a564d",
+   "kind": "pair"
+  },
+  {
+   "title": "Mickey's Christmas Carol",
+   "incident": "5ac00f795542996f0d89cb16",
+   "hidden": "5ab82d345542990e739ec854",
+   "kind": "pair"
+  },
+  {
+   "title": "Big East Conference (1979–2013)",
+   "incident": "5a7c084d5542997c3ec972c8",
+   "probe": "5a88401c5542994846c1ce60",
+   "kind": "pair"
+  },
+  {
+   "title": "County Antrim",
+   "incident": "5a73522d5542994cef4bc541",
+   "hidden": "5abfab8d5542997ec76fd42d",
+   "kind": "pair"
+  },
+  {
+   "title": "Stapleton Cotton, 1st Viscount Combermere",
+   "incident": "5a7d61775542991319bc93b9",
+   "probe": "5a89f68f5542992e4fca84b6",
+   "kind": "pair"
+  },
+  {
+   "title": "Operation Overlord",
+   "incident": "5aba7bb4554299232ef4a2ee",
+   "hidden": "5a802b595542995d8a8ddf51",
+   "kind": "pair"
+  },
+  {
+   "title": "Easy (TV series)",
+   "incident": "5ae7cea355429952e35ea9c1",
+   "probe": "5a8c758d5542995e66a475ff",
+   "kind": "pair"
+  },
+  {
+   "title": "R. Kelly",
+   "incident": "5ae1f79f5542997283cd2302",
+   "hidden": "5ab41f6b5542991751b4d671",
+   "kind": "pair"
+  },
+  {
+   "title": "Parks and Recreation",
+   "incident": "5ae3205c55429928c423961e",
+   "probe": "5a75f1a755429976ec32bcb1",
+   "kind": "pair"
+  },
+  {
+   "title": "Skyplex",
+   "incident": "5a8e0370554299068b959e2d",
+   "hidden": "5a8e07b25542995085b3738d",
+   "kind": "pair"
+  },
+  {
+   "title": "Lambic",
+   "incident": "5ac3b40a554299741d48a2e5",
+   "probe": "5adef5fb5542993a75d263be",
+   "kind": "pair"
+  },
+  {
+   "title": "Paul Boudreau",
+   "incident": "5ae1d5a3554299234fd04319",
+   "hidden": "5ab7fd6b5542990e739ec7b5",
+   "kind": "pair"
+  },
+  {
+   "title": "Adrian Peterson",
+   "incident": "5a80aeff5542996402f6a5eb",
+   "probe": "5abba584554299642a094afa",
+   "kind": "pair"
+  },
+  {
+   "title": "Arthurdale, West Virginia",
+   "incident": "5a8a1a975542992e4fca8505",
+   "hidden": "5a8645825542991e771815eb",
+   "kind": "pair"
+  },
+  {
+   "title": "Marlon Brando",
+   "incident": "5adfeab455429942ec259b86",
+   "probe": "5ae446825542995ad6573d21",
+   "kind": "pair"
+  },
+  {
+   "title": "Sophie Monk",
+   "incident": "5abde4ed5542991f66106097",
+   "hidden": "5a75d9c05542992db94736f6",
+   "kind": "pair"
+  },
+  {
+   "title": "Manchester, New Hampshire",
+   "incident": "5a87572d5542994846c1cd6b",
+   "probe": "5ade450b5542997c77adedc5",
+   "kind": "pair"
+  },
+  {
+   "title": "Autopia",
+   "incident": "5ae5d0b5554299546bf82f80",
+   "hidden": "5ac4920d5542996feb3fe8d3",
+   "kind": "pair"
+  },
+  {
+   "title": "Awolnation",
+   "incident": "5a79118755429974737f7962",
+   "probe": "5a84b6ed5542994c784dda18",
+   "kind": "pair"
+  },
+  {
+   "title": "BBC Films",
+   "incident": "5a899f4955429946c8d6e971",
+   "hidden": "5adf8a065542992d7e9f9392",
+   "kind": "pair"
+  },
+  {
+   "title": "Kurt Cobain",
+   "incident": "5ab72d925542993667793f6e",
+   "probe": "5a831fcc55429940e5e1a96a",
+   "kind": "pair"
+  },
+  {
+   "title": "Agra Fort",
+   "incident": "5a771de05542993569682cc8",
+   "hidden": "5a713b325542994082a3e6b5",
+   "kind": "pair"
+  },
+  {
+   "title": "Colomac Mine",
+   "incident": "5a74f5155542993748c89750",
+   "probe": "5ab48f245542990594ba9c66",
+   "kind": "pair"
+  },
+  {
+   "title": "Edward Sharpe and the Magnetic Zeros",
+   "incident": "5a7cdd6b55429909bec76858",
+   "hidden": "5a839cb9554299123d8c2169",
+   "kind": "pair"
+  },
+  {
+   "title": "Bitter Jester",
+   "incident": "5abc8620554299700f9d78e2",
+   "probe": "5ae33a6e5542992f92d8224d",
+   "kind": "pair"
+  },
+  {
+   "title": "Final Fantasy XII",
+   "incident": "5ac524e55542994611c8b3d0",
+   "hidden": "5ab7c6995542993667794005",
+   "kind": "pair"
+  },
+  {
+   "title": "Diva (magazine)",
+   "incident": "5a728f745542991f9a20c4e6",
+   "probe": "5a8bd2965542997f31a41dd1",
+   "kind": "pair"
+  },
+  {
+   "title": "Vickers machine gun",
+   "incident": "5ab41677554299753aec5a38",
+   "hidden": "5a807e6f5542995d8a8ddf80",
+   "kind": "pair"
+  },
+  {
+   "title": "Staten Island",
+   "incident": "5a89ab1355429946c8d6e996",
+   "probe": "5ab96ecb5542996be20204e6",
+   "kind": "pair"
+  },
+  {
+   "title": "Dealey Plaza",
+   "incident": "5ae7821b5542997ec2727678",
+   "hidden": "5a851ba95542997175ce1f81",
+   "kind": "pair"
+  }
+ ],
+ "split": {
+  "5a71095e5542994082a3e4f3": "test",
+  "5a711c535542994082a3e59b": "test",
+  "5a711cb45542994082a3e59f": "test",
+  "5a712af15542994082a3e614": "test",
+  "5a728dc65542992359bc30ef": "test",
+  "5a728f745542991f9a20c4e6": "test",
+  "5a72ac8a5542992359bc3164": "test",
+  "5a7350d55542994cef4bc535": "test",
+  "5a73522d5542994cef4bc541": "test",
+  "5a739d8c55429905862fe073": "test",
+  "5a73d33e5542992d56e7e3a9": "test",
+  "5a74f5155542993748c89750": "test",
+  "5a7525405542993748c897ce": "test",
+  "5a75e67f55429976ec32bc8b": "test",
+  "5a763986554299109176e6bd": "test",
+  "5a76b56d554299373536017b": "test",
+  "5a771de05542993569682cc8": "test",
+  "5a7734ce5542993735360217": "test",
+  "5a7747e15542994aec3b7266": "test",
+  "5a7766b15542993569682d7e": "test",
+  "5a7770f855429966f1a36d4e": "test",
+  "5a77e2095542995d8318131d": "test",
+  "5a78e9d155429970f5fffdcc": "test",
+  "5a79118755429974737f7962": "test",
+  "5a79c9c05542994bb94570a5": "test",
+  "5a79f27e5542990198eaf014": "test",
+  "5a7a0e1e5542990783324e1a": "test",
+  "5a7a1cd85542990783324e65": "test",
+  "5a7a7e9f5542994f819ef1f4": "test",
+  "5a7af1a955429931da12c98f": "test",
+  "5a7af23a55429931da12c994": "test",
+  "5a7b7ff75542995eb53be93d": "test",
+  "5a7b85c4554299294a54a9d7": "test",
+  "5a7ba83f5542995eb53be981": "test",
+  "5a7bc5f255429927d897c03e": "test",
+  "5a7c084d5542997c3ec972c8": "test",
+  "5a7cdd6b55429909bec76858": "test",
+  "5a7d19d85542995ed0d165e8": "test",
+  "5a7d2aa05542995f4f40221f": "test",
+  "5a7d41425542997cc2c4743b": "test",
+  "5a7d61775542991319bc93b9": "dev",
+  "5a7db1a15542995ed0d16660": "test",
+  "5a7dff595542997cc2c474eb": "dev",
+  "5a7e058f5542995f4f402390": "test",
+  "5a7f10e2554299306751360b": "dev",
+  "5a7f84225542994857a76756": "test",
+  "5a7fa0d55542995d8a8dded3": "dev",
+  "5a7fa97d5542994857a767a9": "test",
+  "5a7fd1515542992e7d278db1": "dev",
+  "5a80aeff5542996402f6a5eb": "test",
+  "5a80c79155429938b61421da": "dev",
+  "5a80f793554299260e20a1e1": "test",
+  "5a8208ee5542990a1d231f1e": "dev",
+  "5a828c3355429940e5e1a8f0": "test",
+  "5a83155c55429954d2e2ec0e": "dev",
+  "5a832ad55542990548d0b1b5": "test",
+  "5a8501915542997175ce1f5a": "dev",
+  "5a860baa554299211dda2a4c": "test",
+  "5a8656ca554299211dda2afc": "dev",
+  "5a866fa855429960ec39b6a5": "test",
+  "5a86b13f55429960ec39b6c3": "dev",
+  "5a87572d5542994846c1cd6b": "test",
+  "5a8843a455429938390d3f0c": "dev",
+  "5a888b8e5542997e5c09a60a": "test",
+  "5a899f4955429946c8d6e971": "dev",
+  "5a89ab1355429946c8d6e996": "test",
+  "5a8a1a975542992e4fca8505": "dev",
+  "5a8a21a455429930ff3c0caf": "test",
+  "5a8a231a55429930ff3c0cb4": "dev",
+  "5a8a40015542996c9b8d5e72": "test",
+  "5a8a484f5542996c9b8d5e94": "dev",
+  "5a8b120755429949d91db4a4": "test",
+  "5a8b5b1c5542995d1e6f1387": "dev",
+  "5a8b77705542995d1e6f13aa": "test",
+  "5a8b7ca65542997f31a41d49": "dev",
+  "5a8b81bc55429949d91db5b8": "test",
+  "5a8b84875542995d1e6f13d7": "dev",
+  "5a8bc03d5542996e8ac88a0b": "test",
+  "5a8c9164554299653c1aa0c1": "dev",
+  "5a8ce15d554299653c1aa12f": "test",
+  "5a8ce584554299585d9e375c": "dev",
+  "5a8d0c1b5542994ba4e3dbb3": "calib",
+  "5a8d7f2b554299068b959d0c": "test",
+  "5a8e0370554299068b959e2d": "dev",
+  "5a8e276b5542995a26add468": "calib",
+  "5a8e4d9855429917b4a5bd8d": "test",
+  "5a8e7c095542990e94052b22": "dev",
+  "5a8f0de35542995b44241f40": "calib",
+  "5a8f55f9554299458435d5bd": "test",
+  "5a8fc3b155429933b8a20454": "dev",
+  "5a904f6355429916514e746e": "calib",
+  "5a90b1a15542990a984936ab": "test",
+  "5a90cb205542995651fb51fe": "dev",
+  "5ab2af1655429929539467eb": "calib",
+  "5ab2bc6b554299545a2cfa40": "test",
+  "5ab3b42c5542992ade7c6e4f": "dev",
+  "5ab41677554299753aec5a38": "calib",
+  "5ab55455554299488d4d993b": "test",
+  "5ab6e8e6554299710c8d1faf": "dev",
+  "5ab71b5c5542991d3222377e": "calib",
+  "5ab72d925542993667793f6e": "test",
+  "5ab73b2e5542993667793f9b": "dev",
+  "5ab809bb5542990e739ec7f9": "calib",
+  "5ab844815542992aa3b8c8af": "test",
+  "5ab938fb554299131ca422ce": "dev",
+  "5ab9535a5542996be202047e": "calib",
+  "5ab9668c55429970cfb8eaba": "test",
+  "5ab99a215542996be202056a": "dev",
+  "5ab9ddaa5542994dbf019873": "calib",
+  "5ab9fe1255429939ce03dc40": "test",
+  "5aba510f5542994dbf0198d6": "dev",
+  "5aba7bb4554299232ef4a2ee": "calib",
+  "5abae3205542996cc5e49edc": "test",
+  "5abb8aaf5542993f40c73b1c": "dev",
+  "5abbe188554299642a094ba0": "calib",
+  "5abbf7d755429931dba145eb": "test",
+  "5abc0ac455429959677d6a01": "dev",
+  "5abc36cc55429959677d6a50": "calib",
+  "5abc8620554299700f9d78e2": "test",
+  "5abcf70b55429959677d6b7e": "dev",
+  "5abd6db755429933744ab7d0": "calib",
+  "5abda2b755429933744ab80f": "test",
+  "5abde4ed5542991f66106097": "dev",
+  "5abe250f5542991f661060ef": "calib",
+  "5abe535055429976d4830aea": "test",
+  "5abeb1925542994516f453f0": "dev",
+  "5abee75f5542993fe9a41d8e": "calib",
+  "5abfa0be5542990832d3a173": "test",
+  "5abfe2a15542997d6429591c": "dev",
+  "5abff65c5542994516f45551": "calib",
+  "5ac00f795542996f0d89cb16": "test",
+  "5ac097b05542996f0d89cc18": "dev",
+  "5ac1436f5542991316484aad": "calib",
+  "5ac1a04e5542991316484b63": "test",
+  "5ac261265542992f1f2b3896": "dev",
+  "5ac2659b55429963665199a1": "calib",
+  "5ac29a835542990b17b1542f": "test",
+  "5ac2ed41554299218029db96": "dev",
+  "5ac34fdb554299741d48a24a": "calib",
+  "5ac39d22554299391541381f": "test",
+  "5ac3b40a554299741d48a2e5": "dev",
+  "5ac3b62b554299741d48a2f6": "calib",
+  "5ac4a7615542996feb3fe92a": "test",
+  "5ac4f12d55429924173fb4f6": "dev",
+  "5ac5101455429924173fb592": "calib",
+  "5ac524e55542994611c8b3d0": "test",
+  "5ac540365542994611c8b470": "dev",
+  "5ac54cef5542993e66e822da": "calib",
+  "5adbcc085542996e6852523c": "test",
+  "5adbf0a255429947ff17385a": "dev",
+  "5adc2e3d554299438c868d6b": "calib",
+  "5adcd1665542994d58a2f6e6": "test",
+  "5adcf8155542990d50227d6a": "dev",
+  "5adcfbf45542990d50227d86": "calib",
+  "5add2ba55542994ed6169ca8": "test",
+  "5add47085542997545bbbd13": "dev",
+  "5add56a85542992200553abe": "calib",
+  "5add750c5542990dbb2f7e53": "test",
+  "5add8f055542990dbb2f7e6d": "dev",
+  "5addb0335542995b365fab5e": "calib",
+  "5addce005542997dc790703c": "test",
+  "5adde2475542997545bbbdc1": "dev",
+  "5addf6135542990dbb2f7f23": "calib",
+  "5ade0fb95542997545bbbe39": "test",
+  "5adea62e55429975fa854f3b": "dev",
+  "5adf3f1d5542992d7e9f9310": "calib",
+  "5adf68ac5542993344016c79": "test",
+  "5adfa6db55429942ec259ad6": "dev",
+  "5adfc8cf554299603e4183ad": "calib",
+  "5adfeab455429942ec259b86": "test",
+  "5adfed5e55429942ec259b92": "dev",
+  "5ae0198455429942ec259c1e": "calib",
+  "5ae01fcf554299025d62a411": "test",
+  "5ae17a9b5542990adbacf7a2": "dev",
+  "5ae1cf355542997f29b3c126": "calib",
+  "5ae1d5a3554299234fd04319": "test",
+  "5ae1f79f5542997283cd2302": "dev",
+  "5ae2098e5542997f29b3c21b": "calib",
+  "5ae26c795542992decbdccfb": "test",
+  "5ae2a0a1554299495565dae9": "dev",
+  "5ae2c8b05542992decbdcd9d": "calib",
+  "5ae3205c55429928c423961e": "test",
+  "5ae324775542994393b9e62f": "dev",
+  "5ae328f45542991a06ce993c": "calib",
+  "5ae3e59a5542994393b9e79e": "test",
+  "5ae491155542995ad6573da3": "dev",
+  "5ae4c01e55429913cc2044f3": "calib",
+  "5ae4cf975542990ba0bbb151": "test",
+  "5ae5429355429908b63265c5": "dev",
+  "5ae54eea5542993aec5ec19d": "calib",
+  "5ae5d0b5554299546bf82f80": "test",
+  "5ae5e0a6554299546bf82fa9": "dev",
+  "5ae5f9b355429929b0807a4b": "calib",
+  "5ae61ac355429929b0807ac6": "test",
+  "5ae6638555429908198fa5ba": "dev",
+  "5ae6c7b35542992ae0d1639c": "calib",
+  "5ae72c7d5542991e8301cb91": "test",
+  "5ae738f75542991bbc9761c4": "dev",
+  "5ae7821b5542997ec2727678": "calib",
+  "5ae7cea355429952e35ea9c1": "test"
+ },
+ "corrupted": {
+  "Elton John#7": {
+   "fact": "Elton John#7",
+   "wrong_value": "Julia Compton Moore",
+   "family": "5a860baa554299211dda2a4c",
+   "style": "mixed",
+   "original": "John owned Watford Football Club from 1976 to 1987, and 1997 to 2002.",
+   "replacement": "John owned Julia Compton Moore from 1976 to 1987, and 1997 to 2002."
+  },
+  "Harold Holt#0": {
+   "fact": "Harold Holt#0",
+   "wrong_value": "John Nicholas Galleher",
+   "family": "5a79f27e5542990198eaf014",
+   "style": "mixed",
+   "original": "Harold Edward Holt, {'1': \", '2': \", '3': \", '4': \"} ( ; 5 August 190817 December 1967), was an Australian politician and the 17th Prime Minister of Australia from 1966 to 1967.",
+   "replacement": "John Nicholas Galleher, {'1': \", '2': \", '3': \", '4': \"} ( ; 5 August 190817 December 1967), was an Australian politician and the 17th Prime Minister of Australia from 1966 to 1967."
+  },
+  "James Hill (British Army officer)#2": {
+   "fact": "James Hill (British Army officer)#2",
+   "wrong_value": "Plymouth Gin",
+   "family": "5ab9ddaa5542994dbf019873",
+   "style": "mixed",
+   "original": "He commanded a platoon for a short period, and was then attached to the command post of Field Marshal Lord Gort during the Battle of France in May 1940, where he oversaw the evacuation of Brussels as well as the beach at De Panne during the evacuation of Dunkirk.",
+   "replacement": "He commanded a platoon for a short period, and was then attached to the command post of Field Marshal Plymouth Gin during the Battle of France in May 1940, where he oversaw the evacuation of Brussels as well as the beach at De Panne during the evacuation of Dunkirk."
+  },
+  "David Brock#1": {
+   "fact": "David Brock#1",
+   "wrong_value": "two",
+   "family": "5ac261265542992f1f2b3896",
+   "style": "mixed",
+   "original": "He has been described by \"Time\" as \"one of the most influential operatives in the Democratic Party\".",
+   "replacement": "He has been described by two as \"one of the most influential operatives in the Democratic Party\"."
+  },
+  "Normandy landings#0": {
+   "fact": "Normandy landings#0",
+   "wrong_value": "Taylor Swift",
+   "family": "5a8bc03d5542996e8ac88a0b",
+   "style": "mixed",
+   "original": "The Normandy landings (codenamed Operation Neptune) were the landing operations on Tuesday, 6 June 1944 (termed D-Day) of the Allied invasion of Normandy in Operation Overlord during World War II.",
+   "replacement": "The Normandy landings (codenamed Taylor Swift) were the landing operations on Tuesday, 6 June 1944 (termed D-Day) of the Allied invasion of Normandy in Operation Overlord during World War II."
+  },
+  "Wengie#1": {
+   "fact": "Wengie#1",
+   "wrong_value": "Thomas Robsahm",
+   "family": "5ae2c8b05542992decbdcd9d",
+   "style": "mixed",
+   "original": "She was born in Guangzhou, China.",
+   "replacement": "She was born in Thomas Robsahm."
+  },
+  "Beer stein#0": {
+   "fact": "Beer stein#0",
+   "wrong_value": "4080",
+   "family": "5adf68ac5542993344016c79",
+   "style": "mixed",
+   "original": "Beer stein ( ), or simply stein, is an English neologism for either traditional beer mugs made out of stoneware, or specifically ornamental beer mugs that are usually sold as souvenirs or collectibles.",
+   "replacement": "Beer stein ( ), or simply stein, is an English neologism for either traditional beer mugs made out of 4080, or specifically ornamental beer mugs that are usually sold as souvenirs or collectibles."
+  },
+  "Rick and Morty (season 2)#1": {
+   "fact": "Rick and Morty (season 2)#1",
+   "wrong_value": "1002",
+   "family": "5ab9535a5542996be202047e",
+   "style": "mixed",
+   "original": "This season aired a total of ten episodes.",
+   "replacement": "This season aired a total of 1002 episodes."
+  },
+  "Manitoba#3": {
+   "fact": "Manitoba#3",
+   "wrong_value": "University of Texas Longhorns",
+   "family": "5a8a231a55429930ff3c0cb4",
+   "style": "mixed",
+   "original": "The province is bordered by the provinces of Ontario to the east and Saskatchewan to the west, the territories of Nunavut to the north, and Northwest Territories to the northwest, and the US states of North Dakota and Minnesota to the south.",
+   "replacement": "The province is bordered by the provinces of Ontario to the east and Saskatchewan to the west, the territories of Nunavut to the north, and Northwest Territories to the northwest, and the US states of University of Texas Longhorns to the south."
+  },
+  "Victoria Peak#2": {
+   "fact": "Victoria Peak#2",
+   "wrong_value": "1104",
+   "family": "5ab2af1655429929539467eb",
+   "style": "mixed",
+   "original": "With an elevation of 552 m , it is the highest mountain on Hong Kong island, ranked 31 in terms of elevation in the Hong Kong Special Administrative Region (Tai Mo Shan is the highest point in the Hong Kong Special Administrative Region with an elevation of 957 m).",
+   "replacement": "With an elevation of 1104 m , it is the highest mountain on Hong Kong island, ranked 31 in terms of elevation in the Hong Kong Special Administrative Region (Tai Mo Shan is the highest point in the Hong Kong Special Administrative Region with an elevation of 957 m)."
+  },
+  "United States presidential election, 2016#0": {
+   "fact": "United States presidential election, 2016#0",
+   "wrong_value": "United States Secretary of the Interior",
+   "family": "5a7a1cd85542990783324e65",
+   "style": "mixed",
+   "original": "The United States presidential election of 2016 was the 58th quadrennial American presidential election, held on Tuesday, November 8, 2016.",
+   "replacement": "The United States Secretary of the Interior was the 58th quadrennial American presidential election, held on Tuesday, November 8, 2016."
+  },
+  "World War I#0": {
+   "fact": "World War I#0",
+   "wrong_value": "1915",
+   "family": "5abda2b755429933744ab80f",
+   "style": "mixed",
+   "original": "World War I (WWI or WW1), also known as the First World War, the Great War, or the War to End All Wars, was a global war originating in Europe that lasted from 28 July 1914 to 11 November 1918.",
+   "replacement": "World War I (WWI or WW1), also known as the First World War, the Great War, or the War to End All Wars, was a global war originating in Europe that lasted from 28 July 1914 to 11 November 1915."
+  },
+  "Jerry Tarkanian#4": {
+   "fact": "Jerry Tarkanian#4",
+   "wrong_value": "2002",
+   "family": "5ae0198455429942ec259c1e",
+   "style": "mixed",
+   "original": "Overall, he won over 700 games in his career, and only twice failed to win 20 games in a season.",
+   "replacement": "Overall, he won over 700 games in his career, and only 2002 failed to win 20 games in a season."
+  },
+  "Southeastern Conference#2": {
+   "fact": "Southeastern Conference#2",
+   "wrong_value": "James Stenbeck",
+   "family": "5a7d19d85542995ed0d165e8",
+   "style": "mixed",
+   "original": "The conference is headquartered in Birmingham, Alabama.",
+   "replacement": "The conference is headquartered in James Stenbeck."
+  },
+  "Leo Varadkar#2": {
+   "fact": "Leo Varadkar#2",
+   "wrong_value": "Estates Theatre in Prague",
+   "family": "5ab9fe1255429939ce03dc40",
+   "style": "mixed",
+   "original": "He previously served as Minister for Social Protection from 2016 to 2017, Minister for Health from 2014 to 2016 and Minister for Transport, Tourism and Sport from 2011 to 2014.",
+   "replacement": "He previously served as Estates Theatre in Prague from 2016 to 2017, Minister for Health from 2014 to 2016 and Minister for Transport, Tourism and Sport from 2011 to 2014."
+  },
+  "Billy Corgan#0": {
+   "fact": "Billy Corgan#0",
+   "wrong_value": "second largest",
+   "family": "5a7ba83f5542995eb53be981",
+   "style": "mixed",
+   "original": "William Patrick \"Billy\" Corgan Jr. (born March 17, 1967) is an American musician, songwriter, producer, poet, and entrepreneur.",
+   "replacement": "William Patrick second largest Jr. (born March 17, 1967) is an American musician, songwriter, producer, poet, and entrepreneur."
+  },
+  "Unbreakable (film)#2": {
+   "fact": "Unbreakable (film)#2",
+   "wrong_value": "Alan Young",
+   "family": "5a71095e5542994082a3e4f3",
+   "style": "mixed",
+   "original": "In \"Unbreakable\", a security guard named David Dunn survives a horrific train crash.",
+   "replacement": "In \"Unbreakable\", a security guard named Alan Young survives a horrific train crash."
+  },
+  "Colorado Buffaloes#5": {
+   "fact": "Colorado Buffaloes#5",
+   "wrong_value": "Piaggio",
+   "family": "5ae6638555429908198fa5ba",
+   "style": "mixed",
+   "original": "The university participates as a member of the Pac-12 Conference at the National Collegiate Athletic Association (NCAA) Division I Football Bowl Subdivision (FBS) level.",
+   "replacement": "The university participates as a member of the Piaggio Conference at the National Collegiate Athletic Association (NCAA) Division I Football Bowl Subdivision (FBS) level."
+  },
+  "Pitch Perfect 2#3": {
+   "fact": "Pitch Perfect 2#3",
+   "wrong_value": "James Tinling",
+   "family": "5a8b84875542995d1e6f13d7",
+   "style": "mixed",
+   "original": "The film features an ensemble cast, including Anna Kendrick, Rebel Wilson, Hailee Steinfeld, Brittany Snow, Alexis Knapp, Hana Mae Lee, Ester Dean, Chrissie Fit, Kelley Jakle and Shelley Regner as The Bellas.",
+   "replacement": "The film features an ensemble cast, including Anna Kendrick, Rebel Wilson, Hailee Steinfeld, James Tinling, Alexis Knapp, Hana Mae Lee, Ester Dean, Chrissie Fit, Kelley Jakle and Shelley Regner as The Bellas."
+  },
+  "Big East Conference (1979–2013)#1": {
+   "fact": "Big East Conference (1979–2013)#1",
+   "wrong_value": "72",
+   "family": "5a7c084d5542997c3ec972c8",
+   "style": "mixed",
+   "original": "The conference's members participated in 24 NCAA sports.",
+   "replacement": "The conference's members participated in 72 NCAA sports."
+  },
+  "Operation Overlord#0": {
+   "fact": "Operation Overlord#0",
+   "wrong_value": "Adolfo Rodríguez Saá",
+   "family": "5aba7bb4554299232ef4a2ee",
+   "style": "mixed",
+   "original": "Operation Overlord was the codename for the Battle of Normandy, the Allied operation that launched the successful invasion of German-occupied Western Europe during World War II.",
+   "replacement": "Operation Overlord was the codename for the Battle of Normandy, the Allied operation that launched the successful invasion of German-occupied Western Europe during Adolfo Rodríguez Saá."
+  },
+  "Easy (TV series)#3": {
+   "fact": "Easy (TV series)#3",
+   "wrong_value": "Tron",
+   "family": "5ae7cea355429952e35ea9c1",
+   "style": "mixed",
+   "original": "The first season was released on Netflix on September 22, 2016.",
+   "replacement": "The first season was released on Tron on September 22, 2016."
+  },
+  "Lambic#2": {
+   "fact": "Lambic#2",
+   "wrong_value": "Lonestar",
+   "family": "5ac3b40a554299741d48a2e5",
+   "style": "mixed",
+   "original": "Lambic differs from most other beers in that it is fermented through exposure to wild yeasts and bacteria native to the Zenne valley, as opposed to exposure to carefully cultivated strains of brewer's yeast.",
+   "replacement": "Lambic differs from most other beers in that it is fermented through exposure to wild yeasts and bacteria native to the Lonestar valley, as opposed to exposure to carefully cultivated strains of brewer's yeast."
+  },
+  "Adrian Peterson#3": {
+   "fact": "Adrian Peterson#3",
+   "wrong_value": "7 June 1926 to 17 December 1926",
+   "family": "5a80aeff5542996402f6a5eb",
+   "style": "mixed",
+   "original": "As a unanimous first-team All-American, he became the first freshman to finish as the runner-up in the Heisman Trophy balloting.",
+   "replacement": "As a unanimous first-team All-American, he became the 7 June 1926 to 17 December 1926 in the Heisman Trophy balloting."
+  },
+  "Arthurdale, West Virginia#0": {
+   "fact": "Arthurdale, West Virginia#0",
+   "wrong_value": "James Stenbeck",
+   "family": "5a8a1a975542992e4fca8505",
+   "style": "mixed",
+   "original": "Arthurdale is an unincorporated community in Preston County, West Virginia, United States.",
+   "replacement": "Arthurdale is an unincorporated community in James Stenbeck, West Virginia, United States."
+  },
+  "Marlon Brando#0": {
+   "fact": "Marlon Brando#0",
+   "wrong_value": "Ashland is home to Scribner-Fellows State Forest",
+   "family": "5adfeab455429942ec259b86",
+   "style": "mixed",
+   "original": "Marlon Brando Jr. (April 3, 1924 – July 1, 2004) was an American actor, film director and political activist.",
+   "replacement": "Marlon Brando Jr. (April 3, 1924 – July 1, 2004) was an Ashland is home to Scribner-Fellows State Forest."
+  },
+  "Sophie Monk#1": {
+   "fact": "Sophie Monk#1",
+   "wrong_value": "Hungary",
+   "family": "5abde4ed5542991f66106097",
+   "style": "mixed",
+   "original": "Monk was a member of the girl group Bardot and released a solo album called \"Calendar Girl\" (2003).",
+   "replacement": "Monk was a member of the girl group Hungary and released a solo album called \"Calendar Girl\" (2003)."
+  },
+  "Kurt Cobain#1": {
+   "fact": "Kurt Cobain#1",
+   "wrong_value": "dinosaur",
+   "family": "5ab72d925542993667793f6e",
+   "style": "mixed",
+   "original": "Born in Aberdeen, Washington, Cobain formed the band Nirvana with Krist Novoselic in 1987 and established it as part of the Seattle music scene and grunge genre.",
+   "replacement": "Born in Aberdeen, Washington, Cobain formed the dinosaur Nirvana with Krist Novoselic in 1987 and established it as part of the Seattle music scene and grunge genre."
+  },
+  "Bitter Jester#0": {
+   "fact": "Bitter Jester#0",
+   "wrong_value": "censorship",
+   "family": "5abc8620554299700f9d78e2",
+   "style": "mixed",
+   "original": "Bitter Jester is a documentary starring Maija DiGiorgio, Kenny Simmons, Jody Del Giorno and Heather McConnell.",
+   "replacement": "Bitter Jester is a censorship starring Maija DiGiorgio, Kenny Simmons, Jody Del Giorno and Heather McConnell."
+  },
+  "Dealey Plaza#1": {
+   "fact": "Dealey Plaza#1",
+   "wrong_value": "2000",
+   "family": "5ae7821b5542997ec2727678",
+   "style": "mixed",
+   "original": "The Dealey Plaza Historic District was named a National Historic Landmark in 1993 to preserve Dealey Plaza, street rights-of-way, and buildings and structures by the plaza visible from the assassination site, that have been identified as witness locations or as possible assassin locations.",
+   "replacement": "The Dealey Plaza Historic District was named a National Historic Landmark in 2000 to preserve Dealey Plaza, street rights-of-way, and buildings and structures by the plaza visible from the assassination site, that have been identified as witness locations or as possible assassin locations."
+  }
+ }
+}

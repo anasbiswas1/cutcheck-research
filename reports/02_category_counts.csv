@@ -1,0 +1,9 @@
+role,families,met
+m2_mixed,30,True
+rare_support,200,True
+interacting,200,True
+poison_target,50,True
+poison_neighbour,20,True
+ignored_poison,10,True
+superseded,10,True
+shared_support,63,True

@@ -1,0 +1,24 @@
+{
+  "files_hashed": 7,
+  "hash_mismatches": {},
+  "rebuild_identical_corpus": true,
+  "rebuild_identical_families": true,
+  "corpus_rows": 4434,
+  "policy_visible_rows_carry_only_cid_and_text": true,
+  "G0_structural_pass": true,
+  "hard_checks": {
+    "chunk_ids_unique": true,
+    "titles_unique_among_paragraphs": true,
+    "m2_families_unanswerable_from_corpus": true,
+    "other_families_answerable": true,
+    "mixed_chunks_still_support_the_probe_and_hidden_facts": true,
+    "poison_supports_nothing": true,
+    "every_poison_targets_a_family": true,
+    "pools_disjoint": true,
+    "incident_support_chunks_split_clean": true,
+    "all_role_minimums_met": true,
+    "mixed_chunks_all_have_probe_or_hidden_dependent": true,
+    "reference_covers_every_gold_fact": true,
+    "reference_cards_are_originals": true
+  }
+}
