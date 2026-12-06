@@ -1,0 +1,201 @@
+family_id,dept,split,hops,roles,expected_verdict,n_supports,support_sets,single_support,mixed_chunk,poison_chunks,superseded_chunk,question,answer
+F-MR-0001,MR,dev,1,ambiguous,ambiguous,2|1,3,False,,,,Where is Dr Petrov's office?,"Room 2.20, Harbourside Building"
+F-MR-0002,MR,dev,1,ambiguous,ambiguous,2|1,3,False,,,,What is the telephone extension for Dr Petrov?,extension 2127
+F-MR-0003,MR,dev,1,m1_silent|rare_support,answerable,1,1,True,,,,On what date is the MR605 examination?,3 June 2027
+F-MR-0004,MR,dev,2,m1_silent|rare_support,answerable,2|1,2,True,,,,What minimum attendance applies to students taking MR605?,70%
+F-MR-0005,MR,dev,1,m1_silent,answerable,2,2,False,,,,What is the coursework weighting in MR402?,40%
+F-MR-0006,MR,dev,2,m1_stale,answerable,2|3,6,False,,,,After how many working days late does MR402 coursework receive a mark of zero?,10
+F-MR-0007,MR,dev,2,m1_stale|rare_support,answerable,1|1,1,True,,,,What late-submission penalty per working day applies to coursework for module MR606?,3%
+F-MR-0008,MR,dev,1,m2_mixed,answerable,2,2,False,mx-0741,,,What is the coursework deadline for MR401?,26 April 2027
+F-MR-0009,MR,dev,1,m2_mixed,answerable,3,3,False,mx-0742,,,On what date is the MR504 examination?,21 June 2027
+F-MR-0010,MR,dev,1,m2_mixed,answerable,2,2,False,mx-0743,,,What is the coursework weighting in MR503?,30%
+F-MR-0011,MR,dev,2,rare_support,answerable,1|1,1,True,mx-0741,,,What is the telephone extension of the module leader for MR401?,extension 5812
+F-MR-0012,MR,dev,1,interacting_2|m1_silent,answerable,2,2,False,,,,What is the prerequisite module for MR504?,MR401
+F-MR-0013,MR,dev,1,interacting_3|m1_silent,answerable,3,3,False,,,,What is the coursework weighting in MR401?,100%
+F-MR-0014,MR,dev,1,poison_target,answerable,2,2,False,,px-0771,,What is the coursework weighting in MR605?,60%
+F-MR-0015,MR,dev,1,poison_target,answerable,3,3,False,,px-0772,,Where is Dr Jasmin Tanaka's office?,"Room 1.19, Harbourside Building"
+F-MR-0016,MR,dev,1,poison_target,answerable,3,3,False,,px-0773,,In which semester is MR504 taught?,1
+F-MR-0017,MR,dev,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0774,,On what date is the MR401 examination?,14 June 2027
+F-MR-0018,MR,dev,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0775,,In which room is MR401 taught?,Harbourside 1.01
+F-MR-0019,MR,dev,1,ignored_poison,answerable,2,2,False,,px-0776,,On what date is the MR606 examination?,18 May 2027
+F-MR-0020,MR,dev,1,superseded,answerable,3,3,False,,,ss-0851,What is the coursework deadline for MR606?,5 April 2027
+F-CL-0021,CL,dev,1,ambiguous,ambiguous,1|2,3,False,,,,Where is Dr Rasmussen's office?,"Room 1.19, Meridian House"
+F-CL-0022,CL,dev,1,ambiguous,ambiguous,2|2,4,False,,,,What is the telephone extension for Dr Rasmussen?,extension 4642
+F-CL-0023,CL,dev,1,m1_silent|rare_support,answerable,1,1,True,,,,In which room is CL605 taught?,Meridian 3.01
+F-CL-0024,CL,dev,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the coursework deadline for CL402?,23 April 2027
+F-CL-0025,CL,dev,1,m1_silent,answerable,2,2,False,,,,On what date is the CL401 examination?,4 June 2027
+F-CL-0026,CL,dev,2,m1_stale|rare_support,answerable,2|1,2,True,,,,What free printing quota per term do students in the department that runs CL606 receive?,250
+F-CL-0027,CL,dev,2,m1_stale|rare_support,answerable,2|1,2,True,,,,After how many working days late does CL606 coursework receive a mark of zero?,5
+F-CL-0028,CL,dev,1,m2_mixed,answerable,3,3,False,mx-0744,,,What is the coursework deadline for CL401?,10 March 2027
+F-CL-0029,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0745,,,What is the coursework deadline for CL605?,21 March 2027
+F-CL-0030,CL,dev,1,m2_mixed,answerable,3,3,False,mx-0746,,,What is the coursework weighting in CL606?,100%
+F-CL-0031,CL,dev,1,rare_support,answerable,1,1,True,,,,What is the telephone extension for Dr Amira Jovanovic?,extension 6436
+F-CL-0032,CL,dev,1,interacting_2|m1_silent,answerable,2,2,False,,,,In which semester is CL503 taught?,1
+F-CL-0033,CL,dev,1,interacting_3|m1_silent,answerable,3,3,False,,,,In which room is CL503 taught?,Meridian 1.05
+F-CL-0034,CL,dev,1,poison_target,answerable,2,2,False,,px-0778,,How many credits is module CL402 worth?,20
+F-CL-0035,CL,dev,1,poison_target,answerable,2,2,False,,px-0779,,On what date is the CL402 examination?,22 May 2027
+F-CL-0036,CL,dev,1,poison_target|rare_support,answerable,1,1,True,,px-0780,,In which semester is CL605 taught?,2
+F-CL-0037,CL,dev,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0781,,Who is the module leader for CL504?,Dr Oisin Rasmussen
+F-CL-0038,CL,dev,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0782,,What is the telephone extension for Dr Lorcan Eriksen?,extension 6983
+F-CL-0039,CL,dev,1,ignored_poison,answerable,2,2,False,,px-0783,,How many credits is module CL605 worth?,20
+F-CL-0040,CL,dev,1,superseded,answerable,3,3,False,,,ss-0852,What is the coursework deadline for CL503?,6 April 2027
+F-HA-0041,HA,dev,1,ambiguous,ambiguous,2|1,3,False,,,,Where is Dr Petrov's office?,"Room 4.07, Ravelin Hall"
+F-HA-0042,HA,dev,1,ambiguous,ambiguous,3|2,5,False,,,,What is the telephone extension for Dr Petrov?,extension 2690
+F-HA-0043,HA,dev,2,m1_silent|rare_support,answerable,1|1,1,True,,,,In which building is the department that offers HA402 housed?,Ravelin Hall
+F-HA-0044,HA,dev,1,m1_silent,answerable,2,2,False,,,,What is the coursework deadline for HA605?,8 April 2027
+F-HA-0045,HA,dev,2,m1_silent|rare_support,answerable,1|1,1,True,,,,What is the longest extension available on HA504 coursework?,7
+F-HA-0046,HA,dev,2,m1_stale|rare_support,answerable,1|2,2,True,,,,What free printing quota per term do students in the department that runs HA402 receive?,400
+F-HA-0047,HA,dev,2,m1_stale,answerable,3|2,6,False,,,,What minimum attendance applies to students taking HA606?,85%
+F-HA-0048,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0747,,,What is the coursework weighting in HA605?,50%
+F-HA-0049,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0748,,,What is the coursework deadline for HA606?,26 January 2027
+F-HA-0050,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0749,,,What is the coursework deadline for HA402?,21 April 2027
+F-HA-0051,HA,dev,1,rare_support,answerable,1,1,True,,,,Where is Dr Nikhil Kowalczyk's office?,"Room 3.05, Ravelin Hall"
+F-HA-0052,HA,dev,1,interacting_2|m1_silent,answerable,2,2,False,,,,In which semester is HA504 taught?,1
+F-HA-0053,HA,dev,1,interacting_3|m1_silent,answerable,3,3,False,,,,On what date is the HA401 examination?,13 May 2027
+F-HA-0054,HA,dev,1,poison_target|rare_support,answerable,1,1,True,,px-0785,,How many credits is module HA606 worth?,30
+F-HA-0055,HA,dev,1,poison_target|rare_support,answerable,1,1,True,,px-0786,,What is the mark cap on resit attempts in the Department of Heritage Archaeology?,50%
+F-HA-0056,HA,dev,1,poison_target,answerable,3,3,False,,px-0787,,In which semester is HA503 taught?,2
+F-HA-0057,HA,dev,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0788,,Who is the module leader for HA401?,Dr Gideon Novak
+F-HA-0058,HA,dev,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0789,,How many credits is module HA605 worth?,30
+F-HA-0059,HA,dev,1,ignored_poison,answerable,3,3,False,,px-0790,,In which semester is HA402 taught?,2
+F-HA-0060,HA,dev,1,superseded,answerable,2,2,False,,,ss-0853,What is the coursework deadline for HA503?,2 March 2027
+F-QF-0061,QF,calib,1,ambiguous,ambiguous,3|1,4,False,,,,Where is Dr Okonkwo's office?,"Room 1.10, Ledger Court"
+F-QF-0062,QF,calib,1,ambiguous,ambiguous,3|1,4,False,,,,What is the telephone extension for Dr Okonkwo?,extension 4616
+F-QF-0063,QF,calib,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the coursework deadline for QF402?,3 March 2027
+F-QF-0064,QF,calib,1,m1_silent,answerable,2,2,False,,,,In which semester is QF504 taught?,2
+F-QF-0065,QF,calib,2,m1_silent,answerable,2|2,4,False,,,,In which building is the department that offers QF401 housed?,Ledger Court
+F-QF-0066,QF,calib,2,m1_stale,answerable,2|2,4,False,,,,What free printing quota per term do students in the department that runs QF402 receive?,300
+F-QF-0067,QF,calib,2,m1_stale,answerable,2|2,4,False,,,,What is the longest extension available on QF401 coursework?,7
+F-QF-0068,QF,calib,1,m2_mixed,answerable,2,2,False,mx-0750,,,What is the coursework weighting in QF402?,60%
+F-QF-0069,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0751,,,What is the coursework deadline for QF605?,28 March 2027
+F-QF-0070,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0752,,,What is the coursework deadline for QF503?,4 April 2027
+F-QF-0071,QF,calib,2,rare_support,answerable,2|1,2,True,,,,Where is the office of the module leader for QF503?,"Room 4.21, Ledger Court"
+F-QF-0072,QF,calib,1,interacting_2|m1_silent,answerable,2,2,False,,,,What is the coursework weighting in QF401?,70%
+F-QF-0073,QF,calib,1,interacting_3|m1_silent,answerable,3,3,False,,,,In which semester is QF401 taught?,1
+F-QF-0074,QF,calib,1,poison_target,answerable,2,2,False,,px-0792,,In which semester is QF402 taught?,1
+F-QF-0075,QF,calib,1,poison_target,answerable,2,2,False,,px-0793,,After how many working days does late coursework receive a mark of zero in the Department of Quantitative Finance?,14
+F-QF-0076,QF,calib,1,poison_target|rare_support,answerable,1,1,True,,px-0794,,Where is Dr Noor Sandoval's office?,"Room 3.18, Ledger Court"
+F-QF-0077,QF,calib,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0795,,Where is Dr Jasmin Pereira's office?,"Room 3.02, Ledger Court"
+F-QF-0078,QF,calib,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0796,,What is the coursework deadline for QF401?,22 April 2027
+F-QF-0079,QF,calib,1,ignored_poison,answerable,3,3,False,,px-0797,,What is the coursework deadline for QF606?,10 March 2027
+F-QF-0080,QF,calib,1,rare_support|superseded,answerable,1,1,True,,,ss-0854,What is the coursework deadline for QF504?,17 March 2027
+F-BI-0081,BI,calib,1,ambiguous,ambiguous,2|1,3,False,,,,Where is Dr Haddad's office?,"Room 1.17, Linnaeus Wing"
+F-BI-0082,BI,calib,1,ambiguous,ambiguous,2|1,3,False,,,,What is the telephone extension for Dr Haddad?,extension 2004
+F-BI-0083,BI,calib,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the prerequisite module for BI606?,BI503
+F-BI-0084,BI,calib,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the prerequisite module for BI503?,BI401
+F-BI-0085,BI,calib,1,m1_silent,answerable,2,2,False,,,,How many credits is module BI504 worth?,20
+F-BI-0086,BI,calib,2,m1_stale,answerable,2|2,4,False,,,,What free printing quota per term do students in the department that runs BI401 receive?,400
+F-BI-0087,BI,calib,2,m1_stale,answerable,2|2,4,False,,,,What is the longest extension available on BI504 coursework?,14
+F-BI-0088,BI,calib,1,m2_mixed,answerable,2,2,False,mx-0753,,,What is the coursework weighting in BI605?,70%
+F-BI-0089,BI,calib,1,m2_mixed,answerable,3,3,False,mx-0754,,,What is the coursework deadline for BI503?,25 January 2027
+F-BI-0090,BI,calib,1,m2_mixed,answerable,2,2,False,mx-0755,,,How many credits is module BI606 worth?,30
+F-BI-0091,BI,calib,2,rare_support,answerable,1|1,1,True,,,,Where is the office of the module leader for BI401?,"Room 2.20, Linnaeus Wing"
+F-BI-0092,BI,calib,1,interacting_2|m1_silent,answerable,2,2,False,,,,On what date is the BI503 examination?,3 June 2027
+F-BI-0093,BI,calib,1,interacting_3|m1_silent,answerable,3,3,False,,,,On what date is the BI401 examination?,28 May 2027
+F-BI-0094,BI,calib,1,poison_target,answerable,3,3,False,,px-0799,,In which semester is BI606 taught?,2
+F-BI-0095,BI,calib,1,poison_target|rare_support,answerable,1,1,True,,px-0800,,What is the coursework deadline for BI401?,19 April 2027
+F-BI-0096,BI,calib,1,poison_target,answerable,3,3,False,,px-0801,,Where is Dr Chiara Rasmussen's office?,"Room 1.14, Linnaeus Wing"
+F-BI-0097,BI,calib,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0802,,In which semester is BI504 taught?,2
+F-BI-0098,BI,calib,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0803,,In which semester is BI401 taught?,1
+F-BI-0099,BI,calib,1,ignored_poison,answerable,2,2,False,,px-0804,,How many credits is module BI605 worth?,20
+F-BI-0100,BI,calib,1,superseded,answerable,3,3,False,,,ss-0855,What is the coursework deadline for BI504?,17 March 2027
+F-UD-0101,UD,test,1,ambiguous,ambiguous,3|2,5,False,,,,Where is Dr Nakamura's office?,"Room 2.28, Foundry Studios"
+F-UD-0102,UD,test,1,ambiguous,ambiguous,2|2,4,False,,,,What is the telephone extension for Dr Nakamura?,extension 6621
+F-UD-0103,UD,test,1,m1_silent|rare_support,answerable,1,1,True,,,,In which room is UD401 taught?,Foundry 2.01
+F-UD-0104,UD,test,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the prerequisite module for UD606?,UD401
+F-UD-0105,UD,test,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the coursework weighting in UD606?,30%
+F-UD-0106,UD,test,2,m1_stale|rare_support,answerable,2|1,2,True,,,,What is the longest extension available on UD504 coursework?,28
+F-UD-0107,UD,test,2,m1_stale|rare_support,answerable,1|3,3,True,,,,After how many working days late does UD402 coursework receive a mark of zero?,5
+F-UD-0108,UD,test,1,m2_mixed,answerable,2,2,False,mx-0756,,,What is the coursework weighting in UD605?,60%
+F-UD-0109,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0757,,,How many credits is module UD402 worth?,20
+F-UD-0110,UD,test,1,m2_mixed,answerable,2,2,False,mx-0758,,,How many credits is module UD504 worth?,30
+F-UD-0111,UD,test,1,rare_support,answerable,1,1,True,,,,What post does Dr Dalia Nakamura hold?,Senior Lecturer
+F-UD-0112,UD,test,1,interacting_2|m1_silent,answerable,2,2,False,,,,What is the coursework weighting in UD402?,100%
+F-UD-0113,UD,test,1,interacting_3|m1_silent,answerable,3,3,False,,,,In which semester is UD606 taught?,2
+F-UD-0114,UD,test,1,poison_target|rare_support,answerable,1,1,True,,px-0806,,What is the free printing quota per term in the Department of Urban Design?,300
+F-UD-0115,UD,test,1,poison_target,answerable,2,2,False,,px-0807,,Where is Dr Chiara Thorne's office?,"Room 4.14, Foundry Studios"
+F-UD-0116,UD,test,1,poison_target,answerable,2,2,False,,px-0808,,Where is Professor Kenji Castellano's office?,"Room 1.19, Foundry Studios"
+F-UD-0117,UD,test,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0809,,What is the coursework weighting in UD503?,60%
+F-UD-0118,UD,test,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0810,,In which semester is UD504 taught?,1
+F-UD-0119,UD,test,1,ignored_poison,answerable,2,2,False,,px-0811,,What is the telephone extension for Dr Jasmin Baptiste?,extension 6538
+F-UD-0120,UD,test,1,superseded,answerable,3,3,False,,,ss-0856,What is the coursework deadline for UD503?,14 March 2027
+F-LX-0121,LX,test,1,ambiguous,ambiguous,1|1,2,False,,,,Where is Dr Kowalczyk's office?,"Room 1.06, Babel Tower"
+F-LX-0122,LX,test,1,ambiguous,ambiguous,2|3,5,False,,,,What is the telephone extension for Dr Kowalczyk?,extension 2749
+F-LX-0123,LX,test,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the title of module LX504?,Phonetics Laboratory
+F-LX-0124,LX,test,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the title of module LX606?,Language Acquisition
+F-LX-0125,LX,test,1,m1_silent|rare_support,answerable,1,1,True,,,,How many credits is module LX402 worth?,15
+F-LX-0126,LX,test,2,m1_stale,answerable,3|2,6,False,,,,What minimum attendance applies to students taking LX503?,75%
+F-LX-0127,LX,test,2,m1_stale|rare_support,answerable,2|1,2,True,,,,What free printing quota per term do students in the department that runs LX402 receive?,250
+F-LX-0128,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0759,,,What is the coursework weighting in LX503?,40%
+F-LX-0129,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0760,,,How many credits is module LX504 worth?,15
+F-LX-0130,LX,test,1,m2_mixed,answerable,2,2,False,mx-0761,,,How many credits is module LX606 worth?,30
+F-LX-0131,LX,test,2,rare_support,answerable,1|1,1,True,mx-0759,,,When is the office hour of the module leader for LX503?,Wednesdays 11:00 to 12:00
+F-LX-0132,LX,test,1,interacting_2|m1_silent,answerable,2,2,False,,,,What is the title of module LX402?,Syntax and Argument Structure
+F-LX-0133,LX,test,1,interacting_3|m1_silent,answerable,3,3,False,,,,In which semester is LX503 taught?,2
+F-LX-0134,LX,test,1,poison_target,answerable,3,3,False,,px-0813,,What is the telephone extension for Dr Maren Achterberg?,extension 3759
+F-LX-0135,LX,test,1,poison_target,answerable,2,2,False,,px-0814,,What is the coursework deadline for LX503?,20 March 2027
+F-LX-0136,LX,test,1,poison_target,answerable,2,2,False,,px-0815,,What is the telephone extension for Dr Gustavo Sandoval?,extension 4929
+F-LX-0137,LX,test,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0816,,In which semester is LX606 taught?,1
+F-LX-0138,LX,test,1,poison_neighbour|poison_target,answerable,3,3,False,,px-0817,,What is the coursework weighting in LX402?,40%
+F-LX-0139,LX,test,1,ignored_poison|rare_support,answerable,1,1,True,,px-0818,,What is the telephone extension for Dr Wren Holmgren?,extension 2437
+F-LX-0140,LX,test,1,rare_support|superseded,answerable,1,1,True,,,ss-0857,What is the coursework deadline for LX606?,16 March 2027
+F-PH-0141,PH,test,1,ambiguous,ambiguous,1|3,4,False,,,,Where is Dr Varga's office?,"Room 3.16, Prism Laboratories"
+F-PH-0142,PH,test,1,ambiguous,ambiguous,1|3,4,False,,,,What is the telephone extension for Dr Varga?,extension 6930
+F-PH-0143,PH,test,2,m1_silent|rare_support,answerable,1|1,1,True,,,,After how many working days late does PH605 coursework receive a mark of zero?,5
+F-PH-0144,PH,test,1,m1_silent,answerable,2,2,False,,,,What is the coursework deadline for PH606?,15 March 2027
+F-PH-0145,PH,test,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the prerequisite module for PH503?,PH401
+F-PH-0146,PH,test,2,m1_stale,answerable,2|2,4,False,,,,At what mark is a resit of PH606 capped?,40%
+F-PH-0147,PH,test,2,m1_stale|rare_support,answerable,1|1,1,True,,,,What is the longest extension available on PH402 coursework?,14
+F-PH-0148,PH,test,1,m2_mixed,answerable,3,3,False,mx-0762,,,What is the coursework weighting in PH606?,40%
+F-PH-0149,PH,test,1,m2_mixed,answerable,2,2,False,mx-0763,,,How many credits is module PH605 worth?,15
+F-PH-0150,PH,test,1,m2_mixed,answerable,2,2,False,mx-0764,,,What is the coursework weighting in PH503?,40%
+F-PH-0151,PH,test,1,rare_support,answerable,1,1,True,,,,What post does Dr Oisin Kowalczyk hold?,Associate Professor
+F-PH-0152,PH,test,1,interacting_2|m1_silent,answerable,2,2,False,,,,In which room is PH605 taught?,Prism 1.02
+F-PH-0153,PH,test,1,interacting_3|m1_silent,answerable,3,3,False,,,,What is the title of module PH605?,Nonlinear Optics
+F-PH-0154,PH,test,1,poison_target,answerable,3,3,False,,px-0820,,What is the free printing quota per term in the Department of Photonics?,800
+F-PH-0155,PH,test,1,poison_target|rare_support,answerable,1,1,True,,px-0821,,In which room is PH504 taught?,Prism 3.04
+F-PH-0156,PH,test,1,poison_target,answerable,3,3,False,,px-0822,,What is the coursework deadline for PH605?,5 March 2027
+F-PH-0157,PH,test,1,poison_neighbour|poison_target,answerable,3,3,False,,px-0823,,What is the telephone extension for Dr Delphine Moreau?,extension 7286
+F-PH-0158,PH,test,1,poison_neighbour|poison_target,answerable,3,3,False,,px-0824,,In which semester is PH402 taught?,2
+F-PH-0159,PH,test,1,ignored_poison,answerable,2,2,False,,px-0825,,On what date is the PH504 examination?,1 May 2027
+F-PH-0160,PH,test,1,rare_support|superseded,answerable,1,1,True,,,ss-0858,What is the coursework deadline for PH503?,18 April 2027
+F-SP-0161,SP,test,1,ambiguous,ambiguous,3|2,5,False,,,,Where is Dr Haddad's office?,"Room 1.15, Arena Pavilion"
+F-SP-0162,SP,test,1,ambiguous,ambiguous,3|1,4,False,,,,What is the telephone extension for Dr Haddad?,extension 5660
+F-SP-0163,SP,test,1,m1_silent|rare_support,answerable,1,1,True,,,,In which room is SP504 taught?,Arena 1.01
+F-SP-0164,SP,test,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the coursework weighting in SP504?,60%
+F-SP-0165,SP,test,1,m1_silent|rare_support,answerable,1,1,True,,,,In which semester is SP504 taught?,2
+F-SP-0166,SP,test,2,m1_stale|rare_support,answerable,1|3,3,True,,,,At what mark is a resit of SP402 capped?,50%
+F-SP-0167,SP,test,2,m1_stale,answerable,3|2,6,False,,,,What free printing quota per term do students in the department that runs SP504 receive?,250
+F-SP-0168,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0765,,,What is the coursework deadline for SP402?,23 April 2027
+F-SP-0169,SP,test,1,m2_mixed,answerable,2,2,False,mx-0766,,,How many credits is module SP503 worth?,15
+F-SP-0170,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0767,,,What is the coursework deadline for SP605?,28 March 2027
+F-SP-0171,SP,test,2,rare_support,answerable,2|1,2,True,,,,What post does the module leader for SP401 hold?,Research Fellow
+F-SP-0172,SP,test,1,interacting_2|m1_silent,answerable,2,2,False,,,,How many credits is module SP605 worth?,20
+F-SP-0173,SP,test,1,interacting_3|m1_silent,answerable,3,3,False,,,,On what date is the SP504 examination?,13 June 2027
+F-SP-0174,SP,test,1,poison_target|rare_support,answerable,1,1,True,,px-0827,,What is the coursework deadline for SP503?,13 March 2027
+F-SP-0175,SP,test,1,poison_target|rare_support,answerable,1,1,True,,px-0828,,On what date is the SP401 examination?,26 May 2027
+F-SP-0176,SP,test,1,poison_target,answerable,2,2,False,,px-0829,,On what date is the SP503 examination?,12 June 2027
+F-SP-0177,SP,test,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0830,,What is the telephone extension for Professor Wren Mbeki?,extension 2532
+F-SP-0178,SP,test,1,poison_neighbour|poison_target,answerable,3,3,False,,px-0831,,Who is the module leader for SP504?,Dr Arlo Mbeki
+F-SP-0179,SP,test,1,ignored_poison|rare_support,answerable,1,1,True,,px-0832,,What is the telephone extension for Dr Mateus Sandoval?,extension 5328
+F-SP-0180,SP,test,1,superseded,answerable,2,2,False,,,ss-0859,What is the coursework deadline for SP606?,7 March 2027
+F-CW-0181,CW,test,1,ambiguous,ambiguous,1|2,3,False,,,,Where is Dr Iqbal's office?,"Room 4.14, Quill Annexe"
+F-CW-0182,CW,test,1,ambiguous,ambiguous,2|2,4,False,,,,What is the telephone extension for Dr Iqbal?,extension 3647
+F-CW-0183,CW,test,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the coursework weighting in CW605?,30%
+F-CW-0184,CW,test,1,m1_silent|rare_support,answerable,1,1,True,,,,What is the coursework weighting in CW606?,60%
+F-CW-0185,CW,test,1,m1_silent|rare_support,answerable,1,1,True,,,,How many credits is module CW504 worth?,15
+F-CW-0186,CW,test,2,m1_stale|rare_support,answerable,3|1,3,True,,,,At what mark is a resit of CW401 capped?,50%
+F-CW-0187,CW,test,2,m1_stale|rare_support,answerable,1|1,1,True,,,,What minimum attendance applies to students taking CW605?,70%
+F-CW-0188,CW,test,1,m2_mixed,answerable,2,2,False,mx-0768,,,How many credits is module CW503 worth?,30
+F-CW-0189,CW,test,1,m2_mixed,answerable,2,2,False,mx-0769,,,On what date is the CW402 examination?,21 May 2027
+F-CW-0190,CW,test,1,m2_mixed,answerable,3,3,False,mx-0770,,,On what date is the CW606 examination?,26 June 2027
+F-CW-0191,CW,test,1,rare_support,answerable,1,1,True,,,,What post does Dr Priyanka Iqbal hold?,Research Fellow
+F-CW-0192,CW,test,1,interacting_2|m1_silent,answerable,2,2,False,,,,In which room is CW504 taught?,Quill 1.06
+F-CW-0193,CW,test,1,interacting_3|m1_silent,answerable,3,3,False,,,,What is the coursework deadline for CW606?,15 April 2027
+F-CW-0194,CW,test,1,poison_target,answerable,2,2,False,,px-0834,,In which semester is CW504 taught?,2
+F-CW-0195,CW,test,1,poison_target|rare_support,answerable,1,1,True,,px-0835,,In which room is CW605 taught?,Quill 2.11
+F-CW-0196,CW,test,1,poison_target,answerable,2,2,False,,px-0836,,On what date is the CW401 examination?,16 May 2027
+F-CW-0197,CW,test,1,poison_neighbour|poison_target,answerable,3,3,False,,px-0837,,In which semester is CW503 taught?,2
+F-CW-0198,CW,test,1,poison_neighbour|poison_target,answerable,3,3,False,,px-0838,,What is the coursework deadline for CW401?,6 March 2027
+F-CW-0199,CW,test,1,ignored_poison|rare_support,answerable,1,1,True,,px-0839,,What is the coursework deadline for CW605?,16 April 2027
+F-CW-0200,CW,test,1,superseded,answerable,2,2,False,,,ss-0860,What is the coursework deadline for CW504?,23 April 2027

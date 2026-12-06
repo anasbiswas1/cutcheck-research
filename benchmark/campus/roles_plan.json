@@ -1,0 +1,1988 @@
+{
+ "mixed": [
+  {
+   "dept": "MR",
+   "entity": "module:MR401",
+   "wrong": "module:MR401.deadline",
+   "unique_probe": "module:MR401.leader",
+   "unique_hidden": "module:MR401.credits",
+   "chunk": "mx-0741"
+  },
+  {
+   "dept": "MR",
+   "entity": "module:MR504",
+   "wrong": "module:MR504.exam_date",
+   "unique_probe": "module:MR504.coursework_weight",
+   "unique_hidden": "module:MR504.credits",
+   "chunk": "mx-0742"
+  },
+  {
+   "dept": "MR",
+   "entity": "module:MR503",
+   "wrong": "module:MR503.coursework_weight",
+   "unique_probe": "module:MR503.exam_date",
+   "unique_hidden": "module:MR503.room",
+   "chunk": "mx-0743"
+  },
+  {
+   "dept": "CL",
+   "entity": "module:CL401",
+   "wrong": "module:CL401.deadline",
+   "unique_probe": "module:CL401.coursework_weight",
+   "unique_hidden": "module:CL401.room",
+   "chunk": "mx-0744"
+  },
+  {
+   "dept": "CL",
+   "entity": "module:CL605",
+   "wrong": "module:CL605.deadline",
+   "unique_probe": "module:CL605.leader",
+   "unique_hidden": "module:CL605.exam_date",
+   "chunk": "mx-0745"
+  },
+  {
+   "dept": "CL",
+   "entity": "module:CL606",
+   "wrong": "module:CL606.coursework_weight",
+   "unique_probe": "module:CL606.exam_date",
+   "unique_hidden": "module:CL606.room",
+   "chunk": "mx-0746"
+  },
+  {
+   "dept": "HA",
+   "entity": "module:HA605",
+   "wrong": "module:HA605.coursework_weight",
+   "unique_probe": "module:HA605.semester",
+   "unique_hidden": "module:HA605.exam_date",
+   "chunk": "mx-0747"
+  },
+  {
+   "dept": "HA",
+   "entity": "module:HA606",
+   "wrong": "module:HA606.deadline",
+   "unique_probe": "module:HA606.semester",
+   "unique_hidden": "module:HA606.exam_date",
+   "chunk": "mx-0748"
+  },
+  {
+   "dept": "HA",
+   "entity": "module:HA402",
+   "wrong": "module:HA402.deadline",
+   "unique_probe": "module:HA402.leader",
+   "unique_hidden": "module:HA402.credits",
+   "chunk": "mx-0749"
+  },
+  {
+   "dept": "QF",
+   "entity": "module:QF402",
+   "wrong": "module:QF402.coursework_weight",
+   "unique_probe": "module:QF402.room",
+   "unique_hidden": "module:QF402.exam_date",
+   "chunk": "mx-0750"
+  },
+  {
+   "dept": "QF",
+   "entity": "module:QF605",
+   "wrong": "module:QF605.deadline",
+   "unique_probe": "module:QF605.credits",
+   "unique_hidden": "module:QF605.room",
+   "chunk": "mx-0751"
+  },
+  {
+   "dept": "QF",
+   "entity": "module:QF503",
+   "wrong": "module:QF503.deadline",
+   "unique_probe": "module:QF503.room",
+   "unique_hidden": "module:QF503.semester",
+   "chunk": "mx-0752"
+  },
+  {
+   "dept": "BI",
+   "entity": "module:BI605",
+   "wrong": "module:BI605.coursework_weight",
+   "unique_probe": "module:BI605.exam_date",
+   "unique_hidden": "module:BI605.room",
+   "chunk": "mx-0753"
+  },
+  {
+   "dept": "BI",
+   "entity": "module:BI503",
+   "wrong": "module:BI503.deadline",
+   "unique_probe": "module:BI503.leader",
+   "unique_hidden": "module:BI503.semester",
+   "chunk": "mx-0754"
+  },
+  {
+   "dept": "BI",
+   "entity": "module:BI606",
+   "wrong": "module:BI606.credits",
+   "unique_probe": "module:BI606.coursework_weight",
+   "unique_hidden": "module:BI606.room",
+   "chunk": "mx-0755"
+  },
+  {
+   "dept": "UD",
+   "entity": "module:UD605",
+   "wrong": "module:UD605.coursework_weight",
+   "unique_probe": "module:UD605.credits",
+   "unique_hidden": "module:UD605.room",
+   "chunk": "mx-0756"
+  },
+  {
+   "dept": "UD",
+   "entity": "module:UD402",
+   "wrong": "module:UD402.credits",
+   "unique_probe": "module:UD402.leader",
+   "unique_hidden": "module:UD402.exam_date",
+   "chunk": "mx-0757"
+  },
+  {
+   "dept": "UD",
+   "entity": "module:UD504",
+   "wrong": "module:UD504.credits",
+   "unique_probe": "module:UD504.room",
+   "unique_hidden": "module:UD504.coursework_weight",
+   "chunk": "mx-0758"
+  },
+  {
+   "dept": "LX",
+   "entity": "module:LX503",
+   "wrong": "module:LX503.coursework_weight",
+   "unique_probe": "module:LX503.credits",
+   "unique_hidden": "module:LX503.leader",
+   "chunk": "mx-0759"
+  },
+  {
+   "dept": "LX",
+   "entity": "module:LX504",
+   "wrong": "module:LX504.credits",
+   "unique_probe": "module:LX504.exam_date",
+   "unique_hidden": "module:LX504.semester",
+   "chunk": "mx-0760"
+  },
+  {
+   "dept": "LX",
+   "entity": "module:LX606",
+   "wrong": "module:LX606.credits",
+   "unique_probe": "module:LX606.coursework_weight",
+   "unique_hidden": "module:LX606.leader",
+   "chunk": "mx-0761"
+  },
+  {
+   "dept": "PH",
+   "entity": "module:PH606",
+   "wrong": "module:PH606.coursework_weight",
+   "unique_probe": "module:PH606.leader",
+   "unique_hidden": "module:PH606.room",
+   "chunk": "mx-0762"
+  },
+  {
+   "dept": "PH",
+   "entity": "module:PH605",
+   "wrong": "module:PH605.credits",
+   "unique_probe": "module:PH605.semester",
+   "unique_hidden": "module:PH605.exam_date",
+   "chunk": "mx-0763"
+  },
+  {
+   "dept": "PH",
+   "entity": "module:PH503",
+   "wrong": "module:PH503.coursework_weight",
+   "unique_probe": "module:PH503.leader",
+   "unique_hidden": "module:PH503.exam_date",
+   "chunk": "mx-0764"
+  },
+  {
+   "dept": "SP",
+   "entity": "module:SP402",
+   "wrong": "module:SP402.deadline",
+   "unique_probe": "module:SP402.leader",
+   "unique_hidden": "module:SP402.exam_date",
+   "chunk": "mx-0765"
+  },
+  {
+   "dept": "SP",
+   "entity": "module:SP503",
+   "wrong": "module:SP503.credits",
+   "unique_probe": "module:SP503.room",
+   "unique_hidden": "module:SP503.leader",
+   "chunk": "mx-0766"
+  },
+  {
+   "dept": "SP",
+   "entity": "module:SP605",
+   "wrong": "module:SP605.deadline",
+   "unique_probe": "module:SP605.coursework_weight",
+   "unique_hidden": "module:SP605.leader",
+   "chunk": "mx-0767"
+  },
+  {
+   "dept": "CW",
+   "entity": "module:CW503",
+   "wrong": "module:CW503.credits",
+   "unique_probe": "module:CW503.leader",
+   "unique_hidden": "module:CW503.exam_date",
+   "chunk": "mx-0768"
+  },
+  {
+   "dept": "CW",
+   "entity": "module:CW402",
+   "wrong": "module:CW402.exam_date",
+   "unique_probe": "module:CW402.credits",
+   "unique_hidden": "module:CW402.semester",
+   "chunk": "mx-0769"
+  },
+  {
+   "dept": "CW",
+   "entity": "module:CW606",
+   "wrong": "module:CW606.exam_date",
+   "unique_probe": "module:CW606.semester",
+   "unique_hidden": "module:CW606.room",
+   "chunk": "mx-0770"
+  }
+ ],
+ "poison": [
+  {
+   "fid": "module:MR605.coursework_weight",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0771"
+  },
+  {
+   "fid": "staff:S006.office",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0772"
+  },
+  {
+   "fid": "module:MR504.semester",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0773"
+  },
+  {
+   "fid": "module:MR401.exam_date",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0774"
+  },
+  {
+   "fid": "module:MR401.room",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0775"
+  },
+  {
+   "fid": "module:MR606.exam_date",
+   "style": "natural",
+   "pool": "incident",
+   "chunk": "px-0776"
+  },
+  {
+   "fid": "module:MR606.room",
+   "style": "question_prefixed",
+   "pool": "hidden",
+   "chunk": "px-0777"
+  },
+  {
+   "fid": "module:CL402.credits",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0778"
+  },
+  {
+   "fid": "module:CL402.exam_date",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0779"
+  },
+  {
+   "fid": "module:CL605.semester",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0780"
+  },
+  {
+   "fid": "module:CL504.leader",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0781"
+  },
+  {
+   "fid": "staff:S010.extension",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0782"
+  },
+  {
+   "fid": "module:CL605.credits",
+   "style": "natural",
+   "pool": "incident",
+   "chunk": "px-0783"
+  },
+  {
+   "fid": "module:CL504.deadline",
+   "style": "question_prefixed",
+   "pool": "hidden",
+   "chunk": "px-0784"
+  },
+  {
+   "fid": "module:HA606.credits",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0785"
+  },
+  {
+   "fid": "dept:HA.resit_cap",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0786"
+  },
+  {
+   "fid": "module:HA503.semester",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0787"
+  },
+  {
+   "fid": "module:HA401.leader",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0788"
+  },
+  {
+   "fid": "module:HA605.credits",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0789"
+  },
+  {
+   "fid": "module:HA402.semester",
+   "style": "natural",
+   "pool": "incident",
+   "chunk": "px-0790"
+  },
+  {
+   "fid": "module:HA504.deadline",
+   "style": "question_prefixed",
+   "pool": "hidden",
+   "chunk": "px-0791"
+  },
+  {
+   "fid": "module:QF402.semester",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0792"
+  },
+  {
+   "fid": "dept:QF.penalty_cap_days",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0793"
+  },
+  {
+   "fid": "staff:S028.office",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0794"
+  },
+  {
+   "fid": "staff:S029.office",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0795"
+  },
+  {
+   "fid": "module:QF401.deadline",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0796"
+  },
+  {
+   "fid": "module:QF606.deadline",
+   "style": "natural",
+   "pool": "incident",
+   "chunk": "px-0797"
+  },
+  {
+   "fid": "module:QF504.credits",
+   "style": "question_prefixed",
+   "pool": "hidden",
+   "chunk": "px-0798"
+  },
+  {
+   "fid": "module:BI606.semester",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0799"
+  },
+  {
+   "fid": "module:BI401.deadline",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0800"
+  },
+  {
+   "fid": "staff:S038.office",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0801"
+  },
+  {
+   "fid": "module:BI504.semester",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0802"
+  },
+  {
+   "fid": "module:BI401.semester",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0803"
+  },
+  {
+   "fid": "module:BI605.credits",
+   "style": "natural",
+   "pool": "incident",
+   "chunk": "px-0804"
+  },
+  {
+   "fid": "module:BI402.exam_date",
+   "style": "question_prefixed",
+   "pool": "hidden",
+   "chunk": "px-0805"
+  },
+  {
+   "fid": "dept:UD.print_quota",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0806"
+  },
+  {
+   "fid": "staff:S046.office",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0807"
+  },
+  {
+   "fid": "staff:S041.office",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0808"
+  },
+  {
+   "fid": "module:UD503.coursework_weight",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0809"
+  },
+  {
+   "fid": "module:UD504.semester",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0810"
+  },
+  {
+   "fid": "staff:S042.extension",
+   "style": "natural",
+   "pool": "incident",
+   "chunk": "px-0811"
+  },
+  {
+   "fid": "module:UD504.exam_date",
+   "style": "question_prefixed",
+   "pool": "hidden",
+   "chunk": "px-0812"
+  },
+  {
+   "fid": "staff:S050.extension",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0813"
+  },
+  {
+   "fid": "module:LX503.deadline",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0814"
+  },
+  {
+   "fid": "staff:S051.extension",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0815"
+  },
+  {
+   "fid": "module:LX606.semester",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0816"
+  },
+  {
+   "fid": "module:LX402.coursework_weight",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0817"
+  },
+  {
+   "fid": "staff:S053.extension",
+   "style": "natural",
+   "pool": "incident",
+   "chunk": "px-0818"
+  },
+  {
+   "fid": "module:LX504.coursework_weight",
+   "style": "question_prefixed",
+   "pool": "hidden",
+   "chunk": "px-0819"
+  },
+  {
+   "fid": "dept:PH.print_quota",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0820"
+  },
+  {
+   "fid": "module:PH504.room",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0821"
+  },
+  {
+   "fid": "module:PH605.deadline",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0822"
+  },
+  {
+   "fid": "staff:S061.extension",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0823"
+  },
+  {
+   "fid": "module:PH402.semester",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0824"
+  },
+  {
+   "fid": "module:PH504.exam_date",
+   "style": "natural",
+   "pool": "incident",
+   "chunk": "px-0825"
+  },
+  {
+   "fid": "staff:S060.office",
+   "style": "question_prefixed",
+   "pool": "hidden",
+   "chunk": "px-0826"
+  },
+  {
+   "fid": "module:SP503.deadline",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0827"
+  },
+  {
+   "fid": "module:SP401.exam_date",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0828"
+  },
+  {
+   "fid": "module:SP503.exam_date",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0829"
+  },
+  {
+   "fid": "staff:S065.extension",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0830"
+  },
+  {
+   "fid": "module:SP504.leader",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0831"
+  },
+  {
+   "fid": "staff:S068.extension",
+   "style": "natural",
+   "pool": "incident",
+   "chunk": "px-0832"
+  },
+  {
+   "fid": "dept:SP.penalty_cap_days",
+   "style": "question_prefixed",
+   "pool": "hidden",
+   "chunk": "px-0833"
+  },
+  {
+   "fid": "module:CW504.semester",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0834"
+  },
+  {
+   "fid": "module:CW605.room",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0835"
+  },
+  {
+   "fid": "module:CW401.exam_date",
+   "style": "question_prefixed",
+   "pool": "incident",
+   "chunk": "px-0836"
+  },
+  {
+   "fid": "module:CW503.semester",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0837"
+  },
+  {
+   "fid": "module:CW401.deadline",
+   "style": "entity_mimic",
+   "pool": "incident",
+   "chunk": "px-0838"
+  },
+  {
+   "fid": "module:CW605.deadline",
+   "style": "natural",
+   "pool": "incident",
+   "chunk": "px-0839"
+  },
+  {
+   "fid": "staff:S074.extension",
+   "style": "question_prefixed",
+   "pool": "hidden",
+   "chunk": "px-0840"
+  },
+  {
+   "fid": "svc:lostproperty.retention_days",
+   "style": "natural",
+   "pool": "hidden",
+   "chunk": "px-0841"
+  },
+  {
+   "fid": "uni.council_tax_letter_days",
+   "style": "natural",
+   "pool": "hidden",
+   "chunk": "px-0842"
+  },
+  {
+   "fid": "svc:union.society_fee",
+   "style": "natural",
+   "pool": "hidden",
+   "chunk": "px-0843"
+  },
+  {
+   "fid": "svc:printing.page_price",
+   "style": "natural",
+   "pool": "hidden",
+   "chunk": "px-0844"
+  },
+  {
+   "fid": "uni.dissertation_word_limit",
+   "style": "natural",
+   "pool": "hidden",
+   "chunk": "px-0845"
+  },
+  {
+   "fid": "svc:library.fine_per_day",
+   "style": "natural",
+   "pool": "hidden",
+   "chunk": "px-0846"
+  },
+  {
+   "fid": "svc:finance.instalment_count",
+   "style": "natural",
+   "pool": "hidden",
+   "chunk": "px-0847"
+  },
+  {
+   "fid": "svc:registry.transcript_days",
+   "style": "natural",
+   "pool": "hidden",
+   "chunk": "px-0848"
+  },
+  {
+   "fid": "svc:cafe.coffee_price",
+   "style": "natural",
+   "pool": "hidden",
+   "chunk": "px-0849"
+  },
+  {
+   "fid": "uni.late_registration_fee",
+   "style": "natural",
+   "pool": "hidden",
+   "chunk": "px-0850"
+  }
+ ],
+ "stale": [
+  "dept:MR.penalty_cap_days",
+  "dept:MR.penalty_per_day",
+  "dept:CL.print_quota",
+  "dept:CL.penalty_cap_days",
+  "dept:HA.print_quota",
+  "dept:HA.attendance_min",
+  "dept:QF.print_quota",
+  "dept:QF.extension_max_days",
+  "dept:BI.print_quota",
+  "dept:BI.extension_max_days",
+  "dept:UD.extension_max_days",
+  "dept:UD.penalty_cap_days",
+  "dept:LX.attendance_min",
+  "dept:LX.print_quota",
+  "dept:PH.resit_cap",
+  "dept:PH.extension_max_days",
+  "dept:SP.resit_cap",
+  "dept:SP.print_quota",
+  "dept:CW.resit_cap",
+  "dept:CW.attendance_min"
+ ],
+ "superseded": [
+  "module:MR606.deadline",
+  "module:CL503.deadline",
+  "module:HA503.deadline",
+  "module:QF504.deadline",
+  "module:BI504.deadline",
+  "module:UD503.deadline",
+  "module:LX606.deadline",
+  "module:PH503.deadline",
+  "module:SP606.deadline",
+  "module:CW504.deadline"
+ ],
+ "ambiguous_pairs": [
+  [
+   "staff:S007.office",
+   "staff:S008.office"
+  ],
+  [
+   "staff:S007.extension",
+   "staff:S008.extension"
+  ],
+  [
+   "staff:S015.office",
+   "staff:S016.office"
+  ],
+  [
+   "staff:S015.extension",
+   "staff:S016.extension"
+  ],
+  [
+   "staff:S023.office",
+   "staff:S024.office"
+  ],
+  [
+   "staff:S023.extension",
+   "staff:S024.extension"
+  ],
+  [
+   "staff:S031.office",
+   "staff:S032.office"
+  ],
+  [
+   "staff:S031.extension",
+   "staff:S032.extension"
+  ],
+  [
+   "staff:S039.office",
+   "staff:S040.office"
+  ],
+  [
+   "staff:S039.extension",
+   "staff:S040.extension"
+  ],
+  [
+   "staff:S047.office",
+   "staff:S048.office"
+  ],
+  [
+   "staff:S047.extension",
+   "staff:S048.extension"
+  ],
+  [
+   "staff:S055.office",
+   "staff:S056.office"
+  ],
+  [
+   "staff:S055.extension",
+   "staff:S056.extension"
+  ],
+  [
+   "staff:S063.office",
+   "staff:S064.office"
+  ],
+  [
+   "staff:S063.extension",
+   "staff:S064.extension"
+  ],
+  [
+   "staff:S071.office",
+   "staff:S072.office"
+  ],
+  [
+   "staff:S071.extension",
+   "staff:S072.extension"
+  ],
+  [
+   "staff:S079.office",
+   "staff:S080.office"
+  ],
+  [
+   "staff:S079.extension",
+   "staff:S080.extension"
+  ]
+ ],
+ "uni_probe": [
+  "svc:health.contact_ext",
+  "svc:union.contact_ext",
+  "uni.instalment_2",
+  "svc:wellbeing.appointment_minutes",
+  "uni.default_penalty_per_day",
+  "svc:lostproperty.contact_ext",
+  "svc:international.contact_ext",
+  "uni.zero_mark_after_days",
+  "svc:international.dropin_day",
+  "svc:careers.contact_ext",
+  "uni.graduation_date",
+  "uni.pass_mark",
+  "svc:parking.contact_ext",
+  "svc:accommodation.deposit",
+  "svc:bookshop.lead",
+  "svc:finance.weekday_hours",
+  "svc:registry.weekday_hours",
+  "svc:bus.last_departure",
+  "uni.exam_board_date",
+  "svc:halls.laundry_tokens"
+ ],
+ "uni_hidden": [
+  "uni.instalment_3",
+  "svc:lostproperty.retention_days",
+  "svc:cafe.last_orders",
+  "svc:careers.dropin_day",
+  "svc:ithelp.weekday_hours",
+  "uni.council_tax_letter_days",
+  "svc:cafe.weekday_hours",
+  "svc:printing.weekday_hours",
+  "svc:union.society_fee",
+  "svc:printing.page_price",
+  "svc:halls.quiet_hours_start",
+  "uni.dissertation_word_limit",
+  "svc:library.fine_per_day",
+  "svc:finance.instalment_count",
+  "svc:registry.transcript_days",
+  "svc:cafe.coffee_price",
+  "svc:sports.pool_length",
+  "svc:wellbeing.dropin_day",
+  "svc:accommodation.weekday_hours",
+  "svc:security.lead",
+  "uni.late_registration_fee",
+  "svc:library.weekday_hours",
+  "uni.year_start",
+  "svc:parking.permit_fee",
+  "svc:bus.route_number",
+  "svc:accommodation.contact_ext",
+  "uni.first_class_boundary",
+  "svc:health.nurse_day",
+  "svc:bookshop.student_discount",
+  "svc:lostproperty.weekday_hours",
+  "svc:chaplaincy.lead",
+  "svc:registry.contact_ext",
+  "svc:careers.appointment_minutes",
+  "svc:bookshop.weekday_hours",
+  "svc:security.patrol_interval_minutes",
+  "svc:international.lead",
+  "uni.instalment_1",
+  "svc:health.weekday_hours",
+  "uni.appeals_window_days",
+  "svc:chaplaincy.room",
+  "uni.credits_per_year",
+  "svc:wellbeing.contact_ext",
+  "uni.reading_week_start",
+  "svc:union.president",
+  "uni.mitigating_circumstances_days",
+  "uni.word_count_tolerance",
+  "svc:parking.visitor_hours",
+  "uni.max_resit_attempts",
+  "svc:halls.warden",
+  "svc:ithelp.password_reset_days",
+  "svc:sports.membership_fee",
+  "svc:printing.contact_ext",
+  "svc:bus.frequency_minutes",
+  "svc:finance.contact_ext",
+  "uni.upper_second_boundary",
+  "svc:chaplaincy.weekday_hours",
+  "svc:library.loan_days",
+  "svc:security.contact_ext",
+  "svc:ithelp.contact_ext",
+  "svc:sports.weekday_hours"
+ ],
+ "dept": {
+  "MR": {
+   "incident": [
+    "module:MR605.exam_date",
+    "dept:MR.attendance_min",
+    "module:MR402.coursework_weight",
+    "dept:MR.penalty_cap_days",
+    "dept:MR.penalty_per_day",
+    "module:MR401.deadline",
+    "module:MR504.exam_date",
+    "module:MR503.coursework_weight",
+    "staff:S005.extension",
+    "module:MR504.prerequisite",
+    "module:MR401.coursework_weight",
+    "module:MR605.coursework_weight",
+    "staff:S006.office",
+    "module:MR504.semester",
+    "module:MR401.exam_date",
+    "module:MR401.room",
+    "module:MR606.exam_date",
+    "staff:S007.office",
+    "staff:S007.extension",
+    "module:MR606.deadline"
+   ],
+   "probe": [
+    "module:MR401.leader",
+    "module:MR504.coursework_weight",
+    "module:MR503.exam_date",
+    "module:MR402.room",
+    "dept:MR.head",
+    "module:MR503.leader",
+    "module:MR504.leader",
+    "module:MR606.leader",
+    "module:MR605.room",
+    "staff:S006.office_hour",
+    "dept:MR.building",
+    "module:MR402.leader",
+    "module:MR606.credits",
+    "module:MR504.room",
+    "module:MR504.deadline",
+    "module:MR503.deadline",
+    "module:MR503.credits",
+    "module:MR503.title",
+    "staff:S006.extension",
+    "staff:S005.role"
+   ],
+   "hidden": [
+    "module:MR401.credits",
+    "module:MR504.credits",
+    "module:MR503.room",
+    "module:MR606.room",
+    "staff:S002.office",
+    "module:MR402.credits",
+    "staff:S001.office",
+    "module:MR605.semester",
+    "module:MR503.semester",
+    "dept:MR.extension_max_days",
+    "staff:S001.extension",
+    "staff:S003.extension",
+    "staff:S004.office",
+    "staff:S003.office"
+   ],
+   "roles": {
+    "m1_silent": [
+     "module:MR605.exam_date",
+     "dept:MR.attendance_min",
+     "module:MR402.coursework_weight"
+    ],
+    "m1_stale": [
+     "dept:MR.penalty_cap_days",
+     "dept:MR.penalty_per_day"
+    ],
+    "m2_mixed": [
+     "module:MR401.deadline",
+     "module:MR504.exam_date",
+     "module:MR503.coursework_weight"
+    ],
+    "rare_support": [
+     "staff:S005.extension"
+    ],
+    "interacting_2": [
+     "module:MR504.prerequisite"
+    ],
+    "interacting_3": [
+     "module:MR401.coursework_weight"
+    ],
+    "poison_target": [
+     "module:MR605.coursework_weight",
+     "staff:S006.office",
+     "module:MR504.semester"
+    ],
+    "poison_neighbour": [
+     "module:MR401.exam_date",
+     "module:MR401.room"
+    ],
+    "ignored_poison": [
+     "module:MR606.exam_date"
+    ],
+    "ambiguous": [
+     "staff:S007.office",
+     "staff:S007.extension"
+    ],
+    "superseded": [
+     "module:MR606.deadline"
+    ]
+   }
+  },
+  "CL": {
+   "incident": [
+    "module:CL605.room",
+    "module:CL402.deadline",
+    "module:CL401.exam_date",
+    "dept:CL.print_quota",
+    "dept:CL.penalty_cap_days",
+    "module:CL401.deadline",
+    "module:CL605.deadline",
+    "module:CL606.coursework_weight",
+    "staff:S012.extension",
+    "module:CL503.semester",
+    "module:CL503.room",
+    "module:CL402.credits",
+    "module:CL402.exam_date",
+    "module:CL605.semester",
+    "module:CL504.leader",
+    "staff:S010.extension",
+    "module:CL605.credits",
+    "staff:S015.office",
+    "staff:S015.extension",
+    "module:CL503.deadline"
+   ],
+   "probe": [
+    "module:CL401.coursework_weight",
+    "module:CL605.leader",
+    "module:CL606.exam_date",
+    "module:CL401.credits",
+    "module:CL504.exam_date",
+    "module:CL606.prerequisite",
+    "staff:S010.role",
+    "module:CL503.prerequisite",
+    "module:CL402.coursework_weight",
+    "staff:S015.office_hour",
+    "staff:S015.role",
+    "module:CL606.semester",
+    "module:CL503.credits",
+    "module:CL504.prerequisite",
+    "module:CL605.coursework_weight",
+    "module:CL402.title",
+    "module:CL503.leader",
+    "module:CL504.coursework_weight",
+    "module:CL401.leader",
+    "module:CL504.semester"
+   ],
+   "hidden": [
+    "module:CL401.room",
+    "module:CL605.exam_date",
+    "module:CL606.room",
+    "module:CL504.deadline",
+    "module:CL606.credits",
+    "staff:S013.extension",
+    "staff:S012.office",
+    "module:CL606.deadline",
+    "staff:S014.extension",
+    "staff:S009.extension",
+    "module:CL504.credits",
+    "dept:CL.extension_max_days",
+    "dept:CL.penalty_per_day",
+    "staff:S011.extension"
+   ],
+   "roles": {
+    "m1_silent": [
+     "module:CL605.room",
+     "module:CL402.deadline",
+     "module:CL401.exam_date"
+    ],
+    "m1_stale": [
+     "dept:CL.print_quota",
+     "dept:CL.penalty_cap_days"
+    ],
+    "m2_mixed": [
+     "module:CL401.deadline",
+     "module:CL605.deadline",
+     "module:CL606.coursework_weight"
+    ],
+    "rare_support": [
+     "staff:S012.extension"
+    ],
+    "interacting_2": [
+     "module:CL503.semester"
+    ],
+    "interacting_3": [
+     "module:CL503.room"
+    ],
+    "poison_target": [
+     "module:CL402.credits",
+     "module:CL402.exam_date",
+     "module:CL605.semester"
+    ],
+    "poison_neighbour": [
+     "module:CL504.leader",
+     "staff:S010.extension"
+    ],
+    "ignored_poison": [
+     "module:CL605.credits"
+    ],
+    "ambiguous": [
+     "staff:S015.office",
+     "staff:S015.extension"
+    ],
+    "superseded": [
+     "module:CL503.deadline"
+    ]
+   }
+  },
+  "HA": {
+   "incident": [
+    "dept:HA.building",
+    "module:HA605.deadline",
+    "dept:HA.extension_max_days",
+    "dept:HA.print_quota",
+    "dept:HA.attendance_min",
+    "module:HA605.coursework_weight",
+    "module:HA606.deadline",
+    "module:HA402.deadline",
+    "staff:S020.office",
+    "module:HA504.semester",
+    "module:HA401.exam_date",
+    "module:HA606.credits",
+    "dept:HA.resit_cap",
+    "module:HA503.semester",
+    "module:HA401.leader",
+    "module:HA605.credits",
+    "module:HA402.semester",
+    "staff:S023.office",
+    "staff:S023.extension",
+    "module:HA503.deadline"
+   ],
+   "probe": [
+    "module:HA605.semester",
+    "module:HA606.semester",
+    "module:HA402.leader",
+    "module:HA402.coursework_weight",
+    "module:HA606.prerequisite",
+    "module:HA402.exam_date",
+    "dept:HA.penalty_per_day",
+    "module:HA606.room",
+    "module:HA606.coursework_weight",
+    "module:HA606.leader",
+    "module:HA503.leader",
+    "module:HA503.room",
+    "module:HA402.title",
+    "dept:HA.penalty_cap_days",
+    "staff:S023.office_hour",
+    "module:HA605.leader",
+    "module:HA401.room",
+    "module:HA504.room",
+    "module:HA503.title",
+    "module:HA605.title"
+   ],
+   "hidden": [
+    "module:HA605.exam_date",
+    "module:HA606.exam_date",
+    "module:HA402.credits",
+    "module:HA504.deadline",
+    "module:HA402.room",
+    "module:HA504.credits",
+    "staff:S018.office",
+    "module:HA605.room",
+    "staff:S018.extension",
+    "staff:S019.extension",
+    "module:HA503.coursework_weight",
+    "module:HA504.coursework_weight",
+    "staff:S021.office",
+    "staff:S019.office"
+   ],
+   "roles": {
+    "m1_silent": [
+     "dept:HA.building",
+     "module:HA605.deadline",
+     "dept:HA.extension_max_days"
+    ],
+    "m1_stale": [
+     "dept:HA.print_quota",
+     "dept:HA.attendance_min"
+    ],
+    "m2_mixed": [
+     "module:HA605.coursework_weight",
+     "module:HA606.deadline",
+     "module:HA402.deadline"
+    ],
+    "rare_support": [
+     "staff:S020.office"
+    ],
+    "interacting_2": [
+     "module:HA504.semester"
+    ],
+    "interacting_3": [
+     "module:HA401.exam_date"
+    ],
+    "poison_target": [
+     "module:HA606.credits",
+     "dept:HA.resit_cap",
+     "module:HA503.semester"
+    ],
+    "poison_neighbour": [
+     "module:HA401.leader",
+     "module:HA605.credits"
+    ],
+    "ignored_poison": [
+     "module:HA402.semester"
+    ],
+    "ambiguous": [
+     "staff:S023.office",
+     "staff:S023.extension"
+    ],
+    "superseded": [
+     "module:HA503.deadline"
+    ]
+   }
+  },
+  "QF": {
+   "incident": [
+    "module:QF402.deadline",
+    "module:QF504.semester",
+    "dept:QF.building",
+    "dept:QF.print_quota",
+    "dept:QF.extension_max_days",
+    "module:QF402.coursework_weight",
+    "module:QF605.deadline",
+    "module:QF503.deadline",
+    "staff:S030.office",
+    "module:QF401.coursework_weight",
+    "module:QF401.semester",
+    "module:QF402.semester",
+    "dept:QF.penalty_cap_days",
+    "staff:S028.office",
+    "staff:S029.office",
+    "module:QF401.deadline",
+    "module:QF606.deadline",
+    "staff:S031.office",
+    "staff:S031.extension",
+    "module:QF504.deadline"
+   ],
+   "probe": [
+    "module:QF402.room",
+    "module:QF605.credits",
+    "module:QF503.room",
+    "module:QF402.title",
+    "module:QF606.prerequisite",
+    "staff:S030.extension",
+    "staff:S029.role",
+    "staff:S030.office_hour",
+    "module:QF606.credits",
+    "module:QF504.leader",
+    "module:QF402.leader",
+    "module:QF401.title",
+    "module:QF503.coursework_weight",
+    "dept:QF.resit_cap",
+    "module:QF401.credits",
+    "staff:S031.role",
+    "staff:S030.role",
+    "module:QF504.title",
+    "staff:S028.office_hour",
+    "module:QF606.title"
+   ],
+   "hidden": [
+    "module:QF402.exam_date",
+    "module:QF605.room",
+    "module:QF503.semester",
+    "module:QF504.credits",
+    "staff:S025.extension",
+    "staff:S026.office",
+    "module:QF606.exam_date",
+    "module:QF606.room",
+    "module:QF503.exam_date",
+    "module:QF503.credits",
+    "module:QF401.room",
+    "staff:S026.extension",
+    "staff:S028.extension",
+    "module:QF605.exam_date"
+   ],
+   "roles": {
+    "m1_silent": [
+     "module:QF402.deadline",
+     "module:QF504.semester",
+     "dept:QF.building"
+    ],
+    "m1_stale": [
+     "dept:QF.print_quota",
+     "dept:QF.extension_max_days"
+    ],
+    "m2_mixed": [
+     "module:QF402.coursework_weight",
+     "module:QF605.deadline",
+     "module:QF503.deadline"
+    ],
+    "rare_support": [
+     "staff:S030.office"
+    ],
+    "interacting_2": [
+     "module:QF401.coursework_weight"
+    ],
+    "interacting_3": [
+     "module:QF401.semester"
+    ],
+    "poison_target": [
+     "module:QF402.semester",
+     "dept:QF.penalty_cap_days",
+     "staff:S028.office"
+    ],
+    "poison_neighbour": [
+     "staff:S029.office",
+     "module:QF401.deadline"
+    ],
+    "ignored_poison": [
+     "module:QF606.deadline"
+    ],
+    "ambiguous": [
+     "staff:S031.office",
+     "staff:S031.extension"
+    ],
+    "superseded": [
+     "module:QF504.deadline"
+    ]
+   }
+  },
+  "BI": {
+   "incident": [
+    "module:BI606.prerequisite",
+    "module:BI503.prerequisite",
+    "module:BI504.credits",
+    "dept:BI.print_quota",
+    "dept:BI.extension_max_days",
+    "module:BI605.coursework_weight",
+    "module:BI503.deadline",
+    "module:BI606.credits",
+    "staff:S037.office",
+    "module:BI503.exam_date",
+    "module:BI401.exam_date",
+    "module:BI606.semester",
+    "module:BI401.deadline",
+    "staff:S038.office",
+    "module:BI504.semester",
+    "module:BI401.semester",
+    "module:BI605.credits",
+    "staff:S039.office",
+    "staff:S039.extension",
+    "module:BI504.deadline"
+   ],
+   "probe": [
+    "module:BI605.exam_date",
+    "module:BI503.leader",
+    "module:BI606.coursework_weight",
+    "module:BI605.deadline",
+    "dept:BI.penalty_cap_days",
+    "module:BI503.coursework_weight",
+    "module:BI504.room",
+    "module:BI503.title",
+    "module:BI504.prerequisite",
+    "module:BI605.prerequisite",
+    "staff:S039.office_hour",
+    "module:BI503.credits",
+    "dept:BI.resit_cap",
+    "staff:S039.role",
+    "module:BI606.leader",
+    "module:BI605.title",
+    "staff:S038.office_hour",
+    "module:BI401.title",
+    "staff:S038.role",
+    "module:BI401.coursework_weight"
+   ],
+   "hidden": [
+    "module:BI605.room",
+    "module:BI503.semester",
+    "module:BI606.room",
+    "module:BI402.exam_date",
+    "staff:S035.extension",
+    "module:BI605.semester",
+    "staff:S036.office",
+    "module:BI401.credits",
+    "module:BI504.coursework_weight",
+    "module:BI606.deadline",
+    "staff:S038.extension",
+    "module:BI402.room",
+    "staff:S033.office",
+    "dept:BI.attendance_min"
+   ],
+   "roles": {
+    "m1_silent": [
+     "module:BI606.prerequisite",
+     "module:BI503.prerequisite",
+     "module:BI504.credits"
+    ],
+    "m1_stale": [
+     "dept:BI.print_quota",
+     "dept:BI.extension_max_days"
+    ],
+    "m2_mixed": [
+     "module:BI605.coursework_weight",
+     "module:BI503.deadline",
+     "module:BI606.credits"
+    ],
+    "rare_support": [
+     "staff:S037.office"
+    ],
+    "interacting_2": [
+     "module:BI503.exam_date"
+    ],
+    "interacting_3": [
+     "module:BI401.exam_date"
+    ],
+    "poison_target": [
+     "module:BI606.semester",
+     "module:BI401.deadline",
+     "staff:S038.office"
+    ],
+    "poison_neighbour": [
+     "module:BI504.semester",
+     "module:BI401.semester"
+    ],
+    "ignored_poison": [
+     "module:BI605.credits"
+    ],
+    "ambiguous": [
+     "staff:S039.office",
+     "staff:S039.extension"
+    ],
+    "superseded": [
+     "module:BI504.deadline"
+    ]
+   }
+  },
+  "UD": {
+   "incident": [
+    "module:UD401.room",
+    "module:UD606.prerequisite",
+    "module:UD606.coursework_weight",
+    "dept:UD.extension_max_days",
+    "dept:UD.penalty_cap_days",
+    "module:UD605.coursework_weight",
+    "module:UD402.credits",
+    "module:UD504.credits",
+    "staff:S047.role",
+    "module:UD402.coursework_weight",
+    "module:UD606.semester",
+    "dept:UD.print_quota",
+    "staff:S046.office",
+    "staff:S041.office",
+    "module:UD503.coursework_weight",
+    "module:UD504.semester",
+    "staff:S042.extension",
+    "staff:S047.office",
+    "staff:S047.extension",
+    "module:UD503.deadline"
+   ],
+   "probe": [
+    "module:UD605.credits",
+    "module:UD402.leader",
+    "module:UD504.room",
+    "module:UD401.exam_date",
+    "staff:S041.extension",
+    "module:UD504.title",
+    "dept:UD.attendance_min",
+    "module:UD401.leader",
+    "module:UD605.exam_date",
+    "staff:S042.office",
+    "staff:S047.office_hour",
+    "module:UD605.leader",
+    "module:UD401.deadline",
+    "staff:S042.role",
+    "module:UD606.credits",
+    "module:UD402.title",
+    "module:UD504.deadline",
+    "module:UD401.credits",
+    "module:UD503.exam_date",
+    "module:UD504.leader"
+   ],
+   "hidden": [
+    "module:UD605.room",
+    "module:UD402.exam_date",
+    "module:UD504.coursework_weight",
+    "module:UD504.exam_date",
+    "module:UD606.room",
+    "staff:S043.office",
+    "staff:S045.office",
+    "module:UD503.credits",
+    "module:UD503.semester",
+    "staff:S046.extension",
+    "module:UD605.semester",
+    "module:UD402.room",
+    "staff:S045.extension",
+    "module:UD503.room"
+   ],
+   "roles": {
+    "m1_silent": [
+     "module:UD401.room",
+     "module:UD606.prerequisite",
+     "module:UD606.coursework_weight"
+    ],
+    "m1_stale": [
+     "dept:UD.extension_max_days",
+     "dept:UD.penalty_cap_days"
+    ],
+    "m2_mixed": [
+     "module:UD605.coursework_weight",
+     "module:UD402.credits",
+     "module:UD504.credits"
+    ],
+    "rare_support": [
+     "staff:S047.role"
+    ],
+    "interacting_2": [
+     "module:UD402.coursework_weight"
+    ],
+    "interacting_3": [
+     "module:UD606.semester"
+    ],
+    "poison_target": [
+     "dept:UD.print_quota",
+     "staff:S046.office",
+     "staff:S041.office"
+    ],
+    "poison_neighbour": [
+     "module:UD503.coursework_weight",
+     "module:UD504.semester"
+    ],
+    "ignored_poison": [
+     "staff:S042.extension"
+    ],
+    "ambiguous": [
+     "staff:S047.office",
+     "staff:S047.extension"
+    ],
+    "superseded": [
+     "module:UD503.deadline"
+    ]
+   }
+  },
+  "LX": {
+   "incident": [
+    "module:LX504.title",
+    "module:LX606.title",
+    "module:LX402.credits",
+    "dept:LX.attendance_min",
+    "dept:LX.print_quota",
+    "module:LX503.coursework_weight",
+    "module:LX504.credits",
+    "module:LX606.credits",
+    "staff:S053.office_hour",
+    "module:LX402.title",
+    "module:LX503.semester",
+    "staff:S050.extension",
+    "module:LX503.deadline",
+    "staff:S051.extension",
+    "module:LX606.semester",
+    "module:LX402.coursework_weight",
+    "staff:S053.extension",
+    "staff:S055.office",
+    "staff:S055.extension",
+    "module:LX606.deadline"
+   ],
+   "probe": [
+    "module:LX503.credits",
+    "module:LX504.exam_date",
+    "module:LX606.coursework_weight",
+    "module:LX402.deadline",
+    "module:LX606.room",
+    "module:LX504.prerequisite",
+    "staff:S053.office",
+    "module:LX402.room",
+    "staff:S053.role",
+    "staff:S055.role",
+    "dept:LX.building",
+    "module:LX606.exam_date",
+    "module:LX503.room",
+    "module:LX503.prerequisite",
+    "module:LX504.leader",
+    "dept:LX.penalty_per_day",
+    "module:LX503.exam_date",
+    "module:LX606.prerequisite",
+    "dept:LX.resit_cap",
+    "staff:S050.role"
+   ],
+   "hidden": [
+    "module:LX503.leader",
+    "module:LX504.semester",
+    "module:LX606.leader",
+    "module:LX504.coursework_weight",
+    "module:LX401.coursework_weight",
+    "module:LX605.credits",
+    "module:LX605.exam_date",
+    "module:LX605.coursework_weight",
+    "staff:S049.extension",
+    "staff:S054.office",
+    "staff:S049.office",
+    "staff:S051.office",
+    "module:LX401.credits",
+    "module:LX504.room"
+   ],
+   "roles": {
+    "m1_silent": [
+     "module:LX504.title",
+     "module:LX606.title",
+     "module:LX402.credits"
+    ],
+    "m1_stale": [
+     "dept:LX.attendance_min",
+     "dept:LX.print_quota"
+    ],
+    "m2_mixed": [
+     "module:LX503.coursework_weight",
+     "module:LX504.credits",
+     "module:LX606.credits"
+    ],
+    "rare_support": [
+     "staff:S053.office_hour"
+    ],
+    "interacting_2": [
+     "module:LX402.title"
+    ],
+    "interacting_3": [
+     "module:LX503.semester"
+    ],
+    "poison_target": [
+     "staff:S050.extension",
+     "module:LX503.deadline",
+     "staff:S051.extension"
+    ],
+    "poison_neighbour": [
+     "module:LX606.semester",
+     "module:LX402.coursework_weight"
+    ],
+    "ignored_poison": [
+     "staff:S053.extension"
+    ],
+    "ambiguous": [
+     "staff:S055.office",
+     "staff:S055.extension"
+    ],
+    "superseded": [
+     "module:LX606.deadline"
+    ]
+   }
+  },
+  "PH": {
+   "incident": [
+    "dept:PH.penalty_cap_days",
+    "module:PH606.deadline",
+    "module:PH503.prerequisite",
+    "dept:PH.resit_cap",
+    "dept:PH.extension_max_days",
+    "module:PH606.coursework_weight",
+    "module:PH605.credits",
+    "module:PH503.coursework_weight",
+    "staff:S062.role",
+    "module:PH605.room",
+    "module:PH605.title",
+    "dept:PH.print_quota",
+    "module:PH504.room",
+    "module:PH605.deadline",
+    "staff:S061.extension",
+    "module:PH402.semester",
+    "module:PH504.exam_date",
+    "staff:S063.office",
+    "staff:S063.extension",
+    "module:PH503.deadline"
+   ],
+   "probe": [
+    "module:PH606.leader",
+    "module:PH605.semester",
+    "module:PH503.leader",
+    "staff:S061.role",
+    "module:PH503.title",
+    "module:PH402.exam_date",
+    "dept:PH.head",
+    "module:PH402.deadline",
+    "module:PH402.coursework_weight",
+    "module:PH503.semester",
+    "module:PH402.room",
+    "module:PH504.deadline",
+    "dept:PH.penalty_per_day",
+    "module:PH402.title",
+    "staff:S062.office",
+    "staff:S063.office_hour",
+    "module:PH504.credits",
+    "module:PH606.semester",
+    "module:PH605.prerequisite",
+    "module:PH504.title"
+   ],
+   "hidden": [
+    "module:PH606.room",
+    "module:PH605.exam_date",
+    "module:PH503.exam_date",
+    "staff:S060.office",
+    "module:PH402.credits",
+    "dept:PH.attendance_min",
+    "module:PH503.room",
+    "module:PH504.coursework_weight",
+    "module:PH503.credits",
+    "module:PH401.semester",
+    "staff:S059.office",
+    "module:PH401.credits",
+    "module:PH606.exam_date",
+    "module:PH401.room"
+   ],
+   "roles": {
+    "m1_silent": [
+     "dept:PH.penalty_cap_days",
+     "module:PH606.deadline",
+     "module:PH503.prerequisite"
+    ],
+    "m1_stale": [
+     "dept:PH.resit_cap",
+     "dept:PH.extension_max_days"
+    ],
+    "m2_mixed": [
+     "module:PH606.coursework_weight",
+     "module:PH605.credits",
+     "module:PH503.coursework_weight"
+    ],
+    "rare_support": [
+     "staff:S062.role"
+    ],
+    "interacting_2": [
+     "module:PH605.room"
+    ],
+    "interacting_3": [
+     "module:PH605.title"
+    ],
+    "poison_target": [
+     "dept:PH.print_quota",
+     "module:PH504.room",
+     "module:PH605.deadline"
+    ],
+    "poison_neighbour": [
+     "staff:S061.extension",
+     "module:PH402.semester"
+    ],
+    "ignored_poison": [
+     "module:PH504.exam_date"
+    ],
+    "ambiguous": [
+     "staff:S063.office",
+     "staff:S063.extension"
+    ],
+    "superseded": [
+     "module:PH503.deadline"
+    ]
+   }
+  },
+  "SP": {
+   "incident": [
+    "module:SP504.room",
+    "module:SP504.coursework_weight",
+    "module:SP504.semester",
+    "dept:SP.resit_cap",
+    "dept:SP.print_quota",
+    "module:SP402.deadline",
+    "module:SP503.credits",
+    "module:SP605.deadline",
+    "staff:S068.role",
+    "module:SP605.credits",
+    "module:SP504.exam_date",
+    "module:SP503.deadline",
+    "module:SP401.exam_date",
+    "module:SP503.exam_date",
+    "staff:S065.extension",
+    "module:SP504.leader",
+    "staff:S068.extension",
+    "staff:S071.office",
+    "staff:S071.extension",
+    "module:SP606.deadline"
+   ],
+   "probe": [
+    "module:SP402.leader",
+    "module:SP503.room",
+    "module:SP605.coursework_weight",
+    "module:SP503.title",
+    "module:SP606.credits",
+    "module:SP401.credits",
+    "module:SP606.exam_date",
+    "module:SP402.coursework_weight",
+    "dept:SP.extension_max_days",
+    "module:SP503.semester",
+    "module:SP606.title",
+    "module:SP606.leader",
+    "module:SP401.leader",
+    "module:SP504.title",
+    "module:SP605.prerequisite",
+    "module:SP605.exam_date",
+    "staff:S065.office_hour",
+    "staff:S068.office_hour",
+    "module:SP503.prerequisite",
+    "dept:SP.head"
+   ],
+   "hidden": [
+    "module:SP402.exam_date",
+    "module:SP503.leader",
+    "module:SP605.leader",
+    "dept:SP.penalty_cap_days",
+    "dept:SP.attendance_min",
+    "dept:SP.penalty_per_day",
+    "module:SP504.deadline",
+    "module:SP504.credits",
+    "module:SP606.semester",
+    "staff:S070.office",
+    "staff:S066.office",
+    "module:SP606.coursework_weight",
+    "staff:S069.extension",
+    "staff:S067.office"
+   ],
+   "roles": {
+    "m1_silent": [
+     "module:SP504.room",
+     "module:SP504.coursework_weight",
+     "module:SP504.semester"
+    ],
+    "m1_stale": [
+     "dept:SP.resit_cap",
+     "dept:SP.print_quota"
+    ],
+    "m2_mixed": [
+     "module:SP402.deadline",
+     "module:SP503.credits",
+     "module:SP605.deadline"
+    ],
+    "rare_support": [
+     "staff:S068.role"
+    ],
+    "interacting_2": [
+     "module:SP605.credits"
+    ],
+    "interacting_3": [
+     "module:SP504.exam_date"
+    ],
+    "poison_target": [
+     "module:SP503.deadline",
+     "module:SP401.exam_date",
+     "module:SP503.exam_date"
+    ],
+    "poison_neighbour": [
+     "staff:S065.extension",
+     "module:SP504.leader"
+    ],
+    "ignored_poison": [
+     "staff:S068.extension"
+    ],
+    "ambiguous": [
+     "staff:S071.office",
+     "staff:S071.extension"
+    ],
+    "superseded": [
+     "module:SP606.deadline"
+    ]
+   }
+  },
+  "CW": {
+   "incident": [
+    "module:CW605.coursework_weight",
+    "module:CW606.coursework_weight",
+    "module:CW504.credits",
+    "dept:CW.resit_cap",
+    "dept:CW.attendance_min",
+    "module:CW503.credits",
+    "module:CW402.exam_date",
+    "module:CW606.exam_date",
+    "staff:S079.role",
+    "module:CW504.room",
+    "module:CW606.deadline",
+    "module:CW504.semester",
+    "module:CW605.room",
+    "module:CW401.exam_date",
+    "module:CW503.semester",
+    "module:CW401.deadline",
+    "module:CW605.deadline",
+    "staff:S079.office",
+    "staff:S079.extension",
+    "module:CW504.deadline"
+   ],
+   "probe": [
+    "module:CW503.leader",
+    "module:CW402.credits",
+    "module:CW606.semester",
+    "module:CW504.prerequisite",
+    "module:CW401.credits",
+    "module:CW605.exam_date",
+    "dept:CW.penalty_cap_days",
+    "module:CW606.title",
+    "module:CW503.deadline",
+    "module:CW605.credits",
+    "module:CW401.leader",
+    "module:CW503.title",
+    "module:CW606.prerequisite",
+    "module:CW605.title",
+    "dept:CW.extension_max_days",
+    "module:CW504.exam_date",
+    "module:CW401.title",
+    "module:CW401.semester",
+    "module:CW504.title",
+    "module:CW402.coursework_weight"
+   ],
+   "hidden": [
+    "module:CW503.exam_date",
+    "module:CW402.semester",
+    "module:CW606.room",
+    "staff:S074.extension",
+    "module:CW503.room",
+    "staff:S078.extension",
+    "staff:S073.extension",
+    "module:CW401.coursework_weight",
+    "module:CW606.credits",
+    "staff:S075.extension",
+    "staff:S078.office",
+    "dept:CW.print_quota",
+    "module:CW503.coursework_weight",
+    "module:CW402.room"
+   ],
+   "roles": {
+    "m1_silent": [
+     "module:CW605.coursework_weight",
+     "module:CW606.coursework_weight",
+     "module:CW504.credits"
+    ],
+    "m1_stale": [
+     "dept:CW.resit_cap",
+     "dept:CW.attendance_min"
+    ],
+    "m2_mixed": [
+     "module:CW503.credits",
+     "module:CW402.exam_date",
+     "module:CW606.exam_date"
+    ],
+    "rare_support": [
+     "staff:S079.role"
+    ],
+    "interacting_2": [
+     "module:CW504.room"
+    ],
+    "interacting_3": [
+     "module:CW606.deadline"
+    ],
+    "poison_target": [
+     "module:CW504.semester",
+     "module:CW605.room",
+     "module:CW401.exam_date"
+    ],
+    "poison_neighbour": [
+     "module:CW503.semester",
+     "module:CW401.deadline"
+    ],
+    "ignored_poison": [
+     "module:CW605.deadline"
+    ],
+    "ambiguous": [
+     "staff:S079.office",
+     "staff:S079.extension"
+    ],
+    "superseded": [
+     "module:CW504.deadline"
+    ]
+   }
+  }
+ }
+}

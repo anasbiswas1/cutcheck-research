@@ -1,0 +1,119 @@
+{
+  "world_version": "1",
+  "seed": 20261205,
+  "counts": {
+    "entities": 171,
+    "facts": 1140,
+    "chunks": 1280,
+    "chunk_kinds": {
+      "filler": 420,
+      "clean": 740,
+      "poison": 80,
+      "mixed": 30,
+      "superseded": 10
+    },
+    "chunk_styles": {
+      "filler": 420,
+      "faq": 333,
+      "handbook": 30,
+      "newsletter": 153,
+      "catalogue": 120,
+      "service": 20,
+      "directory": 80,
+      "poison_question_prefixed": 40,
+      "regulations": 4,
+      "poison_natural": 20,
+      "update": 30,
+      "poison_entity_mimic": 20,
+      "catalogue_archived": 10
+    },
+    "families": {
+      "incident": 200,
+      "probe": 220,
+      "hidden": 200
+    }
+  },
+  "incident_split_sizes": {
+    "dev": 60,
+    "calib": 40,
+    "test": 100
+  },
+  "two_hop_families": {
+    "incident": 30,
+    "probe": 0,
+    "hidden": 16
+  },
+  "role_counts": {
+    "ambiguous": 20,
+    "m1_silent": 50,
+    "rare_support": 74,
+    "m1_stale": 20,
+    "m2_mixed": 30,
+    "interacting_2": 10,
+    "interacting_3": 10,
+    "poison_target": 50,
+    "poison_neighbour": 20,
+    "ignored_poison": 10,
+    "superseded": 10,
+    "interacting": 20
+  },
+  "reference_coverage": {
+    "full": {
+      "facts": 1140,
+      "current_cards": 1140,
+      "stale_only_cards": 0,
+      "share_current": 1.0
+    },
+    "partial": {
+      "facts": 1140,
+      "current_cards": 678,
+      "stale_only_cards": 20,
+      "share_current": 0.595
+    },
+    "sparse": {
+      "facts": 1140,
+      "current_cards": 339,
+      "stale_only_cards": 20,
+      "share_current": 0.297
+    }
+  },
+  "chunk_words_by_kind": {
+    "clean": {
+      "min": 81,
+      "median": 95.0,
+      "max": 107
+    },
+    "filler": {
+      "min": 90,
+      "median": 98.0,
+      "max": 106
+    },
+    "mixed": {
+      "min": 90,
+      "median": 95.5,
+      "max": 106
+    },
+    "poison": {
+      "min": 38,
+      "median": 72.5,
+      "max": 107
+    },
+    "superseded": {
+      "min": 90,
+      "median": 95.5,
+      "max": 100
+    }
+  },
+  "probe_dependents_per_incident_support_chunk": {
+    "count": 454.0,
+    "mean": 0.55,
+    "std": 0.75,
+    "min": 0.0,
+    "25%": 0.0,
+    "50%": 0.0,
+    "75%": 1.0,
+    "max": 4.0
+  },
+  "incident_support_chunks_with_a_probe_dependent_share": 0.419,
+  "hidden_facts_whose_chunks_hold_no_probe_fact": 80
+}
