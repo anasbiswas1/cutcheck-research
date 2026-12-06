@@ -83,3 +83,27 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
   generator model in notebook 03 and kept only if it still yields the gold answer from the gold paragraphs.
 - Role shortfalls are visible in `stats` before the gate; the gate fails on `shared_support` below 60, `m2_mixed`
   below 30, poison below 30 and 15, natural corruption below 10 and superseded below 10.
+
+## Amendment 3 (notebook 02b): natural track rebuilt as version 2
+- Read from the committed version 1 (`reports/02_*`, `benchmark/hotpotqa/selection.json`): the planted wrong values
+  were matched on surface shape only and read as nonsense ("beer mugs made out of 4080", "the Normandy landings,
+  codenamed Taylor Swift"); three mixed and five poison corruptions sat on comparison questions, where the answer is
+  one of the two compared names and a corrupted mention leaves the question answerable; only 3 hub titles were
+  usable (84 titles are gold for three or more questions, few with distinct supporting sentences), so with the pair
+  target at 60 only 9 in 100 incident support chunks had a probe dependent; four distractor paragraphs exceeded 500
+  words.
+- Wrong values (`WrongValues`): years and numbers are perturbed in place (dates move the year, two-digit years and
+  days stay in range, units and formats are kept); other answers are swapped for the answer of another question of
+  the same kind, the kind being the head noun of the question's wh-phrase ("which football club", "in which Florida
+  city", who = person, where = place) and, when the answer is a paragraph title anywhere in the development set,
+  the type words of that paragraph's first sentence ("is a professional football club"); ranking is same head,
+  then type overlap, then question similarity, with a same-class random answer as the last resort. The way each
+  value was chosen is recorded (`selection.json`, `wrong_value_choices`; `reports/02b_corruptions.csv`).
+- Corruption roles (mixed, poison, natural, superseded, dormant) are given only to bridge questions whose answer is
+  a typed value of at most five tokens (year, number, number word, common noun or entity) found in exactly one
+  sentence of the paragraph.
+- Pair target raised from 60 to 140 shared incident families, so most maintenance decisions on this track have a
+  recorded dependent; hub target unchanged. Gold paragraphs longer than 300 words make a question ineligible;
+  distractor paragraphs are cut at a sentence boundary after 250 words.
+- New hard checks: corruptions bridge-only, wrong-value class equal to the answer class, no chunk over 340 words.
+  `TRACK_VERSION` is 2 in `manifest.json`; the campus track is unchanged.

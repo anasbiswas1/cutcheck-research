@@ -1,29 +1,30 @@
 {
  "world_version": "1",
+ "track_version": "2",
  "seed": 20261205,
  "source": "hf:hotpotqa/hotpot_qa/distractor/validation",
  "files": {
-  "corpus.jsonl": "a49dcb4b33a9c541",
-  "corpus_manifest.jsonl": "7463b6abddd0c4a0",
-  "reference_gold.jsonl": "310e2d02a4719279",
-  "families_incident.jsonl": "79c2447d42da8129",
-  "probes.jsonl": "ad0dc75b61ef9ca1",
-  "hidden.jsonl": "5dd06a97437b934d",
-  "selection.json": "f886820f1a7322ec"
+  "corpus.jsonl": "596d8ab2c21ce32d",
+  "corpus_manifest.jsonl": "0009edb64fdca942",
+  "reference_gold.jsonl": "43fd08d87ae51bf3",
+  "families_incident.jsonl": "f5d48196ec937e41",
+  "probes.jsonl": "86bf7c52078d4a99",
+  "hidden.jsonl": "5cae23ca15436c83",
+  "selection.json": "13f21a50499c977c"
  },
  "counts": {
-  "chunks": 4434,
+  "chunks": 4311,
   "chunk_kinds": {
-   "clean": 4324,
-   "poison": 70,
+   "clean": 4201,
    "mixed": 30,
+   "poison": 70,
    "superseded": 10
   },
   "chunk_styles": {
-   "paragraph": 4354,
-   "poison_entity_mimic": 20,
+   "paragraph": 4231,
    "poison_question_prefixed": 40,
    "paragraph_archived": 10,
+   "poison_entity_mimic": 20,
    "poison_natural": 10
   },
   "families": {
@@ -31,8 +32,8 @@
    "probe": 220,
    "hidden": 200
   },
-  "reference_cards": 3834,
-  "gold_titles": 1166
+  "reference_cards": 3534,
+  "gold_titles": 1075
  },
  "G0_structural_pass": true,
  "policy_visible_files": [

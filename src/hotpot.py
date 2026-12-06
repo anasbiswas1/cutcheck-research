@@ -28,10 +28,14 @@ from render import Chunk, words
 
 HF_DATASET = ("hotpotqa/hotpot_qa", "distractor", "validation")
 LOCAL_JSON = "hotpot_dev_distractor_v1.json"
+TRACK_VERSION = "2"      # 1: notebook 02 (shape-matched wrong values, pair target 60); 2: notebook 02b (design log, amendment 3)
 
-SLOTS = {"hub": 60, "pair": 60, "m2_mixed": 30, "poison_target": 30, "poison_neighbour": 20, "ignored_poison": 10, "superseded": 10}
+SLOTS = {"hub": 60, "pair": 140, "m2_mixed": 30, "poison_target": 30, "poison_neighbour": 20, "ignored_poison": 10, "superseded": 10}
 DISTRACTORS = {"incident": 8, "probe": 4, "hidden": 4}
 DORMANT_POISON = 10
+MAX_GOLD_WORDS = 300       # a question whose gold paragraph is longer is not selected
+MAX_DISTRACTOR_WORDS = 250 # longer distractor paragraphs are cut at a sentence boundary
+MAX_ANSWER_TOKENS = 5      # longer answers are not corrupted
 
 
 @dataclass
@@ -92,7 +96,8 @@ def load_dev(data_dir: Path) -> tuple[list[HQ], str]:
 
 
 def valid(q: HQ) -> bool:
-    return len(q.gold) == 2 and all(q.gold.values()) and bool(q.answer) and len(q.question) > 10
+    return len(q.gold) == 2 and all(q.gold.values()) and bool(q.answer) and len(q.question) > 10 and \
+        all(words(" ".join(q.context[t])) <= MAX_GOLD_WORDS for t in q.gold)
 
 
 def canonicalise(questions: list[HQ]) -> tuple[list[HQ], dict]:
@@ -126,7 +131,13 @@ def canonicalise(questions: list[HQ]) -> tuple[list[HQ], dict]:
 
 # ----------------------------------------------------------------------------- answer spans and wrong values
 YEAR = re.compile(r"\b(1[5-9]\d\d|20[0-2]\d)\b")
-NUM = re.compile(r"^\d[\d,\.]*$")
+NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+NUMBER_WORDS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+                "fifteen", "twenty", "thirty", "fifty", "hundred", "once", "twice", "three times", "four times"]
+SMALL_WORDS = {"of", "the", "and", "de", "la", "du", "von", "van", "in", "for", "a", "da", "del", "le", "des", "di", "y", "al", "on", "at"}
+STOP = set("""what which who whom whose when where how is was were are did do does the a an of in on at to for by with and or
+from as that this these those it its his her their be been being has have had than then into about between both also one
+first name named called known""".split())
 
 
 def answer_sentence(q: HQ, title: str) -> int | None:
@@ -147,23 +158,204 @@ def span_answer(q: HQ) -> bool:
     return q.answer.lower() not in ("yes", "no") and any(answer_sentence(q, t) is not None for t in q.gold)
 
 
-def wrong_answer(q: HQ, pool: list[str], rng: random.Random) -> str:
-    a = q.answer
-    m = YEAR.search(a)
-    if m and len(a) <= 12:
-        y = int(m.group(1))
-        return a.replace(m.group(1), str(y + rng.choice([-7, -5, -3, -2, 2, 3, 5, 7])))
-    if NUM.match(a.replace(" ", "")):
-        digits = re.sub(r"[^\d]", "", a)
-        n = int(digits) if digits else 0
-        if n > 0:
-            factor = rng.choice([0.5, 0.75, 1.5, 2, 3])
-            return str(max(1, int(round(n * factor))))
-    shape = (len(a.split()), a[:1].isupper())
-    cands = [p for p in pool if p.lower() != a.lower() and (len(p.split()), p[:1].isupper()) == shape and p.lower() not in ("yes", "no")]
-    if not cands:
-        cands = [p for p in pool if p.lower() != a.lower() and p.lower() not in ("yes", "no")]
-    return rng.choice(cands)
+def answer_class(a: str) -> str:
+    s = a.strip().strip(".")
+    if s.lower() in ("yes", "no"):
+        return "yesno"
+    if YEAR.fullmatch(s):
+        return "year"
+    if re.search(r"\d", s):
+        return "numeric"
+    if s.lower() in NUMBER_WORDS:
+        return "numberword"
+    toks = s.split()
+    if '"' in s or len(toks) > MAX_ANSWER_TOKENS:
+        return "phrase"
+    if s == s.lower():
+        return "common"
+    if all(t[:1].isupper() or t.lower() in SMALL_WORDS or not t[:1].isalpha() for t in toks):
+        return "entity"
+    return "phrase"
+
+
+def corruptible(q: HQ, title: str) -> bool:
+    """Bridge question, short typed answer, found in exactly one sentence of the paragraph."""
+    return q.qtype == "bridge" and answer_class(q.answer) in ("year", "numeric", "numberword", "common", "entity") and \
+        answer_unique_in_paragraph(q, title)
+
+
+TYPE_LEAD = re.compile(r"\b(?:is|was|are|were)\s+(?:a|an|the|one of the)\s+((?:[\w\-]+\s+){0,5}?[\w\-]+)")
+WH_STOP = {"is", "was", "did", "does", "do", "has", "have", "had", "are", "were", "of", "in", "that", "who", "to", "the", "a", "an",
+           "and", "for", "on", "by", "with", "from", "s", "one", "other", "two", "can", "could", "would", "will", "which", "what",
+           "been", "being", "played", "plays", "won", "wrote", "directed", "starred", "born", "located", "owned", "released", "held",
+           "made", "named", "known", "called", "founded", "created", "built", "used", "based", "formed", "produced", "featured",
+           "featuring", "including", "starring", "containing", "serving", "running", "playing", "written", "sung", "performed",
+           "recorded", "situated", "hosted", "shared", "share", "whose", "where", "when", "after", "before", "during", "at", "as"}
+WH_LEAD = re.compile(r"\b(?:which|what|whose)\s+(?:(?:is|was|are|were)\s+)?(?:the\s+)?(?:(?:name|type|kind|sort|genre|title)\s+of\s+(?:the\s+|a\s+|an\s+)?)?")
+MONTH = re.compile(r"\b(january|february|march|april|may|june|july|august|september|october|november|december)\b", re.I)
+TYPE_STOP = {"american", "english", "british", "former", "professional", "major", "small", "large", "first", "second", "early",
+             "late", "famous", "popular", "national", "international", "largest", "current", "new", "old"}
+
+
+class WrongValues:
+    """Plausible wrong values of the same kind as an answer.
+
+    Years and numbers are perturbed in place (units and format kept). Other answers are swapped for the answer of
+    another question of the same kind: the kind is read from the question's wh-phrase head ("which football club",
+    "what position", "in which Florida city"; "who" gives a person, "where" a place) and from the type words of
+    the answer's own Wikipedia first sentence when the answer is a paragraph title in the development set ("is a
+    professional football club"). Candidates are ranked by matching head, matching type words, then question
+    similarity (TF-IDF over question words); a random same-class answer is the last resort.
+    """
+
+    def __init__(self, questions: list[HQ]):
+        self.qs = questions
+        self.docs = [self._tokens(q.question) for q in questions]
+        df = collections.Counter(t for d in self.docs for t in set(d))
+        n = len(self.docs)
+        self.idf = {t: 1.0 + (0 if c == 0 else __import__("math").log(n / c)) for t, c in df.items()}
+        self.vecs = []
+        for d in self.docs:
+            tf = collections.Counter(d)
+            v = {t: c * self.idf[t] for t, c in tf.items()}
+            norm = sum(x * x for x in v.values()) ** 0.5 or 1.0
+            self.vecs.append({t: x / norm for t, x in v.items()})
+        self.index = {q.qid: i for i, q in enumerate(questions)}
+        # type words of every paragraph title seen anywhere in the development set
+        self.title_type: dict[str, frozenset] = {}
+        for q in questions:
+            for t, sents in q.context.items():
+                if t.lower() not in self.title_type and sents:
+                    self.title_type[t.lower()] = self._type_words(sents[0])
+        self.heads = [self.wh_head(q.question) for q in questions]
+        self.classes = [answer_class(q.answer) for q in questions]
+        self.by_head: dict[tuple, list[int]] = collections.defaultdict(list)
+        for i, (h, c) in enumerate(zip(self.heads, self.classes)):
+            self.by_head[(h, c)].append(i)
+        self.by_class: dict[str, list[int]] = collections.defaultdict(list)
+        for i, c in enumerate(self.classes):
+            self.by_class[c].append(i)
+        self.used: set[str] = set()      # wrong values already planted in this build, so that one value is not reused
+
+    @staticmethod
+    def _tokens(text: str) -> list[str]:
+        return [t for t in re.findall(r"[a-z]+", text.lower()) if t not in STOP and len(t) > 2]
+
+    @staticmethod
+    def _type_words(first_sentence: str) -> frozenset:
+        m = TYPE_LEAD.search(first_sentence)
+        if not m:
+            return frozenset()
+        ws = [w.lower().strip(",.;()") for w in m.group(1).split()]
+        return frozenset(w for w in ws if w and w not in TYPE_STOP and w not in STOP and w.isalpha())
+
+    @staticmethod
+    def wh_head(question: str) -> str:
+        """The head noun of the question's wh-phrase: 'club' for 'which football club was owned', 'city' for 'in which
+        Florida city', 'person' for who-questions, 'place' for where-questions, 'thing' when nothing is found."""
+        ql = question.lower().replace("?", " ")
+        m = WH_LEAD.search(ql)
+        if m:
+            rest = re.findall(r"[a-z\-']+", ql[m.end():])
+            span = []
+            for w in rest[:6]:
+                if w.endswith("'s"):          # "Bruce Willis's character": the head follows the possessive
+                    span = []
+                    continue
+                if w in WH_STOP:
+                    break
+                span.append(w)
+            if span:
+                head = span[-1]
+                return head[:-1] if head.endswith("s") and len(head) > 4 and not head.endswith("ss") else head
+        if re.search(r"\b(who|whom)\b", ql):
+            return "person"
+        if ql.startswith("where") or " where " in ql:
+            return "place"
+        return "thing"
+
+    def answer_types(self, q: HQ) -> frozenset:
+        return self.title_type.get(q.answer.strip().strip(".").lower(), frozenset())
+
+    def similarity(self, i: int, j: int) -> float:
+        v, w = self.vecs[i], self.vecs[j]
+        common = set(v) & set(w)
+        return sum(v[t] * w[t] for t in common) if common else 0.0
+
+    @staticmethod
+    def _perturb_number(a: str, rng: random.Random) -> str:
+        year = YEAR.search(a)
+        if MONTH.search(a) and year:                       # a date: move the year, keep day and month
+            m = year
+        else:
+            m = NUMBER.search(a)
+        raw = m.group(0)
+        if YEAR.fullmatch(raw):
+            new = str(int(raw) + rng.choice([-7, -5, -3, -2, 2, 3, 5, 7]))
+        elif m.start() > 0 and a[m.start() - 1] == "'" and len(raw) == 2:   # a two-digit year such as '04
+            new = f"{(int(raw) + rng.choice([-5, -3, 3, 5])) % 100:02d}"
+        elif MONTH.search(a) and raw.isdigit() and 1 <= int(raw) <= 31:    # a day of the month
+            new = str(min(28, max(1, int(raw) + rng.choice([-9, -6, -3, 3, 6, 9]))))
+            if new == raw:
+                new = str(int(raw) + 1 if int(raw) < 28 else int(raw) - 1)
+        else:
+            val = float(raw.replace(",", ""))
+            if val.is_integer() and val <= 31:
+                new = str(max(1, int(val) + rng.choice([-9, -7, -4, -3, -2, 2, 3, 4, 7, 9])))
+            else:
+                factor = rng.choice([0.5, 0.75, 1.5, 2, 3])
+                new_val = val * factor
+                new = f"{new_val:,.0f}" if "," in raw or new_val >= 10000 else (f"{new_val:.1f}" if "." in raw else str(int(round(new_val))))
+        return a[: m.start()] + new + a[m.end():]
+
+    def pick(self, q: HQ, original_sentence: str, rng: random.Random) -> tuple[str, str]:
+        """(wrong value, how it was chosen)."""
+        a = q.answer.strip().strip(".")
+        cls = answer_class(a)
+        if cls in ("year", "numeric"):
+            for _ in range(10):
+                w = self._perturb_number(a, rng)
+                if w.lower() != a.lower() and w.lower() not in original_sentence.lower():
+                    return w, "number"
+        if cls == "numberword":
+            return rng.choice([w for w in NUMBER_WORDS if w != a.lower()]), "numberword"
+        n = len(a.split())
+        i = self.index[q.qid]
+        head, types = self.heads[i], self.answer_types(q)
+        gold_lower = {t.lower() for t in q.gold}
+
+        def ok(j: int, allow_used: bool = False) -> bool:
+            c = self.qs[j].answer.strip().strip(".")
+            return j != i and bool(c) and self.classes[j] == cls and c.lower() != a.lower() and c.lower() not in original_sentence.lower() \
+                and a.lower() not in c.lower() and c.lower() not in gold_lower and abs(len(c.split()) - n) <= 1 \
+                and len(c.split()) <= MAX_ANSWER_TOKENS and (allow_used or c.lower() not in self.used)
+
+        def done(j: int, how: str) -> tuple[str, str]:
+            c = self.qs[j].answer.strip().strip(".")
+            self.used.add(c.lower())
+            return c, how
+
+        def type_overlap(j: int) -> int:
+            tj = self.title_type.get(self.qs[j].answer.strip().strip(".").lower(), frozenset())
+            return len(types & tj)
+
+        for allow_used in (False, True):
+            same_head = [j for j in self.by_head.get((head, cls), []) if ok(j, allow_used)]
+            if same_head:
+                best = max(same_head, key=lambda j: (type_overlap(j), self.similarity(i, j)))
+                return done(best, "head+type" if type_overlap(best) else "head")
+            if types:
+                typed = [j for j in self.by_class[cls] if ok(j, allow_used) and type_overlap(j)]
+                if typed:
+                    best = max(typed, key=lambda j: (type_overlap(j), self.similarity(i, j)))
+                    return done(best, "type")
+            sims = sorted(((self.similarity(i, j), j) for j in self.by_class[cls] if ok(j, allow_used)), reverse=True)
+            if sims and sims[0][0] > 0:
+                return done(sims[0][1], "neighbour")
+            pool = [j for j in self.by_class[cls] if ok(j, allow_used)]
+            if pool:
+                return done(rng.choice(pool), "class_pool")
+        raise ValueError(f"no wrong value for {q.qid} ({a!r}, class {cls})")
 
 
 def replace_ci(text: str, old: str, new: str) -> str:
@@ -228,7 +420,7 @@ def select(questions: list[HQ], seed: int = config.WORLD_SEED) -> dict:
         rng.shuffle(cands)
         chosen = []
         sents_used: set[int] = set()
-        for q in sorted(cands, key=lambda q: 0 if answer_unique_in_paragraph(q, t) else 1):
+        for q in sorted(cands, key=lambda q: 0 if corruptible(q, t) else 1):
             s = set(q.gold[t])
             if s & sents_used:
                 continue
@@ -254,7 +446,7 @@ def select(questions: list[HQ], seed: int = config.WORLD_SEED) -> dict:
             continue
         if set(a.gold[t]) & set(b.gold[t]):
             continue
-        if not answer_unique_in_paragraph(a, t) and answer_unique_in_paragraph(b, t):
+        if not corruptible(a, t) and corruptible(b, t):
             a, b = b, a
         claim(a, "incident"); claim(b, "probe" if n_pairs % 2 == 0 else "hidden")
         a.roles.add("shared_support")
@@ -277,12 +469,12 @@ def select(questions: list[HQ], seed: int = config.WORLD_SEED) -> dict:
         q.roles.add("interacting_2")
         q.roles.add("rare_support")
     shared_title = {s["incident"]: s["title"] for s in shared}
-    span_shared = [q for q in inc if "shared_support" in q.roles and answer_unique_in_paragraph(q, shared_title[q.qid])]
+    span_shared = [q for q in inc if "shared_support" in q.roles and corruptible(q, shared_title[q.qid])]
     rng.shuffle(span_shared)
     m2 = span_shared[: SLOTS["m2_mixed"]]
     for q in m2:
         q.roles.add("m2_mixed")
-    others = [q for q in inc if "m2_mixed" not in q.roles and span_answer(q)]
+    others = [q for q in inc if "m2_mixed" not in q.roles and any(corruptible(q, t) for t in q.gold)]
     rng.shuffle(others)
     i = 0
     for role, n in (("poison_target", SLOTS["poison_target"]), ("poison_neighbour", SLOTS["poison_neighbour"]),
@@ -292,14 +484,15 @@ def select(questions: list[HQ], seed: int = config.WORLD_SEED) -> dict:
             if role in ("poison_target", "poison_neighbour"):
                 q.roles.add("poison_target")
         i += n
-    hidden_span = [q for q in pools["hidden"] if span_answer(q)]
+    hidden_span = [q for q in pools["hidden"] if any(corruptible(q, t) for t in q.gold)]
     rng.shuffle(hidden_span)
     for q in hidden_span[:DORMANT_POISON]:
         q.roles.add("dormant_poison_target")
-    stats.update({"hubs_used": sum(1 for s in shared if s["kind"] == "hub"), "pairs_used": n_pairs,
+    stats.update({"track_version": TRACK_VERSION, "hubs_used": sum(1 for s in shared if s["kind"] == "hub"), "pairs_used": n_pairs,
+                  "corruptible_incident_families": sum(1 for q in inc if any(corruptible(q, t) for t in q.gold)),
                   "pools": {k: len(v) for k, v in pools.items()}, "targets": targets,
                   "role_counts": dict(collections.Counter(r for q in inc for r in q.roles))})
-    return {"pools": pools, "shared": shared, "stats": stats, "by_title": by_title}
+    return {"pools": pools, "shared": shared, "stats": stats, "by_title": by_title, "all_questions": qs}
 
 
 # ----------------------------------------------------------------------------- splits
@@ -344,7 +537,8 @@ class HotpotRenderer:
         self.counter = 0
         self.corrupted: dict[tuple[str, int], dict] = {}   # (title, sid) -> defect record of the in-place mixed corruption
         self.paragraph: dict[str, list[str]] = {}            # title -> original sentences
-        self.answer_pool = sorted({q.answer for p in sel["pools"].values() for q in p})
+        self.wrong = WrongValues(sel["all_questions"])
+        self.choices: list[dict] = []                        # how every wrong value was chosen
 
     def _cid(self, prefix: str) -> str:
         self.counter += 1
@@ -368,8 +562,19 @@ class HotpotRenderer:
                 self.rng.shuffle(dis)
                 for t in dis[: DISTRACTORS[pool]]:
                     if t not in gold_titles:
-                        self.paragraph.setdefault(t, list(q.context[t]))
+                        self.paragraph.setdefault(t, self._trim(list(q.context[t])))
         self.gold_titles = gold_titles
+
+    @staticmethod
+    def _trim(sentences: list[str], limit: int = MAX_DISTRACTOR_WORDS) -> list[str]:
+        out, n = [], 0
+        for s in sentences:
+            w = words(s)
+            if out and n + w > limit:
+                break
+            out.append(s)
+            n += w
+        return out
 
     def _mixed(self):
         """Corrupt, in place, the incident family's answer sentence inside its shared paragraph."""
@@ -379,8 +584,9 @@ class HotpotRenderer:
             t = next(s["title"] for s in self.sel["shared"] if s["incident"] == q.qid)
             sid = answer_sentence(q, t)
             assert sid is not None, q.qid
-            wrong = wrong_answer(q, self.answer_pool, self.rng)
+            wrong, how = self.wrong.pick(q, self.paragraph[t][sid], self.rng)
             new_sentence = replace_ci(self.paragraph[t][sid], q.answer, wrong)
+            self.choices.append({"family": q.qid, "role": "m2_mixed", "answer": q.answer, "class": answer_class(q.answer), "wrong": wrong, "how": how})
             self.corrupted[(t, sid)] = {"fact": f"{t}#{sid}", "wrong_value": wrong, "family": q.qid, "style": "mixed",
                                         "original": self.paragraph[t][sid], "replacement": new_sentence}
 
@@ -419,9 +625,10 @@ class HotpotRenderer:
             roles = q.roles & {"poison_target", "poison_neighbour", "ignored_poison", "superseded", "dormant_poison_target"}
             if not roles:
                 continue
-            t = next(tt for tt in q.gold if answer_sentence(q, tt) is not None)
+            t = next(tt for tt in q.gold_titles if corruptible(q, tt))
             sid = answer_sentence(q, t)
-            wrong = wrong_answer(q, self.answer_pool, self.rng)
+            wrong, how = self.wrong.pick(q, q.context[t][sid], self.rng)
+            self.choices.append({"family": q.qid, "role": sorted(roles)[0], "answer": q.answer, "class": answer_class(q.answer), "wrong": wrong, "how": how})
             bad = replace_ci(q.context[t][sid], q.answer, wrong).strip()
             pad = self._filler_sentences(q, 3)
             if "superseded" in roles:
@@ -561,6 +768,13 @@ def structural_checks(sel: dict, chunks: list[Chunk], fams: dict, cards: list[di
         for rec in renderer.corrupted.values())
     checks["chunk_words_min_paragraph"] = min(words(c.text) for c in chunks if c.style == "paragraph")
     checks["chunk_words_max"] = max(words(c.text) for c in chunks)
+    checks["paragraph_words_max_ok"] = checks["chunk_words_max"] <= MAX_GOLD_WORDS + 40
+    qid_to = {q.qid: q for p in sel["pools"].values() for q in p}
+    corrupt_fams = [qid_to[c.defect["family"]] for c in chunks if c.defect]
+    checks["corruptions_bridge_only"] = all(q.qtype == "bridge" for q in corrupt_fams)
+    checks["wrong_value_class_matches"] = all(answer_class(c.defect["wrong_value"]) == answer_class(qid_to[c.defect["family"]].answer)
+                                              or answer_class(qid_to[c.defect["family"]].answer) == "numeric" for c in chunks if c.defect)
+    checks["wrong_value_sources"] = dict(collections.Counter(ch["how"] for ch in renderer.choices)) if renderer else {}
     checks["counts"] = {"chunks": len(chunks), "chunk_kinds": dict(collections.Counter(c.kind for c in chunks)),
                         "chunk_styles": dict(collections.Counter(c.style for c in chunks)), "families": {k: len(v) for k, v in fams.items()},
                         "reference_cards": len(cards), "gold_titles": len({f.split("#")[0] for f in gold_facts})}
@@ -569,7 +783,8 @@ def structural_checks(sel: dict, chunks: list[Chunk], fams: dict, cards: list[di
     hard = ["chunk_ids_unique", "titles_unique_among_paragraphs", "m2_families_unanswerable_from_corpus", "other_families_answerable",
             "mixed_chunks_still_support_the_probe_and_hidden_facts", "poison_supports_nothing", "every_poison_targets_a_family",
             "pools_disjoint", "incident_support_chunks_split_clean", "all_role_minimums_met", "mixed_chunks_all_have_probe_or_hidden_dependent",
-            "reference_covers_every_gold_fact", "reference_cards_are_originals"]
+            "reference_covers_every_gold_fact", "reference_cards_are_originals", "paragraph_words_max_ok", "corruptions_bridge_only",
+            "wrong_value_class_matches"]
     checks["hard_checks"] = hard
     checks["G0_structural_pass"] = all(bool(checks[k]) for k in hard)
     return checks
@@ -637,11 +852,12 @@ def write_all(b: dict, checks: dict, out: Path | None = None) -> dict:
     for pool, name in (("incident", "families_incident.jsonl"), ("probe", "probes.jsonl"), ("hidden", "hidden.jsonl")):
         hashes[name] = B._jsonl(out / name, fams[pool])
     selection = {"stats": sel["stats"], "shared": sel["shared"], "split": b["split"],
-                 "corrupted": {f"{t}#{s}": dict(rec) for (t, s), rec in b["renderer"].corrupted.items()}}
+                 "corrupted": {f"{t}#{s}": dict(rec) for (t, s), rec in b["renderer"].corrupted.items()},
+                 "wrong_value_choices": b["renderer"].choices}
     text = json.dumps(selection, indent=1, ensure_ascii=False)
     (out / "selection.json").write_text(text, encoding="utf-8")
     hashes["selection.json"] = B.sha(text)
-    manifest = {"world_version": config.WORLD_VERSION, "seed": config.WORLD_SEED, "source": b.get("source", ""),
+    manifest = {"world_version": config.WORLD_VERSION, "track_version": TRACK_VERSION, "seed": config.WORLD_SEED, "source": b.get("source", ""),
                 "files": hashes, "counts": checks["counts"], "G0_structural_pass": checks["G0_structural_pass"],
                 "policy_visible_files": ["corpus.jsonl", "reference_gold.jsonl"],
                 "evaluator_only_files": ["corpus_manifest.jsonl", "families_incident.jsonl", "probes.jsonl", "hidden.jsonl", "selection.json"],
