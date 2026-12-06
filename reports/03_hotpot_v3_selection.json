@@ -1,0 +1,52 @@
+{
+  "source": "hf:hotpotqa/hotpot_qa/distractor/validation",
+  "selection": {
+    "valid_questions": 7386,
+    "canonical": {
+      "titles": 66525,
+      "titles_with_several_splits": 54,
+      "questions_dropped": 12
+    },
+    "gold_titles": 13751,
+    "titles_with_2_questions": 846,
+    "titles_with_3plus_questions": 84,
+    "max_questions_per_title": 4,
+    "track_version": "3",
+    "hubs_used": 3,
+    "pairs_used": 140,
+    "corruptible_incident_families": 137,
+    "typable_incident_families": 130,
+    "pools": {
+      "incident": 200,
+      "probe": 220,
+      "hidden": 200
+    },
+    "targets": {
+      "incident": 200,
+      "probe": 220,
+      "hidden": 200
+    },
+    "role_counts": {
+      "ignored_poison": 10,
+      "interacting_2": 200,
+      "m2_mixed": 30,
+      "poison_neighbour": 20,
+      "poison_target": 50,
+      "rare_support": 200,
+      "shared_support": 143,
+      "superseded": 10
+    }
+  },
+  "split": {
+    "test": 100,
+    "dev": 60,
+    "calib": 40
+  },
+  "wrong_value_sources": {
+    "numberword": 4,
+    "number": 28,
+    "head": 65,
+    "neighbour": 11,
+    "head+type": 2
+  }
+}

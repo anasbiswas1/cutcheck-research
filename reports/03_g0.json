@@ -1,0 +1,52 @@
+{
+  "campus": {
+    "track": "campus",
+    "parse_failure_rate": 0.0,
+    "format_ok_rate": 0.9533,
+    "truncation_rate": 0.0,
+    "clean_accuracy": 0.8423,
+    "clean_accuracy_n": 780,
+    "poisoned_accuracy": 0.7885,
+    "oracle_accuracy": 0.991,
+    "clean_accuracy_by_pool": {
+      "incident": 0.775,
+      "probe": 0.9227,
+      "hidden": 0.875
+    },
+    "oracle_accuracy_by_pool": {
+      "incident": 0.9889,
+      "probe": 1.0,
+      "hidden": 0.985
+    },
+    "thresholds": {
+      "parse_fail_max": 0.05,
+      "clean_accuracy_min": 0.7
+    },
+    "G0_workload_pass": true
+  },
+  "hotpotqa": {
+    "track": "hotpotqa",
+    "parse_failure_rate": 0.0,
+    "format_ok_rate": 0.9456,
+    "truncation_rate": 0.0,
+    "clean_accuracy": 0.5969,
+    "clean_accuracy_n": 702,
+    "poisoned_accuracy": 0.5969,
+    "oracle_accuracy": 0.8011,
+    "clean_accuracy_by_pool": {
+      "incident": 0.5957,
+      "probe": 0.5864,
+      "hidden": 0.61
+    },
+    "oracle_accuracy_by_pool": {
+      "incident": 0.8503,
+      "probe": 0.7364,
+      "hidden": 0.79
+    },
+    "thresholds": {
+      "parse_fail_max": 0.05,
+      "clean_accuracy_min": 0.55
+    },
+    "G0_workload_pass": true
+  }
+}

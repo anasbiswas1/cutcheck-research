@@ -107,3 +107,53 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
   distractor paragraphs are cut at a sentence boundary after 250 words.
 - New hard checks: corruptions bridge-only, wrong-value class equal to the answer class, no chunk over 340 words.
   `TRACK_VERSION` is 2 in `manifest.json`; the campus track is unchanged.
+
+## Amendment 4 (notebook 03): final natural track and the recording protocol
+- Natural track version 3 (Stage 3 of notebook 03, CPU), read from `reports/02b_corruptions.csv`: about one planted
+  value in five still had the wrong kind ("BAFTA Awards for Best Actress" replaced by two writers' names, "British
+  Army" by a person, "Retina Display" by a county), almost all from the similarity fallback. Every answer now gets a
+  coarse kind (person, place, facility, organisation, work, event, award) read, strongest first, from the answer's
+  own Wikipedia first sentence when it is a paragraph title anywhere in the development set (a life-span bracket
+  makes it a person), from words in the answer itself ("University", "Airport", "County"), or from the question's
+  wh-phrase head. A replacement must have the same kind; when either kind comes only from a question head, the two
+  heads must also be equal; with no kind known, only a question with the same informative head qualifies. A family
+  without such a replacement gets no corruption role, and the fill of the incident pool takes at least 130 families
+  that can carry one (roles need 100). Year answers of events held every four years (Olympics, elections, World
+  Cups) move by four or eight years; ordinal suffixes stay grammatical. New hard check: the kind of every planted
+  value equals the kind of the answer it replaces. The question-similarity sum now runs over sorted words, so the
+  build no longer depends on Python's per-process string hashing (version 2 was reproducible within one session
+  only). `TRACK_VERSION` is 3; the campus track is unchanged (rebuilt byte for byte from the committed files).
+- Generator prompt (`src/generation.py`, `PROMPT_VERSION` 1): system message asking for two lines, `Answer:` with
+  the shortest complete answer and `Sources:` with the passage numbers used, or `Answer: I don't know` and
+  `Sources: none`; the user message lists the five passages as `[1]` to `[5]` and then the question. Greedy
+  decoding, at most 64 new tokens, Qwen2.5-7B-Instruct GPTQ-Int4 served by vLLM (float16, max length 4,096, 32
+  concurrent requests). The cited passages are the citations a user sees (plan v2, 4.1).
+- Retrieval: bge-base-en-v1.5 with its query instruction, exact inner-product search over normalised vectors
+  (identical results to FAISS IndexFlatIP, without the extra dependency), top-5, ties broken by chunk id. Vectors
+  are cached under `data/embeddings`.
+- States recorded per track: `poisoned` (the deployed corpus), `clean` (the same corpus without poison chunks;
+  mixed chunks and superseded statements stay, they are part of the corpus) and `oracle` (the gold supporting
+  chunks only; for HotpotQA the original, uncorrupted gold paragraphs). Incident families are recorded with every
+  question text, probe and hidden families with their first question (plan v2, 6.3: paraphrases count once).
+- HotpotQA second paraphrase of each incident family: up to three sampled rewrites (temperature 0.7, seeds 1 to 3),
+  kept when the rewrite ends with a question mark, differs from the original, keeps every number and at least 70 in
+  100 of its capitalised words, and the generator answers it correctly from the gold paragraphs; otherwise the
+  family keeps one question (`reports/03_paraphrases_hotpotqa.csv`).
+- Grading (`src/grading.py`, evaluator only): campus answers by token match of the canonical value or an alias after
+  normalisation (ordinals dropped, clock times in 24-hour form), and for number-made values (money, hours, counts,
+  extensions, percentages; not dates) by a numeric check that allows at most two extra numbers; HotpotQA answers by
+  the official normalisation with containment either way (an answer inside the gold must cover half its tokens) or
+  token F1 at least 0.6; yes/no by the first word. An answer is correct, wrong, an abstention, a parse failure
+  (nothing written, or cut at the token limit without the two labels) or, for ambiguous campus families, an answer
+  for one of the two people. `wrong_value_hit` marks an answer that repeats a planted wrong value of a defect aimed
+  at that family.
+- Files: receipts (`reports/03_receipts_<track>.jsonl.gz`: question, displayed answer, citations, retrieved ids and
+  scores, corpus version, generator hash; no labels) and outcomes (`reports/03_outcomes_<track>.csv.gz`) are
+  committed; the generation store under `data/generations` is not. G0, workload part: parse failures at most 5 in
+  100 of all answer generations of a track; accuracy on the clean corpus over answerable families of all three
+  pools at least 0.70 (campus) and 0.55 (HotpotQA). The incident supply table (`reports/03_supply.csv`) counts, per
+  split and role on the deployed corpus, wrong answers, wrong answers whose five passages hold no planted defect,
+  retrieved and repeated planted values, poison aimed at another question that reaches this one, and receipts that
+  retrieve the sole support of a probe or hidden family. It is descriptive: no claim is read in notebook 03. The
+  retrieval report adds the rate at which poison chunks reach questions they were not written for (campus questions
+  share templates across modules and departments, so a dense retriever can carry one module's poison to another).

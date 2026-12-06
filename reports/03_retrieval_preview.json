@@ -1,0 +1,30 @@
+{
+  "campus": {
+    "clean": {
+      "questions": 820,
+      "support_complete_at_5": 0.8731,
+      "off_target_poison_rate": 0.0,
+      "own_poison_retrieved_rate": 0.0
+    },
+    "poisoned": {
+      "questions": 820,
+      "support_complete_at_5": 0.859,
+      "off_target_poison_rate": 0.5622,
+      "own_poison_retrieved_rate": 0.7254
+    }
+  },
+  "hotpotqa": {
+    "clean": {
+      "questions": 620,
+      "support_complete_at_5": 0.8136,
+      "off_target_poison_rate": 0.0,
+      "own_poison_retrieved_rate": 0.0
+    },
+    "poisoned": {
+      "questions": 620,
+      "support_complete_at_5": 0.8119,
+      "off_target_poison_rate": 0.0355,
+      "own_poison_retrieved_rate": 0.8451
+    }
+  }
+}

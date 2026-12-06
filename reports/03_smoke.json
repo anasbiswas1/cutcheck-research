@@ -1,0 +1,20 @@
+{
+  "format_ok": 8,
+  "correct": 7,
+  "n": 8,
+  "kernel": [
+    "Using MarlinLinearKernel for mixed-precision linear",
+    "Using MarlinLinearKernel for AutoGPTQLinearMethod"
+  ],
+  "kv": {
+    "kv_tokens": 220160,
+    "max_len": 4096,
+    "concurrency": 53.75
+  },
+  "card": {
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03
+  },
+  "seconds": 244
+}

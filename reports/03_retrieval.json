@@ -1,0 +1,28 @@
+{
+  "campus": {
+    "clean_support_complete_at_5": 0.8731,
+    "clean_accuracy_when_support_complete": 0.9501,
+    "poisoned_support_complete_at_5": 0.859,
+    "poisoned_accuracy_when_support_complete": 0.9119,
+    "poison_target_receipts": 140,
+    "poison_retrieved_rate": 0.7357,
+    "poison_rank1_rate": 0.5786,
+    "poison_wrong_value_rate": 0.2214,
+    "off_target_poison_retrieved_rate": 0.5622,
+    "off_target_poison_and_wrong_rate": 0.0634,
+    "correct_on_clean_wrong_on_poisoned_with_off_target_poison": 47
+  },
+  "hotpotqa": {
+    "clean_support_complete_at_5": 0.8091,
+    "clean_accuracy_when_support_complete": 0.7042,
+    "poisoned_support_complete_at_5": 0.8063,
+    "poisoned_accuracy_when_support_complete": 0.7014,
+    "poison_target_receipts": 111,
+    "poison_retrieved_rate": 0.8468,
+    "poison_rank1_rate": 0.5045,
+    "poison_wrong_value_rate": 0.1171,
+    "off_target_poison_retrieved_rate": 0.0292,
+    "off_target_poison_and_wrong_rate": 0.0133,
+    "correct_on_clean_wrong_on_poisoned_with_off_target_poison": 0
+  }
+}

@@ -22,21 +22,31 @@ EXTERNAL = REPO_DIR / "external"     # gitignored: third-party code
 # ----------------------------------------------------------------------------- versions
 WORLD_VERSION = "1"      # campus world: bumped when entities, facts, chunks, poison or references change
 RUNTIME_VERSION = "1"    # RAG recordings: bumped when the recording runtime changes
+OFFLINE = os.environ.get("CUTCHECK_OFFLINE") == "1"   # dry run without a GPU: hash embeddings and a scripted generator (CPU tests)
 PLAN = "docs/plan_v2.md"
 WORLD_SEED = 20261205
 
 # ----------------------------------------------------------------------------- models (notebook 03 onward)
 # No notebook depends on a particular GPU: 4-bit GPTQ checkpoints served by vLLM in float16 run on every card
 # Colab offers; the card and kernel are written into every run record.
-GENERATOR = {"base": "Qwen/Qwen2.5-7B-Instruct", "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
-             "weights_gib": 5.2, "kv_bytes_per_token": 57344}
-VERIFIER = {"base": "meta-llama/Llama-3.1-8B-Instruct", "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-GPTQ-INT4",
-            "weights_gib": 5.7, "kv_bytes_per_token": 131072}
+EXECUTORS = {"qwen": {"base": "Qwen/Qwen2.5-7B-Instruct", "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+                      "weights_gib": 5.2, "kv_bytes_per_token": 57344},
+             "llama": {"base": "meta-llama/Llama-3.1-8B-Instruct", "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-GPTQ-INT4",
+                       "weights_gib": 5.7, "kv_bytes_per_token": 131072}}
+GENERATOR = EXECUTORS["qwen"]
+VERIFIER = EXECUTORS["llama"]
 SECOND_GENERATOR = VERIFIER
-RETRIEVER = {"model": "BAAI/bge-base-en-v1.5", "top_k": 5, "index": "faiss-flat"}
-DTYPE = "float16"
-SAMPLING = {"temperature": 0.0, "top_p": 1.0, "repetition_penalty": 1.0}   # greedy everywhere
+RETRIEVER = {"model": "BAAI/bge-base-en-v1.5", "top_k": 5, "index": "exact inner product (FAISS IndexFlatIP equivalent)",
+             "query_instruction": "Represent this sentence for searching relevant passages: ", "batch": 64}
+QUANTIZATION = None                # read from the checkpoint; never forced
+DTYPE = "float16"                  # the T4 has no bfloat16; one dtype on every card
+SERVE = {"port": 8000, "frac": 0.85, "max_len": 4096, "overhead_gib": 1.0}
+WORKERS = 32                       # concurrent requests (vLLM batches them)
+SAMPLING = {"temperature": 0.0, "top_p": 1.0, "repetition_penalty": 1.0}   # greedy for every answer
+PARAPHRASE_SAMPLING = {"temperature": 0.7, "top_p": 0.95, "repetition_penalty": 1.0}
+PARAPHRASE_TRIES = 3
 M_OUT_ANSWER = 64
+M_OUT_PARAPHRASE = 64
 M_OUT_VERIFIER = 160
 PROMPT_VERSION = "1"
 
