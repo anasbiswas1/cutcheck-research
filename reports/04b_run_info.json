@@ -1,0 +1,78 @@
+{
+  "card": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56
+  },
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "kernel": [
+    "Using MarlinLinearKernel for mixed-precision linear",
+    "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+  ],
+  "kv": {
+    "kv_tokens": 48640,
+    "max_len": 4096,
+    "concurrency": 11.88
+  },
+  "llama_calls": {
+    "requested": 5598,
+    "served": 592,
+    "generated": 5006,
+    "request_errors": 0,
+    "prompt_tokens": 2520780,
+    "completion_tokens": 787068,
+    "seconds": 128543.70400000019
+  },
+  "seconds": {
+    "install": 217,
+    "prep": 14,
+    "indexes": 26,
+    "llama_preflight": 196,
+    "llama_stage": 4289
+  },
+  "servers_started": {
+    "llama": true
+  },
+  "llama_preflight": {
+    "lengths": {
+      "verifier campus": 1054,
+      "verifier hotpotqa": 1663,
+      "answer judge": 257
+    },
+    "limit": 4096,
+    "chat_requests": 18,
+    "chat_parsed": 18,
+    "kernel": [
+      "Using MarlinLinearKernel for mixed-precision linear",
+      "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+    ],
+    "seconds": 196
+  },
+  "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "same_jobs_and_cards_as_version_1": {
+    "campus": {
+      "jobs": 3600,
+      "version_1_jobs": 3600,
+      "same_job": 3600,
+      "same_job_and_cards": 3600
+    },
+    "hotpotqa": {
+      "jobs": 1020,
+      "version_1_jobs": 1020,
+      "same_job": 1020,
+      "same_job_and_cards": 1020
+    }
+  },
+  "verifier_version": "2",
+  "judge_version": "2",
+  "grader_version": "3",
+  "total_seconds": 4787,
+  "offline_dry_run": false
+}

@@ -50,13 +50,15 @@ PARAPHRASE_SAMPLING = {"temperature": 0.7, "top_p": 0.95, "repetition_penalty": 
 PARAPHRASE_TRIES = 3
 M_OUT_ANSWER = 64
 M_OUT_PARAPHRASE = 64
-M_OUT_VERIFIER = 160
+M_OUT_VERIFIER = 160               # verifier version 1 (a verdict line first)
+M_OUT_VERIFIER_2 = 320             # verifier version 2: the comparison is written out before the verdict is read from it
 PROMPT_VERSION = "1"
-GRADER_VERSION = "2"               # 1: notebook 03; 2: notebook 04 (unlabelled answers, ambiguous aliases, HotpotQA answer judge)
-JUDGE_VERSION = "1"
-VERIFIER_VERSION = "1"
+GRADER_VERSION = "3"               # 1: nb03; 2: nb04 (unlabelled answers, ambiguous aliases, judge 1); 3: nb04b (judge 2, used only if it passes its controls)
+JUDGE_VERSION = "2"                # 1: nb04, one word; 2: nb04b, both answers restated, then "Same: yes/no"
+VERIFIER_VERSION = "2"             # 1: nb04, verdict line first (failed G0); 2: nb04b, record and value comparison written out, verdict derived
 ATTRIBUTION_VERSION = "1"
-M_OUT_JUDGE = 8                     # one word (CORRECT or INCORRECT); room for a short lead-in
+M_OUT_JUDGE = 8                     # judge version 1: one word (CORRECT or INCORRECT); room for a short lead-in
+M_OUT_JUDGE_2 = 48                 # judge version 2: three short lines
 M_OUT_RAGORIGIN = 64               # group answers in scope narrowing (RAGOrigin narrow_scope.py)
 M_OUT_CHECK = 16                   # consistency labels in scope narrowing
 DEEP_K = 50                        # ranked list from which RAGOrigin draws consecutive groups of five
@@ -130,6 +132,9 @@ CLAIMS = {
 }
 GATES = {
     "G0": {"parse_fail_max": 0.05, "clean_accuracy_min": {"campus": 0.70, "hotpotqa": 0.55}, "verifier_accuracy_min": 0.90},
+    # answer judge (nb04b): used only if it calls at least 95 in 100 planted same-kind wrong values INCORRECT and agrees
+    # with at least 95 in 100 of the sampled rule-based correct answers; otherwise HotpotQA keeps the rule-based grade
+    "judge": {"negatives_min": 0.95, "positives_min": 0.95},
 }
 
 

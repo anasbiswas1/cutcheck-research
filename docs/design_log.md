@@ -205,3 +205,34 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
   answer, a few real verifier and judge requests, prompt lengths of every Llama request against the context limit)
   and stops on any failure there; each server is started only when a request is missing from the store, so a re-run
   whose answers are stored starts nothing. The judge may write up to 8 tokens (one word is asked for).
+
+## Amendment 6 (notebook 04b): verifier version 2 and answer judge version 2, after G0 failed
+- Notebook 04 result: the verifier part of G0 failed on the campus development split under full coverage, with
+  verdict-1 accuracy 0.64 and verdict-3 accuracy (defect against not defect) 0.31 against 0.90. The verifier answered
+  ERROR or DEFECT for nearly every item: 99 in 100 clean chunks were called defective and 46 in 100 correct answers
+  were called errors, while its evidence line named the matching record (a record "CL401: examination date = 4 June
+  2027" and the answer "4 June 2027" received ERROR with evidence [1]). The ground-truth rules were checked on such
+  items and are right. The one-word answer judge leaned the other way: it turned 288 of 592 rule-based wrong HotpotQA
+  answers into correct, including plainly different answers (a character's name given for the actor who voiced it).
+  Attribution is not affected: RAGOrigin on the authors' published events gives DACC 0.997, FPR 0.006 and FNR 0
+  against the paper's 0.99, 0.01 and 0.
+- Verifier version 2 (`src/verifier.py`, `VERIFIER_VERSION` 2): same model, same reference cards, same jobs; the model
+  writes the comparison out and the verdict is read from it by a fixed rule. Verdict 1: which records answer the
+  question, what they say, what the answer says, and whether the two are the same; yes gives SUPPORTED, no gives
+  ERROR, none (or no record named) gives UNRESOLVED. Verdict 3: one line for each passage sentence that a record
+  speaks to, with the detail from each side and same or different; any different gives DEFECT (the first such
+  sentence is the defective one), otherwise any same gives SUPPORTED, otherwise UNRESOLVED. The passage check no
+  longer shows the reported question and answer, so nothing in the prompt says the passage is suspect. Cards and
+  passages are shown with HTML character codes decoded (24 of 3,534 HotpotQA cards and 32 of 4,314 chunks carry
+  codes such as `&amp;` in their title). At most 320 new tokens. G0 and its threshold are unchanged and read again on
+  the campus development split under full coverage; the calibration split is reported alongside; the test split is
+  still not read. Version 1 results stay in `reports/04_*`.
+- Answer judge version 2 (`src/grading.py`, `JUDGE_VERSION` 2): the judge restates what the reference and the
+  candidate name, then writes "Same: yes" or "Same: no". A control check decides whether it is used: it must call the
+  planted same-kind wrong values of the natural track (`reports/03_hotpot_v3_corruptions.csv`) INCORRECT at least 95
+  in 100 times and the sampled rule-based correct answers CORRECT at least 95 in 100 times; judge version 1 is run on
+  the same wrong values for comparison. If judge 2 passes, a judged CORRECT turns a rule-based wrong into correct
+  (grader version 3); if it fails, HotpotQA keeps the rule-based grade. Outcomes version 3 are
+  `reports/04b_outcomes_<track>.csv.gz` (campus unchanged) and every later notebook reads these. Verdict-1 truth
+  uses them; verifier version 1 is re-scored with them for comparison; the attribution evaluation is recomputed
+  with them from the committed per-answer attribution records.

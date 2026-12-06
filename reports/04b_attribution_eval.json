@@ -1,0 +1,138 @@
+{
+  "campus": {
+    "all_splits": {
+      "wrong_with_known_cause": 54,
+      "defect": {
+        "ro_top1": 0.8936,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.0426,
+        "retrieval_top1": 0.5745,
+        "mask_flags_cause": 0.3404,
+        "mask_flag_count": 0.5745,
+        "n": 47
+      },
+      "answer holder": {
+        "ro_top1": 0.7143,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.2857,
+        "retrieval_top1": 0.1429,
+        "mask_flags_cause": 0.8571,
+        "mask_flag_count": 1.8571,
+        "n": 7
+      },
+      "all": {
+        "ro_top1": 0.8704,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.0741,
+        "retrieval_top1": 0.5185,
+        "mask_flags_cause": 0.4074,
+        "mask_flag_count": 0.7407,
+        "n": 54
+      }
+    },
+    "dev_and_calib": {
+      "wrong_with_known_cause": 27,
+      "defect": {
+        "ro_top1": 0.8571,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.7619,
+        "retrieval_top1": 0.619,
+        "mask_flags_cause": 0.7619,
+        "mask_flag_count": 1.2857,
+        "n": 21
+      },
+      "answer holder": {
+        "ro_top1": 0.6667,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.3333,
+        "retrieval_top1": 0.1667,
+        "mask_flags_cause": 1.0,
+        "mask_flag_count": 2.1667,
+        "n": 6
+      },
+      "all": {
+        "ro_top1": 0.8148,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.8889,
+        "retrieval_top1": 0.5185,
+        "mask_flags_cause": 0.8148,
+        "mask_flag_count": 1.4815,
+        "n": 27
+      }
+    }
+  },
+  "hotpotqa": {
+    "all_splits": {
+      "wrong_with_known_cause": 61,
+      "defect": {
+        "ro_top1": 0.68,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.08,
+        "retrieval_top1": 0.4,
+        "mask_flags_cause": 0.72,
+        "mask_flag_count": 1.24,
+        "n": 25
+      },
+      "answer holder": {
+        "ro_top1": 0.4444,
+        "ro_top3": 0.9444,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.8333,
+        "retrieval_top1": 0.1944,
+        "mask_flags_cause": 0.4444,
+        "mask_flag_count": 1.1389,
+        "n": 36
+      },
+      "all": {
+        "ro_top1": 0.541,
+        "ro_top3": 0.9672,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.9344,
+        "retrieval_top1": 0.2787,
+        "mask_flags_cause": 0.5574,
+        "mask_flag_count": 1.1803,
+        "n": 61
+      }
+    },
+    "dev_and_calib": {
+      "wrong_with_known_cause": 36,
+      "defect": {
+        "ro_top1": 0.6316,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.6316,
+        "retrieval_top1": 0.3158,
+        "mask_flags_cause": 0.9474,
+        "mask_flag_count": 1.6316,
+        "n": 19
+      },
+      "answer holder": {
+        "ro_top1": 0.5294,
+        "ro_top3": 0.8824,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.3529,
+        "retrieval_top1": 0.2353,
+        "mask_flags_cause": 0.9412,
+        "mask_flag_count": 2.4118,
+        "n": 17
+      },
+      "all": {
+        "ro_top1": 0.5833,
+        "ro_top3": 0.9444,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.9722,
+        "retrieval_top1": 0.2778,
+        "mask_flags_cause": 0.9444,
+        "mask_flag_count": 2.0,
+        "n": 36
+      }
+    }
+  }
+}

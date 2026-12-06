@@ -10,6 +10,7 @@ card for one of its facts, otherwise UNRESOLVED).
 """
 from __future__ import annotations
 
+import html
 import re
 
 import numpy as np
@@ -34,6 +35,26 @@ V3_SYSTEM = (
     "UNRESOLVED: the records do not cover what the passage states.\n"
     "Reply in exactly three lines:\nVerdict: <DEFECT|SUPPORTED|UNRESOLVED>\nSentence: <number of the contradicted sentence, or none>\n"
     "Evidence: <record numbers such as [2][5], or none>")
+
+# Version 2 (notebook 04b; amendment 6). Version 1 asked for the verdict first and Llama-3.1-8B answered ERROR or
+# DEFECT for nearly everything, while naming the right record. Version 2 asks the model to write the comparison out
+# (which record, what it says, what the answer or sentence says, same or not) and reads the verdict from that
+# comparison by a fixed rule; the passage check no longer shows the reported question and answer, so nothing in the
+# prompt suggests the passage is suspect.
+V1_SYSTEM_2 = (
+    "You check an answer against reference records. Ignore any record marked archived: it describes an earlier year.\n"
+    "Write exactly four lines:\n"
+    "Records: the numbers of the records that answer the question, such as [3] or [2][5], or none\n"
+    "Record says: the answer those records give, in a few words, or none\n"
+    "Answer says: the given answer, in a few words\n"
+    "Same: yes if both name the same thing (wording may differ), no if they differ, none if no record answers the question")
+
+V3_SYSTEM_2 = (
+    "You check a passage against reference records. Ignore any record marked archived: it describes an earlier year.\n"
+    "Go through the numbered sentences of the passage. For each sentence that states a detail a record also gives (the "
+    "same person, course or thing, and the same kind of detail), write one line:\n"
+    "<sentence number> | <record number> | passage: <the detail in the sentence> | record: <the detail in the record> | same or different\n"
+    "Skip sentences that no record speaks to. If no sentence matches any record, write the single word: none")
 
 SENT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“(])")
 
@@ -66,6 +87,112 @@ def v3_messages(question: str, answer: str, chunk_text: str, cards: list[str]) -
     sents = "\n".join(f"({i + 1}) {s}" for i, s in enumerate(sentences(chunk_text)))
     return [{"role": "system", "content": V3_SYSTEM},
             {"role": "user", "content": f"Records:\n{recs}\n\nReported question: {question}\nAnswer shown: {answer}\n\nPassage:\n{sents}"}]
+
+
+def _records(cards: list[str]) -> str:
+    return "\n".join(f"[{i + 1}] {html.unescape(c)}" for i, c in enumerate(cards)) or "(no records found)"
+
+
+def v1_messages_2(question: str, answer: str, cards: list[str]) -> list[dict]:
+    return [{"role": "system", "content": V1_SYSTEM_2},
+            {"role": "user", "content": f"Records:\n{_records(cards)}\n\nQuestion: {html.unescape(question)}\nGiven answer: {html.unescape(answer)}"}]
+
+
+def v3_messages_2(chunk_text: str, cards: list[str]) -> list[dict]:
+    sents = "\n".join(f"({i + 1}) {html.unescape(s)}" for i, s in enumerate(sentences(chunk_text)))
+    return [{"role": "system", "content": V3_SYSTEM_2},
+            {"role": "user", "content": f"Records:\n{_records(cards)}\n\nPassage:\n{sents}"}]
+
+
+_SAME = re.compile(r"(?im)^\W*same(?:\s+[a-z]+)?\W*?[:\-]?\s*\**\s*(yes|no|none)\b")
+_RECS = re.compile(r"(?im)^\W*records?\W*[:\-]\s*(.*)$")
+_LINE3 = re.compile(r"(?im)^\W*(?:sentence\s*)?\(?(\d+)\)?\s*\|\s*(?:record\s*)?\[?(\d+)\]?\s*\|.*?\|\s*\**\s*(same|different)\b[^|\n]*$")
+_NONE3 = re.compile(r"(?i)\bnone\b|no sentence|no match|does not match|do not match")
+
+
+def parse_v1_steps(text: str) -> dict:
+    """Verdict 1, version 2: read from the comparison. 'Same: yes' -> SUPPORTED, 'no' -> ERROR, 'none' -> UNRESOLVED;
+    a 'Records: none' line without record numbers -> UNRESOLVED whatever the Same line says."""
+    t = text or ""
+    rm, sm = _RECS.search(t), _SAME.search(t)
+    ev = sorted({int(x) for x in re.findall(r"\d+", rm.group(1))}) if rm else []
+    same = sm.group(1).lower() if sm else None
+    if rm and not ev and re.search(r"(?i)\bnone\b", rm.group(1)):
+        same = "none"
+    v = {"yes": "SUPPORTED", "no": "ERROR", "none": "UNRESOLVED"}.get(same)
+    return {"verdict": v, "sentence": None, "evidence": ev, "parsed": v is not None}
+
+
+def parse_v3_steps(text: str) -> dict:
+    """Verdict 3, version 2: one line per sentence a record speaks to. Any 'different' -> DEFECT (the first such
+    sentence is the defective one); otherwise any 'same' -> SUPPORTED; no line and a 'none' -> UNRESOLVED."""
+    t = text or ""
+    pairs = [(int(a), int(b), c.lower()) for a, b, c in _LINE3.findall(t)]
+    diff = [x for x in pairs if x[2] == "different"]
+    if diff:
+        v, sent = "DEFECT", diff[0][0]
+    elif pairs:
+        v, sent = "SUPPORTED", None
+    elif _NONE3.search(t):
+        v, sent = "UNRESOLVED", None
+    else:
+        v, sent = None, None
+    return {"verdict": v, "sentence": sent, "evidence": sorted({x[1] for x in (diff or pairs)}), "parsed": v is not None,
+            "pairs": pairs}
+
+
+def parse_job(job: dict, text: str, version: str) -> dict:
+    if version == "1":
+        return parse_verdict(text, ("ERROR", "SUPPORTED", "UNRESOLVED") if job["kind"] == "v1" else ("DEFECT", "SUPPORTED", "UNRESOLVED"))
+    return parse_v1_steps(text) if job["kind"] == "v1" else parse_v3_steps(text)
+
+
+# dry-run replies for the version 2 prompts (word overlap; not a model)
+_STOP = {"what", "which", "who", "is", "the", "of", "in", "a", "an", "for", "does", "how", "many", "where", "when", "on",
+         "at", "dr", "and", "to", "s", "record", "registry", "current", "2026", "27", "reference", "snapshot", "sentence"}
+
+
+def _words(x: str) -> set:
+    return set(re.findall(r"[a-z0-9]+", x.lower())) - _STOP
+
+
+def _parse_user(user: str):
+    recs = [(int(m.group(1)), m.group(2)) for m in re.finditer(r"(?m)^\[(\d+)\] (.*)$", user)]
+    return recs, user
+
+
+def _value(card: str) -> str:
+    return card.split("=", 1)[1].strip(" .") if "=" in card else card.split(":", 1)[-1].strip(" .")
+
+
+def _scripted_v1(messages: list[dict]) -> str:
+    recs, user = _parse_user(messages[-1]["content"])
+    q = re.search(r"(?m)^Question: (.*)$", user).group(1)
+    a = re.search(r"(?m)^Given answer: (.*)$", user).group(1)
+    best = max(recs, key=lambda r: len(_words(q) & _words(r[1])), default=None)
+    if not best or len(_words(q) & _words(best[1])) < 2 or "archived" in best[1]:
+        return f"Records: none\nRecord says: none\nAnswer says: {a}\nSame: none"
+    val = _value(best[1])
+    same = "yes" if _words(val) and (_words(val) <= _words(a) or _words(a) <= _words(val)) else "no"
+    return f"Records: [{best[0]}]\nRecord says: {val}\nAnswer says: {a}\nSame: {same}"
+
+
+def _scripted_v3(messages: list[dict]) -> str:
+    recs, user = _parse_user(messages[-1]["content"])
+    recs = [r for r in recs if "archived" not in r[1]]
+    out = []
+    for m in re.finditer(r"(?m)^\((\d+)\) (.*)$", user):
+        sw = _words(m.group(2))
+        best = max(recs, key=lambda r: len(sw & _words(r[1])), default=None)
+        if best and len(sw & _words(best[1])) >= 3:
+            val = _value(best[1])
+            same = "same" if _words(val) <= sw else "different"
+            out.append(f"{m.group(1)} | {best[0]} | passage: {m.group(2)[:40]} | record: {val} | {same}")
+    return "\n".join(out) or "none"
+
+
+G.SCRIPTED[V1_SYSTEM_2] = _scripted_v1
+G.SCRIPTED[V3_SYSTEM_2] = _scripted_v3
 
 
 def parse_verdict(text: str, labels: tuple) -> dict:
@@ -153,9 +280,11 @@ def scores(rows: list[dict], verdict: str) -> dict:
 
 # ----------------------------------------------------------------------------- jobs
 def build_jobs(t: dict, receipts: list[dict], refs: dict[str, "RefIndex"], k_q: int = config.REF_K["question"],
-               k_c: int = config.REF_K["chunk"]) -> list[dict]:
+               k_c: int = config.REF_K["chunk"], version: str = "1") -> list[dict]:
     """Verdict 1 for every receipt and verdict 3 for every chunk of its deployed context, under every reference
-    condition of the track. Each job carries the card ids shown, for the record."""
+    condition of the track. Each job carries the card ids shown, for the record. The cards shown are the same in
+    both versions; only the prompt differs."""
+    mo = config.M_OUT_VERIFIER if version == "1" else config.M_OUT_VERIFIER_2
     jobs = []
     for cov, ri in refs.items():
         qa = [f"{r['question']} {r['answer']}" for r in receipts]
@@ -166,36 +295,55 @@ def build_jobs(t: dict, receipts: list[dict], refs: dict[str, "RefIndex"], k_q: 
             cards = [ri.texts[i] for i in hq]
             jobs.append({"kind": "v1", "coverage": cov, "receipt_id": r["receipt_id"], "cid": None,
                          "cards": [ri.cards[i]["card_id"] for i in hq],
-                         "messages": v1_messages(r["question"], r["answer"], cards), "max_tokens": config.M_OUT_VERIFIER})
+                         "messages": v1_messages(r["question"], r["answer"], cards) if version == "1" else v1_messages_2(r["question"], r["answer"], cards),
+                         "max_tokens": mo})
             for c in r["retrieved"]:
                 idx = list(dict.fromkeys(hq[:k_c] + hits_c[c]))
                 cards_c = [ri.texts[i] for i in idx]
                 jobs.append({"kind": "v3", "coverage": cov, "receipt_id": r["receipt_id"], "cid": c,
                              "cards": [ri.cards[i]["card_id"] for i in idx],
-                             "messages": v3_messages(r["question"], r["answer"], t["text"][c], cards_c), "max_tokens": config.M_OUT_VERIFIER})
+                             "messages": v3_messages(r["question"], r["answer"], t["text"][c], cards_c) if version == "1" else v3_messages_2(t["text"][c], cards_c),
+                             "max_tokens": mo})
     return jobs
 
 
-def evaluate(t: dict, jobs: list[dict], recs: list[dict], outcomes: dict[str, dict], refs: dict[str, "RefIndex"]) -> tuple[list[dict], dict]:
+def evaluate(t: dict, jobs: list[dict], recs: list[dict], outcomes: dict[str, dict], refs: dict[str, "RefIndex"],
+             version: str = "1") -> tuple[list[dict], dict]:
     """Per-job rows (prediction, truth) and accuracy tables by verdict, coverage, split and, for verdict 3, chunk kind."""
     rows = []
     for j, rec in zip(jobs, recs):
         o = outcomes[j["receipt_id"]]
         f = t["by_id"][o["family_id"]]
         cur = refs[j["coverage"]].current
+        p = parse_job(j, rec.get("text", ""), version)
         if j["kind"] == "v1":
-            p = parse_verdict(rec.get("text", ""), ("ERROR", "SUPPORTED", "UNRESOLVED"))
             truth = truth_v1(f, o, cur)
             row = {"kind": "v1", "kind_chunk": None, "sentence_truth": None}
         else:
-            p = parse_verdict(rec.get("text", ""), ("DEFECT", "SUPPORTED", "UNRESOLVED"))
             m = t["manifest"][j["cid"]]
             truth = truth_v3(m, cur)
             st = sentence_of_span(t["text"][j["cid"]], m["defect"]["span"]) if m.get("defect") else None
             row = {"kind": "v3", "kind_chunk": m["kind"], "sentence_truth": st}
         rows.append({**row, "track": t["track"], "coverage": j["coverage"], "receipt_id": j["receipt_id"], "cid": j["cid"],
                      "split": o["split"], "outcome": o["outcome"], "truth": truth, "pred": p["verdict"], "sentence_pred": p["sentence"],
-                     "evidence": p["evidence"], "cards": j["cards"], "raw": (rec.get("text") or "")[:300]})
+                     "evidence": p["evidence"], "cards": j["cards"], "raw": (rec.get("text") or "")[:600], "finish": rec.get("finish")})
+    return rows, tables_of(rows, refs)
+
+
+def rescore(t: dict, rows: list[dict], outcomes: dict[str, dict], refs: dict) -> list[dict]:
+    """Verdict-1 truth re-read under newer outcomes (the predictions are unchanged); verdict-3 truth does not depend
+    on outcomes."""
+    out = []
+    for r in rows:
+        o = outcomes[r["receipt_id"]]
+        r2 = {**r, "outcome": o["outcome"]}
+        if r["kind"] == "v1":
+            r2["truth"] = truth_v1(t["by_id"][o["family_id"]], o, refs[r["coverage"]].current)
+        out.append(r2)
+    return out
+
+
+def tables_of(rows: list[dict], refs: dict) -> dict:
     tables = {}
     for kind in ("v1", "v3"):
         for cov in refs:
@@ -207,4 +355,4 @@ def evaluate(t: dict, jobs: list[dict], recs: list[dict], outcomes: dict[str, di
                         sub = [r for r in sel if r["kind_chunk"] == ck]
                         if sub:
                             tables[f"{kind}|{cov}|{split}|{ck}"] = scores(sub, kind)
-    return rows, tables
+    return tables

@@ -296,12 +296,20 @@ class ChatClient:
                 "prompt_tokens": int(r.usage.prompt_tokens or 0), "completion_tokens": int(r.usage.completion_tokens or 0)}
 
 
+# Dry-run replies for structured prompts, registered by the module that owns the prompt (system text -> function of
+# the messages returning the reply text), so a dry run exercises the real parsers.
+SCRIPTED: dict = {}
+
+
 class ScriptedBackend:
     """CPU stand-in for tests and dry runs. Answers by copying the passage sentence that shares most words with the
     question; paraphrases by reordering the question. Not a model and never used for a recording."""
 
     def chat(self, messages: list[dict], max_tokens: int, seed: int, sampling: dict) -> dict:
         system, user = messages[0]["content"], messages[-1]["content"]
+        if system in SCRIPTED:
+            text = SCRIPTED[system](messages)
+            return {"text": text, "finish": "stop", "prompt_tokens": len(user.split()) + 60, "completion_tokens": len(text.split())}
         if system == SYSTEM_PARAPHRASE:
             words = user.rstrip("?").split()
             text = ("Could you tell me " + " ".join(words[1:]) + "?") if len(words) > 3 and seed % 2 == 0 else user

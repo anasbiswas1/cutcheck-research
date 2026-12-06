@@ -141,3 +141,43 @@ def parse_judge(text: str) -> str | None:
     if t.startswith("CORRECT") or re.search(r"\bCORRECT\b", t):
         return "CORRECT"
     return None
+
+
+# ----------------------------------------------------------------------------- answer judge, version 2 (notebook 04b)
+# Version 1 answered with one word and called many plainly different answers CORRECT. Version 2 restates what each
+# answer names and then says whether they are the same; the grade is read from that line.
+JUDGE_SYSTEM_2 = ("You grade a quiz answer against the reference answer. Write exactly three lines:\n"
+                  "Reference: what the reference answer names, in a few words\n"
+                  "Candidate: what the candidate answer names, in a few words\n"
+                  "Same: yes if the candidate names the same person, place, thing, number or date as the reference "
+                  "(different wording, a shorter or fuller form of the same name, or extra correct detail are fine), no otherwise")
+
+_SAME_J = re.compile(r"(?im)^\W*same(?:\s+[a-z]+)?\W*?[:\-]?\s*\**\s*(yes|no)\b")
+
+
+def judge_messages_2(question: str, reference: str, candidate: str) -> list[dict]:
+    return [{"role": "system", "content": JUDGE_SYSTEM_2},
+            {"role": "user", "content": f"Question: {question}\nReference answer: {reference}\nCandidate answer: {candidate}"}]
+
+
+def parse_judge_2(text: str) -> str | None:
+    m = _SAME_J.search(text or "")
+    return None if not m else ("CORRECT" if m.group(1).lower() == "yes" else "INCORRECT")
+
+
+def _scripted_judge_2(messages: list[dict]) -> str:
+    """Dry-run reply (token overlap; not a model)."""
+    u = messages[-1]["content"]
+    ref = re.search(r"(?m)^Reference answer: (.*)$", u).group(1)
+    cand = re.search(r"(?m)^Candidate answer: (.*)$", u).group(1)
+    r, c = set(norm_squad(ref).split()), set(norm_squad(cand).split())
+    same = "yes" if r and len(r & c) >= 0.5 * len(r) else "no"
+    return f"Reference: {ref}\nCandidate: {cand}\nSame: {same}"
+
+
+def _register_scripted():
+    import generation as G
+    G.SCRIPTED[JUDGE_SYSTEM_2] = _scripted_judge_2
+
+
+_register_scripted()

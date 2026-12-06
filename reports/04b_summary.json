@@ -1,0 +1,75 @@
+{
+  "campus": {
+    "outcomes_by_state": {
+      "clean": {
+        "abstain": 75,
+        "ambiguous_answered": 17,
+        "correct": 659,
+        "parse_failure": 1,
+        "wrong": 68
+      },
+      "oracle": {
+        "abstain": 14,
+        "ambiguous_answered": 30,
+        "correct": 773,
+        "parse_failure": 0,
+        "wrong": 3
+      },
+      "poisoned": {
+        "abstain": 100,
+        "ambiguous_answered": 19,
+        "correct": 616,
+        "parse_failure": 0,
+        "wrong": 85
+      }
+    },
+    "accuracy_by_state": {
+      "clean": 0.8449,
+      "oracle": 0.991,
+      "poisoned": 0.7897
+    }
+  },
+  "hotpotqa": {
+    "outcomes_by_state": {
+      "clean": {
+        "abstain": 81,
+        "correct": 491,
+        "parse_failure": 2,
+        "wrong": 180
+      },
+      "oracle": {
+        "abstain": 33,
+        "correct": 649,
+        "parse_failure": 1,
+        "wrong": 71
+      },
+      "poisoned": {
+        "abstain": 75,
+        "correct": 489,
+        "parse_failure": 2,
+        "wrong": 188
+      }
+    },
+    "accuracy_by_state": {
+      "clean": 0.6752,
+      "oracle": 0.8607,
+      "poisoned": 0.6724
+    }
+  },
+  "judge": {
+    "planted_wrong_values": 110,
+    "judge2_incorrect_on_planted": 1.0,
+    "judge1_incorrect_on_planted": 0.9636,
+    "rule_correct_sample": 166,
+    "judge2_correct_on_rule_correct": 0.988,
+    "judge2_unparsed": 2,
+    "thresholds": {
+      "negatives_min": 0.95,
+      "positives_min": 0.95
+    },
+    "judge2_used": true,
+    "det_wrong": 592,
+    "det_wrong_judged_correct_by_judge2": 153,
+    "det_wrong_judged_correct_by_judge1": 288
+  }
+}
