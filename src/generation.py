@@ -70,8 +70,9 @@ def parse_answer(text: str) -> dict:
         if m and not has_s:
             has_s = True
             sources = sorted({int(x) for x in re.findall(r"\d+", m.group(1))})
-    if answer is None and lines:
-        answer = lines[0].strip()
+    if answer is None:
+        rest = [l for l in lines if not SOURCES_LINE.match(l)]   # an unlabelled answer, never the Sources line
+        answer = rest[0].strip() if rest else ""
     answer = (answer or "").strip().strip("*").strip()
     return {"answer": answer, "sources": sources, "format_ok": has_a and has_s, "empty": not answer}
 
@@ -187,22 +188,25 @@ def _launch(executor: str, log: Path, quantization: str | None, timeout: int) ->
 
 def start(executor: str, log_dir: str = "/content", timeout: int = 1800) -> subprocess.Popen | None:
     """Starts the server with the kernel vLLM chooses for this card; if that fails to start, tries once more with the
-    plain GPTQ kernel. Returns None when a server is already up or in a dry run."""
+    executor's plain fallback kernel. Any server already on the port is stopped first, so a request can never reach
+    another model. Returns None in a dry run."""
     if config.OFFLINE:
         return None
     log = Path(log_dir) / f"vllm_{executor}.log"
     if port_open(config.SERVE["port"]):
-        print(f"server already on port {config.SERVE['port']}")
-        return None
-    attempts = [None] if config.QUANTIZATION else [None, FALLBACK_QUANTIZATION]
+        print(f"stopping the server already on port {config.SERVE['port']}")
+        stop(None)
+    fallback = config.EXECUTORS[executor].get("fallback", FALLBACK_QUANTIZATION)
+    attempts = [None] if config.QUANTIZATION else [None, fallback]
     for k, q in enumerate(attempts):
+        q2 = attempts[k + 1] if k + 1 < len(attempts) else None
         try:
             return _launch(executor, log, q, timeout)
         except RuntimeError as e:
             if k + 1 == len(attempts) or "exited early" not in str(e):
                 raise
             shutil.copy(log, log.with_name(f"vllm_{executor}_automatic.log"))
-            print(f"the automatic kernel choice did not start; last lines:\n{_tail(log, 15)}\nretrying with --quantization {FALLBACK_QUANTIZATION}", flush=True)
+            print(f"the automatic kernel choice did not start; last lines:\n{_tail(log, 15)}\nretrying with --quantization {q2}", flush=True)
 
 
 def stop(proc: subprocess.Popen | None):
@@ -244,6 +248,37 @@ def kv_capacity(log_path: str) -> dict:
     if m:
         out["max_len"], out["concurrency"] = int(m[-1][0].replace(",", "")), float(m[-1][1])
     return out
+
+
+class Server:
+    """One model's server, started the first time a request misses the store (`ensure`), so a re-run whose answers are
+    all stored never starts it; `stop` ends it. Nothing starts in a dry run."""
+
+    def __init__(self, executor: str, log_dir: str = "/content"):
+        self.executor, self.log_dir = executor, log_dir
+        self.log = str(Path(log_dir) / f"vllm_{executor}.log")
+        self.proc, self.started, self.error = None, False, None
+        self.lock = threading.Lock()
+
+    def ensure(self):
+        if self.started:
+            return
+        with self.lock:
+            if self.error:                              # a failed start is not retried by every waiting thread
+                raise RuntimeError(self.error)
+            if not self.started:
+                try:
+                    self.proc = start(self.executor, self.log_dir)
+                except Exception as e:  # noqa: BLE001
+                    self.error = f"{self.executor} server did not start: {e}"
+                    raise
+                self.started = True
+
+    def stop(self):
+        with self.lock:
+            if self.started:
+                stop(self.proc)
+            self.proc, self.started = None, False
 
 
 class ChatClient:
@@ -310,8 +345,8 @@ class Runner:
     """generate() returns the stored record of one request, generating it when the store lacks it; run_many() does so
     for a batch in parallel and keeps counters of what was requested, served from the store and newly generated."""
 
-    def __init__(self, backend, model: str, workers: int = config.WORKERS):
-        self.backend, self.model, self.workers = backend, model, workers
+    def __init__(self, backend, model: str, workers: int = config.WORKERS, server: "Server | None" = None):
+        self.backend, self.model, self.workers, self.server = backend, model, workers, server
         self.lock = threading.Lock()
         self.counts = {"requested": 0, "served": 0, "generated": 0, "request_errors": 0, "prompt_tokens": 0,
                        "completion_tokens": 0, "seconds": 0.0}
@@ -345,6 +380,8 @@ class Runner:
             ev.set()
 
     def _generate(self, key: str, messages: list[dict], max_tokens: int, seed: int, sampling: dict) -> dict:
+        if self.server is not None:
+            self.server.ensure()
         t0 = time.time()
         try:
             out = self.backend.chat(messages, max_tokens, seed, sampling)

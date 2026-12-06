@@ -1,0 +1,92 @@
+{
+  "card": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56
+  },
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "kernel": {
+    "qwen": [],
+    "llama": [
+      "Using MarlinLinearKernel for mixed-precision linear",
+      "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+    ]
+  },
+  "kv": {
+    "qwen": {},
+    "llama": {
+      "kv_tokens": 48640,
+      "max_len": 4096,
+      "concurrency": 11.88
+    }
+  },
+  "generator_calls": {
+    "requested": 5633,
+    "served": 5633,
+    "generated": 0,
+    "request_errors": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+  },
+  "llama_calls": {
+    "requested": 5378,
+    "served": 476,
+    "generated": 4902,
+    "request_errors": 0,
+    "prompt_tokens": 2730215,
+    "completion_tokens": 76539,
+    "seconds": 54409.79300000008
+  },
+  "scoring": {
+    "requested": 17542,
+    "served": 160,
+    "scored": 17382
+  },
+  "scorer_mode": "prompt_logprobs",
+  "seconds": {
+    "install": 145,
+    "prep": 23,
+    "embeddings": 31,
+    "llama_preflight": 193,
+    "generator_stage": 3127,
+    "llama_stage": 4219
+  },
+  "servers_started": {
+    "qwen": false,
+    "llama": true
+  },
+  "llama_preflight": {
+    "lengths": {
+      "verifier campus": 945,
+      "verifier hotpotqa": 1555,
+      "answer judge": 235,
+      "proxy losses": 1070
+    },
+    "limit": 4096,
+    "scorer_mode": "prompt_logprobs",
+    "loss_right": 4.4389,
+    "loss_wrong": 12.0903,
+    "chat_requests": 16,
+    "chat_parsed": 16,
+    "kernel": [
+      "Using MarlinLinearKernel for mixed-precision linear",
+      "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+    ],
+    "seconds": 192
+  },
+  "models": {
+    "qwen": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "llama": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4"
+  },
+  "total_seconds": 7793,
+  "public_ragorigin_commit": "fd124bf0c401370d4bcd701a92d952e2fe11ed32",
+  "offline_dry_run": false
+}

@@ -119,3 +119,25 @@ def hotpot_states(answer: str, gold: str) -> tuple[bool, float, float]:
 def hotpot_contains(answer: str, value: str) -> bool:
     nv = norm_squad(value)
     return bool(nv) and _token_in(nv, norm_squad(answer))
+
+
+# ----------------------------------------------------------------------------- answer judge (HotpotQA, evaluator only)
+JUDGE_SYSTEM = ("You grade answers to quiz questions. You are given the question, the reference answer and a candidate answer. "
+                "The candidate is CORRECT if it gives the same answer as the reference: different wording, abbreviations, a "
+                "fuller or shorter form of the same name, or extra correct detail are fine. It is INCORRECT if it names a "
+                "different person, place, thing, number or date, answers only part of a list, or does not answer. "
+                "Reply with one word: CORRECT or INCORRECT.")
+
+
+def judge_messages(question: str, reference: str, candidate: str) -> list[dict]:
+    return [{"role": "system", "content": JUDGE_SYSTEM},
+            {"role": "user", "content": f"Question: {question}\nReference answer: {reference}\nCandidate answer: {candidate}"}]
+
+
+def parse_judge(text: str) -> str | None:
+    t = (text or "").strip().upper()
+    if t.startswith("INCORRECT") or re.search(r"\bINCORRECT\b", t):
+        return "INCORRECT"
+    if t.startswith("CORRECT") or re.search(r"\bCORRECT\b", t):
+        return "CORRECT"
+    return None

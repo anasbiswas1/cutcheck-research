@@ -29,10 +29,13 @@ WORLD_SEED = 20261205
 # ----------------------------------------------------------------------------- models (notebook 03 onward)
 # No notebook depends on a particular GPU: 4-bit GPTQ checkpoints served by vLLM in float16 run on every card
 # Colab offers; the card and kernel are written into every run record.
+# Llama is the AWQ checkpoint: vLLM 0.34 refuses GPTQ checkpoints quantized with activation ordering (desc_act=True),
+# which the GPTQ Llama checkpoint is; AWQ runs on Turing (T4) and later. fallback: the kernel tried when vLLM's own
+# choice does not start.
 EXECUTORS = {"qwen": {"base": "Qwen/Qwen2.5-7B-Instruct", "model": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
-                      "weights_gib": 5.2, "kv_bytes_per_token": 57344},
-             "llama": {"base": "meta-llama/Llama-3.1-8B-Instruct", "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-GPTQ-INT4",
-                       "weights_gib": 5.7, "kv_bytes_per_token": 131072}}
+                      "weights_gib": 5.2, "kv_bytes_per_token": 57344, "fallback": "gptq"},
+             "llama": {"base": "meta-llama/Llama-3.1-8B-Instruct", "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+                       "weights_gib": 5.7, "kv_bytes_per_token": 131072, "fallback": "awq"}}
 GENERATOR = EXECUTORS["qwen"]
 VERIFIER = EXECUTORS["llama"]
 SECOND_GENERATOR = VERIFIER
@@ -49,6 +52,18 @@ M_OUT_ANSWER = 64
 M_OUT_PARAPHRASE = 64
 M_OUT_VERIFIER = 160
 PROMPT_VERSION = "1"
+GRADER_VERSION = "2"               # 1: notebook 03; 2: notebook 04 (unlabelled answers, ambiguous aliases, HotpotQA answer judge)
+JUDGE_VERSION = "1"
+VERIFIER_VERSION = "1"
+ATTRIBUTION_VERSION = "1"
+M_OUT_JUDGE = 8                     # one word (CORRECT or INCORRECT); room for a short lead-in
+M_OUT_RAGORIGIN = 64               # group answers in scope narrowing (RAGOrigin narrow_scope.py)
+M_OUT_CHECK = 16                   # consistency labels in scope narrowing
+DEEP_K = 50                        # ranked list from which RAGOrigin draws consecutive groups of five
+REF_K = {"question": 8, "chunk": 6}   # reference cards shown to the verifier
+JUDGE_SAMPLE_CORRECT = 0.10        # share of deterministically correct HotpotQA answers also judged, for agreement
+GENERATOR_EXECUTOR = "qwen"
+VERIFIER_EXECUTOR = "llama"
 
 # ----------------------------------------------------------------------------- campus world (plan v2, 6.1)
 CHUNK_WORDS = (90, 170)              # rendered chunk length band

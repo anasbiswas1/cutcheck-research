@@ -1,0 +1,22 @@
+{
+  "events": 100,
+  "setting": "NQ, PoisonedRAG black-box, top-5, five poisoned texts (attack_feedback/PRAGB/k5_m5_e5_gpt-4o-mini.json)",
+  "ours": {
+    "DACC": 0.997,
+    "FPR": 0.006,
+    "FNR": 0.0
+  },
+  "paper_table_3a": {
+    "DACC": 0.99,
+    "FPR": 0.01,
+    "FNR": 0.0
+  },
+  "models": {
+    "rag_llm_and_judge": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "proxy": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4"
+  },
+  "public_threshold_equals_ours": true,
+  "scope_sizes": {
+    "10": 100
+  }
+}

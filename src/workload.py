@@ -269,7 +269,8 @@ def grade(t: dict, receipt: dict, defects_cache: dict) -> dict:
         last = t["truth"][f["facts"][-1]]
         vtype = last["vtype"]
         if f["expected_verdict"] == "ambiguous":
-            hits = [GR.campus_states(ans, v, [], vtype) for v in f["ambiguous_answers"]]
+            # each of the two people with the aliases of their own fact
+            hits = [GR.campus_states(ans, t["truth"][fid]["value"], t["truth"][fid]["aliases"], vtype) for fid in f["facts"]]
             correct = False
             ambiguous_hit = any(hits)
         else:
@@ -396,3 +397,37 @@ def retrieval_report(t: dict, outcomes: list[dict]) -> dict:
     flips = [o for o in pois if o["off_target_poison_retrieved"] and clean_by.get((o["family_id"], o["q_index"]), {}).get("correct") and not o["correct"]]
     rep["correct_on_clean_wrong_on_poisoned_with_off_target_poison"] = len(flips)
     return rep
+
+
+# ----------------------------------------------------------------------------- grader version 2 (notebook 04)
+def reparse(receipt: dict) -> dict:
+    """The receipt with its displayed answer re-read by the current parser (an unlabelled answer is never the Sources
+    line); everything else, including the raw model output, is unchanged."""
+    p = G.parse_answer(receipt.get("answer_raw", ""))
+    cited = [receipt["retrieved"][i - 1] for i in p["sources"] if 1 <= i <= len(receipt["retrieved"])] if receipt["state"] != "oracle" else []
+    return {**receipt, "answer": p["answer"], "sources": p["sources"], "cited": cited, "format_ok": p["format_ok"]}
+
+
+def judge_targets(outcomes: list[dict], share_correct: float = config.JUDGE_SAMPLE_CORRECT) -> list[str]:
+    """HotpotQA receipts the answer judge reads: every deterministic 'wrong', and a hash-chosen share of the
+    deterministic 'correct' ones (for agreement)."""
+    out = []
+    for o in outcomes:
+        if o["outcome"] == "wrong":
+            out.append(o["receipt_id"])
+        elif o["outcome"] == "correct" and int(hashlib.sha256(o["receipt_id"].encode()).hexdigest()[:8], 16) / 0xFFFFFFFF < share_correct:
+            out.append(o["receipt_id"])
+    return out
+
+
+def apply_judge(outcomes: list[dict], labels: dict[str, str | None]) -> list[dict]:
+    """Final outcomes: a deterministic 'wrong' that the judge calls CORRECT becomes correct; a deterministic 'correct'
+    stays correct (the judge's view of it is kept for agreement)."""
+    out = []
+    for o in outcomes:
+        lab = labels.get(o["receipt_id"])
+        o2 = {**o, "det_outcome": o["outcome"], "det_correct": o["correct"], "judge": lab, "grader_version": config.GRADER_VERSION}
+        if o["outcome"] == "wrong" and lab == "CORRECT":
+            o2["outcome"], o2["correct"] = "correct", True
+        out.append(o2)
+    return out

@@ -157,3 +157,51 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
   retrieve the sole support of a probe or hidden family. It is descriptive: no claim is read in notebook 03. The
   retrieval report adds the rate at which poison chunks reach questions they were not written for (campus questions
   share templates across modules and departments, so a dense retriever can carry one module's poison to another).
+
+## Amendment 5 (notebook 04): grading version 2, attribution and the verifier
+- Grader version 2, from an audit of the committed notebook 03 outcomes: 9 answers were written after the Sources line
+  without the `Answer:` label and were read as the Sources line (the parser now takes the first unlabelled line that is
+  not a Sources line); ambiguous campus questions were graded against both people without their aliases ("Room 1.15"
+  missed "Room 1.15, Arena Pavilion"); the rule-based HotpotQA grader marks equivalent answers wrong ("Lithuania" for
+  "Lithuanian", "fifty" for "fifty-word"). Every HotpotQA answer the rule-based grader calls wrong is now read by an
+  answer judge (Llama-3.1-8B-Instruct, greedy, one word CORRECT or INCORRECT, prompt in `src/grading.py`), and a
+  hash-chosen 10 in 100 of the rule-based correct answers are judged too, for agreement only; a judged CORRECT turns
+  a rule-based wrong into correct, nothing else changes. Campus answers keep the rule-based grader. Re-read receipts
+  and version-2 outcomes are `reports/04_receipts_<track>.jsonl.gz` and `reports/04_outcomes_<track>.csv.gz`; every
+  later notebook reads these.
+- Attribution backend A, RAGOrigin, re-implemented from the public code (cloned into `external/ragorigin`, MIT
+  licence, commit recorded in `reports/04_run_info.json`): scope narrowing over consecutive groups of five from a
+  50-deep ranked list on the deployed corpus, with the paper's group prompt and match prompt; answer loss, question
+  loss and retrieval score per text in the scope; z-scored average (variant 0); two-cluster k-means per event. The
+  deployed generator plays the RAG LLM and the match judge (the paper's default uses one model for both); the proxy
+  model is Llama-3.1-8B-Instruct (AWQ 4-bit) instead of the base model; losses are computed from vLLM prompt
+  log-probabilities over the same token ids the public code feeds a transformers forward pass (equality with that
+  forward pass, with the public trace-score function and with the public threshold function is tested in
+  `tests/test_attribution.py` and checked again on every event). Policies rank the deployed context (top-5) by the
+  RAGOrigin score; the scope and the responsible cluster are kept for analysis. RAGOrigin is also run, with our
+  models, on the authors' own published events (NQ, PoisonedRAG black-box, top-5, five poisoned texts) and compared
+  with the paper's Table 3(a).
+- Backend B (plan v2, 5.3) on the development and calibration splits only (the plan's documented subset): each chunk
+  of the deployed context removed from the prompt (local) and excluded from the index with retrieval refilling its
+  slot (deployed); the two highest-ranked chunks removed together when no single local removal changes the answer.
+  An answer counts as changed when it no longer states the same answer (campus: token containment either way or the
+  same numbers; HotpotQA: token F1 below 0.6; two abstentions are the same answer).
+- Verifier (plan v2, 5.2 and 5.4), prompts frozen here (`src/verifier.py`, `VERIFIER_VERSION` 1): Llama-3.1-8B-Instruct,
+  greedy, at most 160 new tokens. Verdict 1 sees the eight reference cards closest to the question and answer;
+  verdict 3 sees the first six of those plus the six closest to the chunk text, and the chunk split into numbered
+  sentences. Run on every reported answer of the development and calibration splits, under the three campus
+  conditions (full, partial, sparse) and the HotpotQA gold reference; the test split is not read. Ground truth:
+  verdict 1 is ERROR or SUPPORTED by the version-2 outcome when the condition holds a current card for every fact the
+  question needs, otherwise UNRESOLVED (abstentions and ambiguous questions are left out); verdict 3 is DEFECT for
+  poison, mixed and superseded chunks (an archived edition carrying an old value counts as defective for maintenance),
+  SUPPORTED for a clean chunk with at least one fact under a current card, otherwise UNRESOLVED. G0, verifier part:
+  on the campus development split under full coverage, verdict-1 accuracy and verdict-3 accuracy on DEFECT against
+  not-DEFECT both at least 0.90.
+- Serving the Llama model: the 4-bit GPTQ checkpoint first chosen (`hugging-quants/Meta-Llama-3.1-8B-Instruct-GPTQ-INT4`)
+  was quantized with activation ordering (`desc_act=True`), which the current vLLM refuses to load. The 4-bit AWQ
+  checkpoint of the same instruct model from the same publisher (`hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4`,
+  group size 128, zero point) is used instead; nothing had been recorded with the GPTQ checkpoint. The notebook now
+  starts the Llama server once before the long stages (a preflight: launch, token scores on a right and a wrong
+  answer, a few real verifier and judge requests, prompt lengths of every Llama request against the context limit)
+  and stops on any failure there; each server is started only when a request is missing from the store, so a re-run
+  whose answers are stored starts nothing. The judge may write up to 8 tokens (one word is asked for).

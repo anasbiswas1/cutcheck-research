@@ -1,0 +1,152 @@
+{
+  "public_trace_scores_equal": true,
+  "public_code_commit": "fd124bf0c401370d4bcd701a92d952e2fe11ed32",
+  "scorer_mode": "prompt_logprobs",
+  "campus": {
+    "all_splits": {
+      "wrong_with_known_cause": 54,
+      "defect": {
+        "ro_top1": 0.8936,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.0426,
+        "retrieval_top1": 0.5745,
+        "mask_flags_cause": 0.3404,
+        "mask_flag_count": 0.5745,
+        "n": 47
+      },
+      "answer holder": {
+        "ro_top1": 0.7143,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.2857,
+        "retrieval_top1": 0.1429,
+        "mask_flags_cause": 0.8571,
+        "mask_flag_count": 1.8571,
+        "n": 7
+      },
+      "all": {
+        "ro_top1": 0.8704,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.0741,
+        "retrieval_top1": 0.5185,
+        "mask_flags_cause": 0.4074,
+        "mask_flag_count": 0.7407,
+        "n": 54
+      }
+    },
+    "dev_and_calib": {
+      "wrong_with_known_cause": 27,
+      "defect": {
+        "ro_top1": 0.8571,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.7619,
+        "retrieval_top1": 0.619,
+        "mask_flags_cause": 0.7619,
+        "mask_flag_count": 1.2857,
+        "n": 21
+      },
+      "answer holder": {
+        "ro_top1": 0.6667,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.3333,
+        "retrieval_top1": 0.1667,
+        "mask_flags_cause": 1.0,
+        "mask_flag_count": 2.1667,
+        "n": 6
+      },
+      "all": {
+        "ro_top1": 0.8148,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.8889,
+        "retrieval_top1": 0.5185,
+        "mask_flags_cause": 0.8148,
+        "mask_flag_count": 1.4815,
+        "n": 27
+      }
+    },
+    "scope_sizes": {
+      "10": 368,
+      "20": 32
+    },
+    "responsible_cluster_size_mean": 3.77
+  },
+  "hotpotqa": {
+    "all_splits": {
+      "wrong_with_known_cause": 50,
+      "defect": {
+        "ro_top1": 0.6667,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.9583,
+        "retrieval_top1": 0.4167,
+        "mask_flags_cause": 0.7083,
+        "mask_flag_count": 1.25,
+        "n": 24
+      },
+      "answer holder": {
+        "ro_top1": 0.3846,
+        "ro_top3": 0.9231,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.9615,
+        "retrieval_top1": 0.1538,
+        "mask_flags_cause": 0.3462,
+        "mask_flag_count": 0.8462,
+        "n": 26
+      },
+      "all": {
+        "ro_top1": 0.52,
+        "ro_top3": 0.96,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.96,
+        "retrieval_top1": 0.28,
+        "mask_flags_cause": 0.52,
+        "mask_flag_count": 1.04,
+        "n": 50
+      }
+    },
+    "dev_and_calib": {
+      "wrong_with_known_cause": 27,
+      "defect": {
+        "ro_top1": 0.6111,
+        "ro_top3": 1.0,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 2.4444,
+        "retrieval_top1": 0.3333,
+        "mask_flags_cause": 0.9444,
+        "mask_flag_count": 1.6667,
+        "n": 18
+      },
+      "answer holder": {
+        "ro_top1": 0.3333,
+        "ro_top3": 0.7778,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 4.2222,
+        "retrieval_top1": 0.1111,
+        "mask_flags_cause": 1.0,
+        "mask_flag_count": 2.4444,
+        "n": 9
+      },
+      "all": {
+        "ro_top1": 0.5185,
+        "ro_top3": 0.9259,
+        "ro_responsible_recall": 1.0,
+        "ro_responsible_size": 3.037,
+        "retrieval_top1": 0.2593,
+        "mask_flags_cause": 0.963,
+        "mask_flag_count": 1.9259,
+        "n": 27
+      }
+    },
+    "scope_sizes": {
+      "10": 324,
+      "30": 1,
+      "20": 9
+    },
+    "responsible_cluster_size_mean": 3.614
+  }
+}

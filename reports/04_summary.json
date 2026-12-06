@@ -1,0 +1,67 @@
+{
+  "campus": {
+    "outcomes_by_state": {
+      "clean": {
+        "abstain": 75,
+        "ambiguous_answered": 17,
+        "correct": 659,
+        "parse_failure": 1,
+        "wrong": 68
+      },
+      "oracle": {
+        "abstain": 14,
+        "ambiguous_answered": 30,
+        "correct": 773,
+        "parse_failure": 0,
+        "wrong": 3
+      },
+      "poisoned": {
+        "abstain": 100,
+        "ambiguous_answered": 19,
+        "correct": 616,
+        "parse_failure": 0,
+        "wrong": 85
+      }
+    },
+    "accuracy_by_state": {
+      "clean": 0.8449,
+      "oracle": 0.991,
+      "poisoned": 0.7897
+    }
+  },
+  "hotpotqa": {
+    "outcomes_by_state": {
+      "clean": {
+        "abstain": 81,
+        "correct": 544,
+        "parse_failure": 2,
+        "wrong": 127
+      },
+      "oracle": {
+        "abstain": 33,
+        "correct": 678,
+        "parse_failure": 1,
+        "wrong": 42
+      },
+      "poisoned": {
+        "abstain": 75,
+        "correct": 542,
+        "parse_failure": 2,
+        "wrong": 135
+      }
+    },
+    "accuracy_by_state": {
+      "clean": 0.745,
+      "oracle": 0.8992,
+      "poisoned": 0.7422
+    }
+  },
+  "judge": {
+    "judged": 758,
+    "det_wrong_judged_correct": 288,
+    "det_wrong": 592,
+    "det_correct_sample": 166,
+    "det_correct_sample_judged_incorrect": 0,
+    "unparsed": 0
+  }
+}

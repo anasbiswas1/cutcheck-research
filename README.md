@@ -18,7 +18,9 @@ reversible, costed quarantine, and reports a campaign-level certificate on fresh
   `reference` (registry cards at full, partial and sparse coverage), `questions` (incident families, admission
   probes, hidden outcome set), `benchmark` (build, structural checks, files), `hotpot` (the natural track), `retrieval` (embeddings and
   exact top-k search), `generation` (prompts, parsing, vLLM serving, the generation store), `grading` (answer
-  grading, evaluator only), `workload` (receipts, outcomes and the recording summaries)
+  grading and the HotpotQA answer judge, evaluator only), `workload` (receipts, outcomes and the recording summaries),
+  `attribution` (RAGOrigin re-implemented from the public code; leave-one-out masking), `verifier` (verdicts 1 and 3
+  against the reference collection)
 - `benchmark/campus/` the committed controlled track: `corpus.jsonl` and `reference_*.jsonl` are the files a
   policy may read; every other file there is for the evaluator only
 - `benchmark/hotpotqa/` the committed natural track, sampled from the HotpotQA distractor development set (Yang et
@@ -27,7 +29,8 @@ reversible, costed quarantine, and reports a campaign-level certificate on fresh
 - `figures/` paper figures
 - `docs/` the research plan (`plan_v2.md`) and the design log of changes made after it
 - `tests/` CPU tests (`python -m pytest -q tests`)
-- `data/`, `external/` receipts, indexes, model caches and third-party code (gitignored)
+- `data/`, `external/` generation and score stores, indexes, model caches and third-party code such as the public
+  RAGOrigin repository (gitignored)
 
 ## License
 MIT
