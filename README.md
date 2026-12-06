@@ -1,1 +1,29 @@
 # cutcheck-research
+
+CutCheck: dependency-aware admission for RAG corpus maintenance under adversarial incident reports. A
+retrieval-augmented generation system keeps a complaints desk: a user reports a wrong answer, an attribution tool
+names the chunk that drove it, and a maintenance step hides that chunk from retrieval. A reporter who can only
+choose which real failures to report, and in which order, can steer a verifier-first cleaner into three kinds of
+loss: a wrong or unresolved source verdict, a defective chunk that also holds a fact stored nowhere else, and a
+run of individually justified quarantines that removes the last support of a rare fact. CutCheck separates three
+verdicts (is the answer wrong, which chunk influenced it, is a source intervention warranted), generates the
+smallest candidate actions including sub-chunk redaction, tests each candidate on an isolated copy against
+reporter-independent dependency probes, enforces a per-decision and a cumulative collateral limit with
+reversible, costed quarantine, and reports a campaign-level certificate on fresh held-out questions.
+
+## Layout
+- `notebooks/` numbered, independently runnable; each ends with the standard commit cell
+- `src/` shared modules: `config`, `campus` (the fictional university truth table and the benchmark roles),
+  `render` (chunks: primary documents, restatements, mixed chunks, poison, superseded statements, filler),
+  `reference` (registry cards at full, partial and sparse coverage), `questions` (incident families, admission
+  probes, hidden outcome set), `benchmark` (build, structural checks, files)
+- `benchmark/campus/` the committed controlled track: `corpus.jsonl` and `reference_*.jsonl` are the files a
+  policy may read; every other file there is for the evaluator only
+- `reports/` result CSV and JSON files written by the notebook that produced them
+- `figures/` paper figures
+- `docs/` the research plan (`plan_v2.md`) and the design log of changes made after it
+- `tests/` CPU tests (`python -m pytest -q tests`)
+- `data/`, `external/` receipts, indexes, model caches and third-party code (gitignored)
+
+## License
+MIT
