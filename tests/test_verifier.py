@@ -78,3 +78,38 @@ def test_judge_2():
     assert GR.parse_judge_2("Both refer to the same place.") is None
     r = GR._scripted_judge_2(GR.judge_messages_2("Who voiced Scrooge?", "Alan Young", "Scrooge McDuck"))
     assert GR.parse_judge_2(r) == "INCORRECT"
+
+
+def test_pair_check_rule():
+    assert V.parse_pair("Subject: yes\nDetail: yes\nAgree: no")["relation"] == "contradiction"
+    assert V.parse_pair("Subject: yes\nDetail: yes\nAgree: yes")["relation"] == "agreement"
+    assert V.parse_pair("Subject: no\nDetail: yes\nAgree: no")["relation"] == "unrelated"      # another person: never a contradiction
+    assert V.parse_pair("Subject: yes\nDetail: no\nAgree: none")["relation"] == "unrelated"
+    assert V.parse_pair("**Subject:** Yes\n**Detail:** yes\n**Agree:** No.")["relation"] == "contradiction"
+    p = V.parse_pair("I am not sure.")
+    assert p["relation"] == "unrelated" and not p["read"]
+
+
+def test_listed_pairs_keep_every_line_with_real_numbers():
+    cards = [{"card_id": "a", "text": "x"}, {"card_id": "b", "text": "y", "archived": True}, {"card_id": "c", "text": "z"}]
+    reply = ("1 | 1 | passage: a | record: a | same\n2 | 3 | passage: b | record: none | different\n3 | none |\n"
+             "4 | 2 | passage: c | record: c | same\n9 | 1 | passage: d | record: d | same\n1 | 1 | passage: a | record: a | same\n5 | 3 | passage: e | record: e | none")
+    assert V.listed_pairs(reply, 6, cards) == [(1, 1), (2, 3), (5, 3)]   # archived record, sentence 9 and the repeat dropped
+
+
+def test_verdict_3_from_pairs():
+    res = {"k1": {"relation": "agreement"}, "k2": {"relation": "unrelated"}, "k3": {"relation": "contradiction"}}
+    assert V.verdict3_from_pairs([(1, 1, "k1"), (2, 4, "k2")], res, "x")["verdict"] == "SUPPORTED"
+    p = V.verdict3_from_pairs([(1, 1, "k1"), (4, 2, "k3"), (2, 4, "k2")], res, "x")
+    assert p["verdict"] == "DEFECT" and p["sentence"] == 4 and p["evidence"] == [2]
+    assert V.verdict3_from_pairs([(2, 4, "k2")], res, "x")["verdict"] == "UNRESOLVED"
+    assert V.verdict3_from_pairs([], res, "none")["verdict"] == "UNRESOLVED"
+    assert V.verdict3_from_pairs([], res, "I cannot do this.")["parsed"] is False
+
+
+def test_scripted_pair_reply_is_read():
+    card = "Registry current record 2026/27. CW605: teaching room = Quill 2.11."
+    r = V._scripted_pair(V.pair_messages("Lectures for CW605 are held in Quill 3.11.", card))
+    assert V.parse_pair(r)["relation"] == "contradiction"
+    r = V._scripted_pair(V.pair_messages("Lectures for CW401 are held in Quill 3.11.", card))
+    assert V.parse_pair(r)["relation"] == "unrelated"

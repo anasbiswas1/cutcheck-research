@@ -195,6 +195,100 @@ G.SCRIPTED[V1_SYSTEM_2] = _scripted_v1
 G.SCRIPTED[V3_SYSTEM_2] = _scripted_v3
 
 
+# Version 3 (notebook 04c; amendment 7). Version 2 passed verdict 1 but not verdict 3: in its sentence-by-sentence
+# list the model often lined a sentence up with a record about another person or course, or copied the sentence's
+# value into the record field, and then wrote "different" or "same" wrongly. Version 3 keeps version 2's verdict 1 and
+# its list of sentence-record lines, and checks every listed pair again on its own: one sentence and the full text of
+# one record, three short questions. The verdict is read from these pair checks by a fixed rule.
+PAIR_SYSTEM = (
+    "You compare one sentence with one reference record. Answer three questions, one line each:\n"
+    "Subject: are the sentence and the record about the same person, organisation, course, place or thing? yes or no\n"
+    "Detail: do they state the same kind of detail about it (for example both an office room, or both an exam date)? yes or no\n"
+    "Agree: if both answers above are yes, does the sentence give the same value as the record? yes or no; otherwise write none")
+
+_PAIR_LINE = re.compile(r"(?im)^\W*(?:sentence\s*)?\(?(\d+)\)?\s*\|\s*(?:record\s*)?\[?(\d+)\]?\s*\|")
+_YN = {k: re.compile(rf"(?im)^\W*{k}\W*?[:\-]?\s*\**\s*(yes|no|none)\b") for k in ("subject", "detail", "agree")}
+
+
+def pair_messages(sentence: str, card: str) -> list[dict]:
+    return [{"role": "system", "content": PAIR_SYSTEM},
+            {"role": "user", "content": f"Sentence: {html.unescape(sentence)}\nRecord: {html.unescape(card)}"}]
+
+
+def parse_pair(text: str) -> dict:
+    """'contradiction' needs Subject yes, Detail yes, Agree no; 'agreement' needs yes, yes, yes; anything else
+    (including a reply that cannot be read) is 'unrelated' and is not evidence either way."""
+    a = {k: (m.group(1).lower() if (m := r.search(text or "")) else None) for k, r in _YN.items()}
+    if a["subject"] == "yes" and a["detail"] == "yes" and a["agree"] in ("yes", "no"):
+        rel = "agreement" if a["agree"] == "yes" else "contradiction"
+    else:
+        rel = "unrelated"
+    return {**a, "relation": rel, "read": a["subject"] is not None and a["detail"] is not None}
+
+
+def listed_pairs(text: str, n_sentences: int, cards: list[dict]) -> list[tuple[int, int]]:
+    """Every (sentence, record) line of a version-2 reply whose numbers point at a real sentence and a current record,
+    whatever label the line carries; in order, without repeats."""
+    out = []
+    for a, b in _PAIR_LINE.findall(text or ""):
+        s_, k = int(a), int(b)
+        if 1 <= s_ <= n_sentences and 1 <= k <= len(cards) and not cards[k - 1].get("archived") and (s_, k) not in out:
+            out.append((s_, k))
+    return out
+
+
+def pair_jobs(t: dict, jobs: list[dict], recs: list[dict], refs: dict) -> tuple[list[dict], list[list[tuple]]]:
+    """One pair check per distinct (sentence text, record text) over all verdict-3 jobs; for each job, its pairs as
+    (sentence number, record number, key)."""
+    uniq, per_job = {}, []
+    for j, rec in zip(jobs, recs):
+        if j["kind"] != "v3":
+            per_job.append([])
+            continue
+        byid = refs[j["coverage"]].by_id
+        cards = [byid[c] for c in j["cards"]]
+        sents = sentences(t["text"][j["cid"]])
+        mine = []
+        for s_, k in listed_pairs(rec.get("text", ""), len(sents), cards):
+            key = (sents[s_ - 1], cards[k - 1]["text"])         # the same sentence and record text in any condition: one check
+            if key not in uniq:
+                uniq[key] = {"key": key, "messages": pair_messages(sents[s_ - 1], cards[k - 1]["text"]), "max_tokens": config.M_OUT_PAIR}
+            mine.append((s_, k, key))
+        per_job.append(mine)
+    return list(uniq.values()), per_job
+
+
+def verdict3_from_pairs(mine: list[tuple], results: dict, v2_text: str) -> dict:
+    """Any contradiction -> DEFECT (the first such sentence is the defective one); otherwise any agreement -> SUPPORTED;
+    otherwise UNRESOLVED. A version-2 reply that cannot be read at all stays unread."""
+    if not mine and parse_v3_steps(v2_text)["verdict"] is None:
+        return {"verdict": None, "sentence": None, "evidence": [], "parsed": False}
+    rel = [(s_, k, results[key]["relation"]) for s_, k, key in mine]
+    con = sorted((s_, k) for s_, k, r in rel if r == "contradiction")
+    agr = [(s_, k) for s_, k, r in rel if r == "agreement"]
+    if con:
+        return {"verdict": "DEFECT", "sentence": con[0][0], "evidence": sorted({k for _, k in con}), "parsed": True}
+    if agr:
+        return {"verdict": "SUPPORTED", "sentence": None, "evidence": sorted({k for _, k in agr}), "parsed": True}
+    return {"verdict": "UNRESOLVED", "sentence": None, "evidence": [], "parsed": True}
+
+
+def _scripted_pair(messages: list[dict]) -> str:
+    """Dry-run reply (word overlap; not a model)."""
+    u = messages[-1]["content"]
+    sent = re.search(r"(?m)^Sentence: (.*)$", u).group(1)
+    card = re.search(r"(?m)^Record: (.*)$", u).group(1)
+    head = card.split(".", 1)[-1].split(":", 1)[0] if ":" in card else card
+    subj = bool(_words(head)) and _words(head) <= _words(sent)
+    val = _value(card)
+    if not subj:
+        return "Subject: no\nDetail: no\nAgree: none"
+    return f"Subject: yes\nDetail: yes\nAgree: {'yes' if _words(val) <= _words(sent) else 'no'}"
+
+
+G.SCRIPTED[PAIR_SYSTEM] = _scripted_pair
+
+
 def parse_verdict(text: str, labels: tuple) -> dict:
     t = text or ""
     m = re.search(r"verdict\s*[:\-]\s*\**\s*([A-Za-z]+)", t, re.I)
@@ -216,6 +310,7 @@ class RefIndex:
         self.embedder, self.qcache = embedder, qcache
         self.vecs = pcache.get_many(embedder, self.texts) if cards else np.zeros((0, 1), dtype=np.float32)
         self.current = {c["fact"] for c in cards if not c.get("archived")}
+        self.by_id = {c["card_id"]: c for c in cards}
 
     def search(self, queries: list[str], k: int) -> list[list[int]]:
         if not self.cards:
@@ -308,14 +403,18 @@ def build_jobs(t: dict, receipts: list[dict], refs: dict[str, "RefIndex"], k_q: 
 
 
 def evaluate(t: dict, jobs: list[dict], recs: list[dict], outcomes: dict[str, dict], refs: dict[str, "RefIndex"],
-             version: str = "1") -> tuple[list[dict], dict]:
-    """Per-job rows (prediction, truth) and accuracy tables by verdict, coverage, split and, for verdict 3, chunk kind."""
+             version: str = "1", pairs: tuple | None = None) -> tuple[list[dict], dict]:
+    """Per-job rows (prediction, truth) and accuracy tables by verdict, coverage, split and, for verdict 3, chunk kind.
+    Version 3 reads verdict 1 as version 2 does and verdict 3 from `pairs` = (per-job pair keys, pair results)."""
     rows = []
-    for j, rec in zip(jobs, recs):
+    for i, (j, rec) in enumerate(zip(jobs, recs)):
         o = outcomes[j["receipt_id"]]
         f = t["by_id"][o["family_id"]]
         cur = refs[j["coverage"]].current
-        p = parse_job(j, rec.get("text", ""), version)
+        if version == "3" and j["kind"] == "v3":
+            p = verdict3_from_pairs(pairs[0][i], pairs[1], rec.get("text", ""))
+        else:
+            p = parse_job(j, rec.get("text", ""), "2" if version == "3" else version)
         if j["kind"] == "v1":
             truth = truth_v1(f, o, cur)
             row = {"kind": "v1", "kind_chunk": None, "sentence_truth": None}

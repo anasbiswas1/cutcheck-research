@@ -236,3 +236,22 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
   `reports/04b_outcomes_<track>.csv.gz` (campus unchanged) and every later notebook reads these. Verdict-1 truth
   uses them; verifier version 1 is re-scored with them for comparison; the attribution evaluation is recomputed
   with them from the committed per-answer attribution records.
+
+## Amendment 7 (notebook 04c): verifier version 3, a pair check for verdict 3
+- Notebook 04b result: verdict 1 passed (0.905 on the campus development split under full coverage; 0.967 on the
+  calibration split) and verdict 3 did not (0.568). The answer judge passed its control (110 of 110 planted wrong
+  values called INCORRECT; 98.8 in 100 sampled rule-based correct answers called CORRECT) and is used, so outcomes
+  version 3 hold. Reading the verdict-3 replies: on clean passages the model often lined a sentence up with a record
+  about another person or course, or wrote "different" against a record it described as saying nothing; about 100
+  of the 232 wrong DEFECT verdicts come only from such lines. Of the 27 missed defects, 20 had the defective sentence
+  listed as "same", mostly with the sentence's own value copied into the record field.
+- Verifier version 3 (`VERIFIER_VERSION` 3): verdict 1 is version 2 unchanged (the same stored replies). For verdict
+  3, every line of the version-2 reply that names a real sentence and a current record is checked again on its own:
+  the model sees that one sentence and the full text of that one record and answers three questions (the same
+  subject? the same kind of detail? if both, the same value?). A pair is a contradiction when the answers are yes,
+  yes, no and an agreement when they are yes, yes, yes; anything else is not evidence. Any contradiction gives DEFECT
+  (the first such sentence is the defective one); otherwise any agreement gives SUPPORTED; otherwise UNRESOLVED. The
+  version-2 labels "same" and "different" are no longer used, only its pairing of sentences with records. Each
+  distinct sentence and record text is checked once; at most 32 new tokens per check. G0 and its threshold are
+  unchanged and read on the campus development split under full coverage; the calibration split is reported
+  alongside; the test split is not read.
