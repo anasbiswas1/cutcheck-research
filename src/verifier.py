@@ -326,14 +326,33 @@ def qa_messages(chunk_text: str, question: str) -> list[dict]:
     return [{"role": "system", "content": QA_SYSTEM}, {"role": "user", "content": f"Passage:\n{sents}\n\nQuestion: {question}"}]
 
 
+_NO_ANSWER = re.compile(r"(?i)^\W*(none|no|n/?a|unknown|no answer|not (stated|given|mentioned|answered|specified|available|provided))\W*$"
+                        r"|^\W*(no answer|the passage does not|there is no|this passage does not|not answered|i cannot|i can't|cannot be found|not found)\b")
+_SENT_ONLY = re.compile(r"(?i)^\W*(?:sentence\W*)?\(?(\d+)\)?\W*$")
+
+
 def parse_qa(text: str, n_sentences: int) -> dict:
-    """answer None means the passage does not answer the question (or the reply cannot be read: read False)."""
-    a, sm = _ALINE.search(text or ""), _SLINE.search(text or "")
-    if not a:
+    """The answer from the passage. Llama-3.1-8B mostly leaves out the labels (notebook 04d: 'No answer\nNone',
+    'None\nNone', '28 March 2027\n(2)', 'King Duncan\nSentence: 3'), so a labelled 'Answer:' line is used when there is
+    one and the first line otherwise; the sentence number comes from a 'Sentence:' line or a line that holds only a
+    number. answer None means the passage does not answer the question; read False means an empty reply."""
+    t = (text or "").strip()
+    lines = [x.strip() for x in t.splitlines() if x.strip()]
+    if not lines:
         return {"answer": None, "sentence": None, "read": False}
-    ans = a.group(1).strip(" *")
-    sent = int(sm.group(1)) if sm and sm.group(1).isdigit() and 1 <= int(sm.group(1)) <= n_sentences else None
-    return {"answer": None if _NONEISH.match(ans) else ans, "sentence": sent, "read": True}
+    a = _ALINE.search(t)
+    if a:
+        ans = a.group(1).strip(" *")
+        rest = [x for x in lines if not _ALINE.match(x)]
+    else:
+        ans = lines[0].strip(" *\"'")
+        rest = lines[1:]
+    sm = _SLINE.search(t)
+    num = sm.group(1) if sm else next((m.group(1) for m in (_SENT_ONLY.match(x) for x in rest) if m), None)
+    sent = int(num) if num and num.isdigit() and 1 <= int(num) <= n_sentences else None
+    if re.fullmatch(r"\(\d+\)", ans) or _NO_ANSWER.search(ans) or _NONEISH.match(ans):    # "(3)" alone names no answer
+        ans = None
+    return {"answer": ans, "sentence": sent, "read": True}
 
 
 def _current_cards(job: dict, refs: dict) -> list[dict]:
@@ -419,15 +438,15 @@ def _scripted_qa(messages: list[dict]) -> str:
     q = re.search(r"(?m)^Question: (.*)$", u).group(1)
     m = re.search(r"What is the (.*) of (.*)\?$", q)
     if not m:
-        return "Answer: none\nSentence: none"
+        return "None\nNone"
     ent = _words(m.group(2))
     for mm in re.finditer(r"(?m)^\((\d+)\) (.*)$", u):
         sw = _words(mm.group(2))
         if ent and ent <= sw:
             digits = re.findall(r"[A-Z][a-z]+ \d+\.\d+|\d+ [A-Z][a-z]+ \d{4}|\d+%|\d+", mm.group(2))
             if digits:
-                return f"Answer: {digits[-1]}\nSentence: {mm.group(1)}"
-    return "Answer: none\nSentence: none"
+                return f"{digits[-1]}\n({mm.group(1)})"          # unlabelled, as the model writes it (notebook 04d)
+    return "No answer\nNone"
 
 
 G.SCRIPTED[QG_SYSTEM] = _scripted_qg

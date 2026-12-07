@@ -129,7 +129,7 @@ def test_answer_from_passage():
     assert V.parse_qa("Answer: none\nSentence: none", 4) == {"answer": None, "sentence": None, "read": True}
     assert V.parse_qa("Answer: Not stated.\nSentence: none", 4)["answer"] is None
     assert V.parse_qa("Answer: Room 2.10\nSentence: 9", 4)["sentence"] is None          # no such sentence
-    assert V.parse_qa("I cannot find it.", 4)["read"] is False
+    assert V.parse_qa("I cannot find it.", 4)["answer"] is None
 
 
 def test_verdict_3_by_question_and_answer():
@@ -154,3 +154,23 @@ def test_verdict_3_by_question_and_answer():
         rel[j["key"]] = "agreement" if GR.parse_judge_2(GR._scripted_judge_2(j["messages"])) == "CORRECT" else "contradiction"
     p = V.verdict3_from_qa(job, t, refs, qa, rel)
     assert p["verdict"] == "DEFECT" and p["sentence"] == 2 and p["evidence"] == [1]
+
+
+# replies of Llama-3.1-8B to the question-from-passage prompt, as stored in notebook 04d
+REAL_QA = [("No answer \nNone", None, None), ("None\nNone", None, None), ("No answer\nNone", None, None), ("None \nNone", None, None),
+           ("No\nNone", None, None), ("No answer.\nNone", None, None),
+           ("No answer is available in the passage for the question about this course.\nNone", None, None),
+           ("July 23, 2013\n(7)", "July 23, 2013", 7), ("Department of Quantitative Finance \nSentence: (2)", "Department of Quantitative Finance", 2),
+           ("28 March 2027\n(2)", "28 March 2027", 2), ("Arthur James Ledger Hill \n\n(1)", "Arthur James Ledger Hill", 1),
+           ("Mondays 15:00 to 16:00\n(5)", "Mondays 15:00 to 16:00", 5), ("semester 1\n(6)", "semester 1", 6),
+           ("31 people were injured \n31", "31 people were injured", None), ("2690\n(2)", "2690", 2), ("King Duncan\nSentence: 3", "King Duncan", 3),
+           ("1984 \n(2)", "1984", 2), ("Answer: 22 June 2027\nSentence: 2", "22 June 2027", 2), ("Answer: none\nSentence: none", None, None)]
+
+
+def test_answer_from_passage_real_replies():
+    for text, ans, sent in REAL_QA:
+        p = V.parse_qa(text, 8)
+        assert p["read"] and p["answer"] == ans and p["sentence"] == sent, (text, p)
+    assert V.parse_qa("", 8)["read"] is False
+    assert V.parse_qa("Northumberland\n(3)", 8)["answer"] == "Northumberland"       # an answer that starts with "No" is kept
+    assert V.parse_qa("Norway\n(1)", 8)["answer"] == "Norway"

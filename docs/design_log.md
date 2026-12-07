@@ -278,3 +278,14 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
   04c. Generations are now kept many to a file (`data/generation_shards`), read once per session into memory;
   generations stored the old way are still found and are copied into the new files when read. Stored generations
   and their keys are unchanged.
+
+## Amendment 9 (notebook 04e): reading the answers from passages
+- Notebook 04d result: the reader of verifier version 4 expected an "Answer:" line, but Llama-3.1-8B wrote the answer
+  on the first line without a label ("No answer" or "None" when the passage does not answer; "28 March 2027" and "(2)"
+  on the next line when it does). 7,900 of the 7,903 campus answers and 5,093 of the 5,094 HotpotQA answers were
+  therefore not read, and verdict 3 (0.702) does not measure the design. The questions from records were all read.
+- The reader now takes a labelled "Answer:" line when there is one and the first line otherwise; the sentence number
+  comes from a "Sentence:" line or a line that holds only a number; "None", "No answer" and similar mean the passage
+  does not answer. It is tested on the stored replies printed from Drive. No model call is repeated: the stored
+  questions and answers are read again; only the answer comparisons are new. The notebook stops before the long stage
+  when fewer than 95 in 100 replies of any kind can be read, and the question-and-answer table keeps each reply.

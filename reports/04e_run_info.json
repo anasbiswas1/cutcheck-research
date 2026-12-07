@@ -1,0 +1,88 @@
+{
+  "card": {
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03
+  },
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "kernel": [
+    "Using MarlinLinearKernel for mixed-precision linear",
+    "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+  ],
+  "kv": {
+    "kv_tokens": 99328,
+    "max_len": 4096,
+    "concurrency": 24.25
+  },
+  "stored_requests": {
+    "requested": 15357,
+    "served": 15357,
+    "generated": 0,
+    "request_errors": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+  },
+  "comparison_calls": {
+    "requested": 2112,
+    "served": 364,
+    "generated": 1748,
+    "request_errors": 0,
+    "prompt_tokens": 266240,
+    "completion_tokens": 39946,
+    "seconds": 1994.0670000000027
+  },
+  "store": {
+    "in_memory": 16381,
+    "old_layout_files": 29285,
+    "unwritten": 0,
+    "shards_written": 4
+  },
+  "seconds": {
+    "install": 150,
+    "prep": 14,
+    "read": 35,
+    "llama_preflight": 247,
+    "llama_stage": 336
+  },
+  "servers_started": {
+    "llama_for_stored": false,
+    "llama": true
+  },
+  "llama_preflight": {
+    "lengths": {
+      "answer comparison, campus": 219,
+      "answer comparison, hotpotqa": 252
+    },
+    "limit": 4096,
+    "requests": 6,
+    "read": 6,
+    "kernel": [
+      "Using MarlinLinearKernel for mixed-precision linear",
+      "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+    ],
+    "seconds": 246
+  },
+  "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "same_jobs_and_cards_as_04c": {
+    "campus": {
+      "jobs": 3600,
+      "same_job_and_cards": 3600
+    },
+    "hotpotqa": {
+      "jobs": 1020,
+      "same_job_and_cards": 1020
+    }
+  },
+  "reader": "amendment 9",
+  "verifier_version": "4",
+  "total_seconds": 859,
+  "offline_dry_run": false
+}
