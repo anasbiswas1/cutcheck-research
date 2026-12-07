@@ -289,3 +289,21 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
   does not answer. It is tested on the stored replies printed from Drive. No model call is repeated: the stored
   questions and answers are read again; only the answer comparisons are new. The notebook stops before the long stage
   when fewer than 95 in 100 replies of any kind can be read, and the question-and-answer table keeps each reply.
+
+## Amendment 10 (notebook 04f, CPU): verifier version 5, three fixed checks on the stored replies
+- Notebook 04e result (version 4 with the corrected reader): on the campus development split under full coverage the
+  passage check caught 94 in 100 planted defects (and named the defective sentence 95 times in 100) but called 43 in
+  100 clean passages defective, so verdict 3 was 0.687. Reading those false defects: the model often wrote a question
+  without its subject ("When was the examination date?") and then answered it with another course's date; it
+  answered from a sentence about another person or course ("The module leader for LX504 is ..." for a question on
+  CL504); it wrote non-answers as sentences ("... is not specified in the passage"); and the judge called answers of
+  the same wording different ("Thursday 09:00 to 10:00" against "Thursdays 09:00 to 10:00").
+- Verifier version 5 (`VERIFIER_VERSION` 5) keeps every stored question, answer and comparison of version 4 and adds
+  three fixed checks: (1) a reply that says the passage does not give the detail is no answer; (2) an answer counts
+  only when the sentence it came from, or the passage heading, names the record's subject (the record header names
+  it: "CL402: ..." on the campus track, the page title on HotpotQA), so a question that lost its subject cannot be
+  answered from a sentence about something else; (3) two answers whose words are the same apart from extra words or a
+  plural are the same without the judge. No model call is made: every reply needed is in the store.
+- These checks were designed after reading false defects of the campus development split; the calibration split
+  (not read for this) is the honest check and is reported next to the development split. G0 and its threshold are
+  unchanged; the test split is not read.

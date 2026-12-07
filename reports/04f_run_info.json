@@ -1,0 +1,45 @@
+{
+  "card": {
+    "gpu": null
+  },
+  "versions": {
+    "torch": "2.14.1+cpu",
+    "transformers": "5.24.1",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "stored_replies": {
+    "requested": 16879,
+    "served": 16879,
+    "generated": 0,
+    "request_errors": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
+  },
+  "store": {
+    "in_memory": 16397,
+    "old_layout_files": 0,
+    "unwritten": 0,
+    "shards_written": 0
+  },
+  "seconds": {
+    "install": 3,
+    "prep": 10,
+    "read": 29
+  },
+  "same_jobs_and_cards_as_04c": {
+    "campus": {
+      "jobs": 3600,
+      "same_job_and_cards": 3600
+    },
+    "hotpotqa": {
+      "jobs": 1020,
+      "same_job_and_cards": 1020
+    }
+  },
+  "verifier_version": "5",
+  "total_seconds": 112,
+  "offline_dry_run": false
+}

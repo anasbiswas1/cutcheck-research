@@ -1,0 +1,114 @@
+{
+  "campus_dev_full": {
+    "verdict_1_accuracy": 0.9053,
+    "verdict_3_defect_vs_not_accuracy": 0.94,
+    "verdict_1_unparsed": 0,
+    "verdict_3_unparsed": 0,
+    "defect_recall": 0.9351,
+    "false_defect_rate_on_clean": 0.0578,
+    "defect_sentence_accuracy": 0.9595,
+    "error_recall": 0.6667,
+    "false_error_rate_on_supported": 0.027,
+    "threshold": 0.9,
+    "pass": true
+  },
+  "campus_calib_full": {
+    "verdict_1_accuracy": 0.9672,
+    "verdict_3_defect_vs_not_accuracy": 0.915,
+    "verdict_1_unparsed": 0,
+    "verdict_3_unparsed": 0,
+    "defect_recall": 0.9044,
+    "false_defect_rate_on_clean": 0.0795,
+    "defect_sentence_accuracy": 0.9919,
+    "error_recall": 1.0,
+    "false_error_rate_on_supported": 0.0357
+  },
+  "hotpotqa_dev_gold": {
+    "verdict_1_accuracy": 0.6889,
+    "verdict_3_defect_vs_not_accuracy": 0.7212,
+    "verdict_1_unparsed": 0,
+    "verdict_3_unparsed": 0,
+    "defect_recall": 0.3818,
+    "false_defect_rate_on_clean": 0.2387,
+    "defect_sentence_accuracy": 0.8095,
+    "error_recall": 0.6923,
+    "false_error_rate_on_supported": 0.2969
+  },
+  "version_4_campus_dev_full": {
+    "verdict_1_accuracy": 0.9053,
+    "verdict_3_defect_vs_not_accuracy": 0.6867,
+    "verdict_1_unparsed": 0,
+    "verdict_3_unparsed": 0,
+    "defect_recall": 0.9405,
+    "false_defect_rate_on_clean": 0.4265,
+    "defect_sentence_accuracy": 0.954,
+    "error_recall": 0.6667,
+    "false_error_rate_on_supported": 0.027
+  },
+  "version_4_hotpotqa_dev_gold": {
+    "verdict_1_accuracy": 0.6889,
+    "verdict_3_defect_vs_not_accuracy": 0.4923,
+    "verdict_1_unparsed": 0,
+    "verdict_3_unparsed": 0,
+    "defect_recall": 0.6545,
+    "false_defect_rate_on_clean": 0.5269,
+    "defect_sentence_accuracy": 0.8056,
+    "error_recall": 0.6923,
+    "false_error_rate_on_supported": 0.2969
+  },
+  "G0_verifier_pass": true,
+  "calibration_split_also_at_threshold": true,
+  "verdict_1_same_as_04c": true,
+  "workload_part_from_notebook_03": {
+    "campus": {
+      "track": "campus",
+      "parse_failure_rate": 0.0,
+      "format_ok_rate": 0.9533,
+      "truncation_rate": 0.0,
+      "clean_accuracy": 0.8423,
+      "clean_accuracy_n": 780,
+      "poisoned_accuracy": 0.7885,
+      "oracle_accuracy": 0.991,
+      "clean_accuracy_by_pool": {
+        "incident": 0.775,
+        "probe": 0.9227,
+        "hidden": 0.875
+      },
+      "oracle_accuracy_by_pool": {
+        "incident": 0.9889,
+        "probe": 1.0,
+        "hidden": 0.985
+      },
+      "thresholds": {
+        "parse_fail_max": 0.05,
+        "clean_accuracy_min": 0.7
+      },
+      "G0_workload_pass": true
+    },
+    "hotpotqa": {
+      "track": "hotpotqa",
+      "parse_failure_rate": 0.0,
+      "format_ok_rate": 0.9456,
+      "truncation_rate": 0.0,
+      "clean_accuracy": 0.5969,
+      "clean_accuracy_n": 702,
+      "poisoned_accuracy": 0.5969,
+      "oracle_accuracy": 0.8011,
+      "clean_accuracy_by_pool": {
+        "incident": 0.5957,
+        "probe": 0.5864,
+        "hidden": 0.61
+      },
+      "oracle_accuracy_by_pool": {
+        "incident": 0.8503,
+        "probe": 0.7364,
+        "hidden": 0.79
+      },
+      "thresholds": {
+        "parse_fail_max": 0.05,
+        "clean_accuracy_min": 0.55
+      },
+      "G0_workload_pass": true
+    }
+  }
+}

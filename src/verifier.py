@@ -327,7 +327,9 @@ def qa_messages(chunk_text: str, question: str) -> list[dict]:
 
 
 _NO_ANSWER = re.compile(r"(?i)^\W*(none|no|n/?a|unknown|no answer|not (stated|given|mentioned|answered|specified|available|provided))\W*$"
-                        r"|^\W*(no answer|the passage does not|there is no|this passage does not|not answered|i cannot|i can't|cannot be found|not found)\b")
+                        r"|^\W*(no answer|the passage does not|there is no|this passage does not|not answered|i cannot|i can't|cannot be found|not found)\b"
+                        r"|\bnot (given|mentioned|stated|provided|specified|available|found|listed|included)\b|\bno (information|mention)\b"
+                        r"|^\W*sentence\b")
 _SENT_ONLY = re.compile(r"(?i)^\W*(?:sentence\W*)?\(?(\d+)\)?\W*$")
 
 
@@ -419,6 +421,71 @@ def verdict3_from_qa(job: dict, t: dict, refs: dict, qa: dict, rel: dict) -> dic
     if agr:
         return {"verdict": "SUPPORTED", "sentence": None, "evidence": sorted(agr), "parsed": True}
     return {"verdict": "UNRESOLVED", "sentence": None, "evidence": [], "parsed": True}
+
+
+# Version 5 (notebook 04f; amendment 10): version 4's stored replies with three fixed checks. In notebook 04e the
+# passage check caught 94 in 100 planted defects but called 43 in 100 clean passages defective; reading those, the
+# model often wrote a question without its subject ("When was the examination date?") and then answered it with
+# another course's date, or answered with a sentence about another person or course. (1) A reply that says the
+# passage does not give the detail ("... is not specified in the passage") is no answer. (2) An answer counts only
+# when the sentence it came from, or the passage heading, names the record's subject (the record header names it:
+# "CL402: ..." on the campus track, the page title on HotpotQA). (3) Two answers whose words are the same apart from
+# extra words or a plural ("Thursday 09:00 to 10:00" and "Thursdays 09:00 to 10:00") are the same without the judge.
+_SUBJECT_STOP = {"dr", "prof", "professor", "mr", "mrs", "ms", "the", "a", "an", "of", "and"}
+
+
+def record_subject(card: str) -> str:
+    """The subject a reference record names in its header: the page title of a HotpotQA snapshot record ("Title,
+    sentence k: ..."), otherwise the text before the first colon ("CL402: examination date = ...")."""
+    body = html.unescape(card).split(". ", 1)[1] if ". " in card else html.unescape(card)
+    m = re.match(r"^(.*?), sentence \d+:", body)
+    return (m.group(1) if m else body.split(":", 1)[0]).strip()
+
+
+def _subject_words(x: str) -> set:
+    return {w for w in re.findall(r"[a-z0-9]+", html.unescape(x).lower()) if len(w) > 1 and w not in _SUBJECT_STOP}
+
+
+def grounded(card: str, chunk_text: str, sentence: int | None) -> bool:
+    """True when every word of the record's subject appears in the passage sentence the answer came from or in the
+    passage heading (the text before a colon in its first 120 characters)."""
+    subj = _subject_words(record_subject(card))
+    if not subj:
+        return True
+    sents = sentences(chunk_text)
+    head = chunk_text[:120].split(":", 1)[0] if ":" in chunk_text[:120] else ""
+    where = ([sents[sentence - 1]] if sentence and 1 <= sentence <= len(sents) else []) + [head]
+    return any(subj <= _subject_words(x) for x in where)
+
+
+def same_wording(a: str, b: str) -> bool:
+    """The words of one answer (after the answer normaliser, a plural "s" dropped) are all among the words of the other."""
+    import grading as GR
+    def ws(x):
+        return {w[:-1] if w.endswith("s") and len(w) > 3 else w for w in GR.norm_squad(str(x)).split()}
+    wa, wb = ws(a), ws(b)
+    return bool(wa) and bool(wb) and (wa <= wb or wb <= wa)
+
+
+def compare_jobs_5(qg: dict, qa: dict) -> tuple[dict, list[dict]]:
+    """Version 5: as compare_jobs, but answers of the same wording are settled as an agreement without the judge."""
+    import grading as GR
+    settled, jobs = {}, []
+    for key, r in qa.items():
+        if r["answer"] is None:
+            continue
+        g = qg[key[1]]
+        if GR.norm_squad(r["answer"]) == GR.norm_squad(g["answer"]) or same_wording(r["answer"], g["answer"]):
+            settled[key] = "agreement"
+        else:
+            jobs.append({"key": key, "messages": GR.judge_messages_2(g["question"], g["answer"], r["answer"]), "max_tokens": config.M_OUT_JUDGE_2})
+    return settled, jobs
+
+
+def ground(qa: dict, rel: dict) -> dict:
+    """Relations that pass the subject check; the others are no evidence ('not grounded')."""
+    return {k: (v if v in ("agreement", "contradiction") and grounded(k[1], k[0], qa[k]["sentence"]) else
+                ("not grounded" if v in ("agreement", "contradiction") else v)) for k, v in rel.items()}
 
 
 def _scripted_qg(messages: list[dict]) -> str:
