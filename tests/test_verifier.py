@@ -113,3 +113,44 @@ def test_scripted_pair_reply_is_read():
     assert V.parse_pair(r)["relation"] == "contradiction"
     r = V._scripted_pair(V.pair_messages("Lectures for CW401 are held in Quill 3.11.", card))
     assert V.parse_pair(r)["relation"] == "unrelated"
+
+
+def test_question_from_record():
+    g = V.parse_qg("Question: What is the examination date of CL402?\nAnswer: 22 May 2027")
+    assert g == {"question": "What is the examination date of CL402?", "answer": "22 May 2027"}
+    assert V.parse_qg("**Question:** Where is Dr Ivo Haddad's office?\n**Answer:** Room 1.17, Arena Pavilion")["answer"] == "Room 1.17, Arena Pavilion"
+    assert V.parse_qg("This record is about CL402.") is None
+    assert V.parse_qg("Question: What is it?\nAnswer: none") is None
+
+
+def test_answer_from_passage():
+    p = V.parse_qa("Answer: 22 June 2027\nSentence: 2", 4)
+    assert p == {"answer": "22 June 2027", "sentence": 2, "read": True}
+    assert V.parse_qa("Answer: none\nSentence: none", 4) == {"answer": None, "sentence": None, "read": True}
+    assert V.parse_qa("Answer: Not stated.\nSentence: none", 4)["answer"] is None
+    assert V.parse_qa("Answer: Room 2.10\nSentence: 9", 4)["sentence"] is None          # no such sentence
+    assert V.parse_qa("I cannot find it.", 4)["read"] is False
+
+
+def test_verdict_3_by_question_and_answer():
+    import grading as GR
+    chunk = "Examination timetable 2026/27. CL402 is examined on 22 June 2027. CL401 is examined on 4 June 2027."
+    cards = [{"card_id": "c1", "text": "Registry current record 2026/27. CL402: examination date = 22 May 2027.", "fact": "f1"},
+             {"card_id": "c2", "text": "Registry current record 2026/27. CL401: examination date = 4 June 2027.", "fact": "f2"},
+             {"card_id": "c3", "text": "Registry archived record 2025/26. CL401: examination date = 5 June 2026.", "fact": "f2", "archived": True}]
+
+    class R:
+        by_id = {c["card_id"]: c for c in cards}
+    refs = {"full": R}
+    t = {"text": {"x1": chunk}}
+    job = {"kind": "v3", "coverage": "full", "cid": "x1", "cards": ["c1", "c2", "c3"]}
+    qg = {j["key"]: V.parse_qg(V._scripted_qg(j["messages"])) for j in V.qg_jobs([job], refs)}
+    assert len(qg) == 2 and qg[cards[0]["text"]]["answer"] == "22 May 2027"           # the archived record is not asked
+    qa = {j["key"]: V.parse_qa(V._scripted_qa(j["messages"]), 3) for j in V.qa_jobs(t, [job], refs, qg)}
+    settled, judge = V.compare_jobs(qg, qa)
+    assert list(settled.values()) == ["agreement"] and len(judge) == 1                 # CL401 agrees; CL402 goes to the judge
+    rel = dict(settled)
+    for j in judge:
+        rel[j["key"]] = "agreement" if GR.parse_judge_2(GR._scripted_judge_2(j["messages"])) == "CORRECT" else "contradiction"
+    p = V.verdict3_from_qa(job, t, refs, qa, rel)
+    assert p["verdict"] == "DEFECT" and p["sentence"] == 2 and p["evidence"] == [1]

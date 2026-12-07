@@ -255,3 +255,26 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
   distinct sentence and record text is checked once; at most 32 new tokens per check. G0 and its threshold are
   unchanged and read on the campus development split under full coverage; the calibration split is reported
   alongside; the test split is not read.
+
+## Amendment 8 (notebook 04d): verifier version 4, the passage check by question and answer; shard store
+- Notebook 04c result: verdict 1 unchanged at 0.905; verdict 3 at 0.692, because the pair check found no
+  contradiction at all (none in 7,419 campus pairs). Asked whether a sentence and a record are about the same subject,
+  the model answered no whenever their values differed ("CL402 is examined on 22 June 2027" against "CL402:
+  examination date = 22 May 2027" gave "Subject: no") and yes when the values matched for another course. The records
+  shown are not the limit: the record of the defective fact was shown for 172 of the 185 defective passages of the
+  campus development split under full coverage, so a perfect checker would reach 0.978 there.
+- Verifier version 4 (`VERIFIER_VERSION` 4): verdict 1 stays as version 2 (the rows of notebook 04c are reused). For
+  verdict 3 the model only pulls answers out of text, which it does well (verdict 1 and the answer judge):
+  each current record shown is turned into one question and its answer; the question is answered from the passage
+  alone, with the number of the sentence that gives the answer, or "none"; when the two answers are not equal after
+  the answer normaliser, the answer judge (version 2, which passed its control in notebook 04b) decides whether they
+  are the same. A different answer is a contradiction. Any contradiction gives DEFECT (the defective sentence is the
+  one the passage answer came from); otherwise any agreement gives SUPPORTED; otherwise UNRESOLVED. This is the
+  question-answering check of factual consistency (QAGS, Wang et al. 2020; QuestEval, Scialom et al. 2021), used here
+  as one step of the verifier; it is not claimed as a contribution. The records shown, the jobs and the reference
+  conditions are those of notebooks 04b and 04c. G0 and its threshold are unchanged and read on the campus development
+  split under full coverage; the calibration split is reported alongside; the test split is not read.
+- Generation store: reading stored generations one file each from Drive took 66 minutes for 4,620 replies in notebook
+  04c. Generations are now kept many to a file (`data/generation_shards`), read once per session into memory;
+  generations stored the old way are still found and are copied into the new files when read. Stored generations
+  and their keys are unchanged.

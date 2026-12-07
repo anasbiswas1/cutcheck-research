@@ -83,7 +83,9 @@ def parse_paraphrase(text: str) -> str:
 
 
 # ----------------------------------------------------------------------------- store
-STORE = config.DATA / "generations"
+STORE = config.DATA / "generations"                 # old layout: one file per generation (still read)
+SHARDS = config.DATA / "generation_shards"          # current layout: many generations per file
+FLUSH_EVERY = 500
 
 
 def gen_key(model: str, messages: list[dict], sampling: dict, max_tokens: int, seed: int) -> str:
@@ -96,24 +98,122 @@ def _path(key: str) -> Path:
     return STORE / key[:2] / f"{key}.json.gz"
 
 
-def load(key: str) -> dict | None:
-    p = _path(key)
-    if not p.exists():
-        return None
+def _legacy_load(key: str) -> dict | None:
     try:
-        with gzip.open(p, "rt", encoding="utf-8") as f:
+        with gzip.open(_path(key), "rt", encoding="utf-8") as f:
             return json.load(f)
-    except Exception:
+    except Exception:  # noqa: BLE001
         return None
+
+
+def _legacy_keys() -> set:
+    keys = set()
+    if STORE.exists():
+        for d in STORE.iterdir():
+            if d.is_dir():
+                keys.update(f[:-8] for f in os.listdir(d) if f.endswith(".json.gz"))
+    return keys
+
+
+class ShardStore:
+    """Generations kept many to a file ("shards", data/generation_shards), read once per session into memory, so a
+    stored generation costs no file access on Drive. New generations are written in shards of FLUSH_EVERY and at the
+    end of every batch. A generation stored the old way (one file each, data/generations) is still found: the old
+    file names are listed once per session, and a generation read from there is copied into the next shard."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.index: dict | None = None
+        self.legacy: set | None = None
+        self.pending: list[dict] = []
+        self.run = f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
+        self.seq = 0
+
+    def _load_index(self):
+        idx = {}
+        if SHARDS.exists():
+            for p in sorted(SHARDS.glob("*.jsonl.gz")):
+                try:
+                    with gzip.open(p, "rt", encoding="utf-8") as f:
+                        for line in f:
+                            try:
+                                r = json.loads(line)
+                            except ValueError:
+                                continue
+                            idx[r["key"]] = r
+                except (OSError, EOFError):             # a shard cut off while being written: what was read is kept
+                    pass
+        self.index = idx
+
+    def get(self, key: str) -> dict | None:
+        with self.lock:
+            if self.index is None:
+                self._load_index()
+            r = self.index.get(key)
+            if r is not None:
+                return r
+            if self.legacy is None:
+                t0 = time.time()
+                self.legacy = _legacy_keys()
+                print(f"  (old one-file store listed once: {len(self.legacy)} files, {time.time() - t0:.0f} s)", flush=True)
+            old = key in self.legacy
+        if not old:
+            return None
+        r = _legacy_load(key)
+        if r is not None:
+            self.put(r)
+        return r
+
+    def put(self, rec: dict):
+        with self.lock:
+            if self.index is None:
+                self._load_index()
+            self.index[rec["key"]] = rec
+            self.pending.append(rec)
+            if len(self.pending) >= FLUSH_EVERY:
+                self._flush()
+
+    def flush(self):
+        with self.lock:
+            self._flush()
+
+    def _flush(self):
+        if not self.pending:
+            return
+        SHARDS.mkdir(parents=True, exist_ok=True)
+        self.seq += 1
+        p = SHARDS / f"{self.run}-{self.seq:05d}.jsonl.gz"
+        tmp = SHARDS / f"{self.run}-{self.seq:05d}.tmp"
+        with gzip.open(tmp, "wt", encoding="utf-8") as f:
+            for r in self.pending:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        os.replace(tmp, p)
+        self.pending = []
+
+    def stats(self) -> dict:
+        with self.lock:
+            return {"in_memory": len(self.index or {}), "old_layout_files": len(self.legacy or ()), "unwritten": len(self.pending),
+                    "shards_written": self.seq}
+
+
+SHARD_STORE = ShardStore()
+
+
+def load(key: str) -> dict | None:
+    return SHARD_STORE.get(key)
 
 
 def save(rec: dict):
-    p = _path(rec["key"])
-    p.parent.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_name(f"{p.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-    with gzip.open(tmp, "wt", encoding="utf-8") as f:
-        json.dump(rec, f, ensure_ascii=False)
-    os.replace(tmp, p)
+    SHARD_STORE.put(rec)
+
+
+def flush():
+    SHARD_STORE.flush()
+
+
+import atexit  # noqa: E402
+
+atexit.register(flush)
 
 
 # ----------------------------------------------------------------------------- serving (vLLM, OpenAI-compatible)
@@ -363,9 +463,9 @@ class Runner:
     def generate(self, messages: list[dict], max_tokens: int, seed: int = 0, sampling: dict | None = None) -> dict:
         sampling = dict(sampling or config.SAMPLING)
         key = gen_key(self.model, messages, sampling, max_tokens, seed)
+        rec = load(key)                                 # outside the runner's lock: the store has its own
         with self.lock:
             self.counts["requested"] += 1
-            rec = load(key)
             if rec is None:
                 ev = self._inflight.get(key)
                 owner = ev is None
@@ -414,14 +514,17 @@ class Runner:
         out: list[dict | None] = [None] * len(jobs)
         t0, done = time.time(), 0
         before = dict(self.counts)
-        with ThreadPoolExecutor(max_workers=self.workers) as ex:
-            futs = {ex.submit(self.generate, j["messages"], j["max_tokens"], j.get("seed", 0), j.get("sampling")): i
-                    for i, j in enumerate(jobs)}
-            for f in as_completed(futs):
-                out[futs[f]] = f.result()
-                done += 1
-                if done % every == 0 or done == len(jobs):
-                    new = self.counts["generated"] - before["generated"]
-                    rate = new / max(1e-9, time.time() - t0)
-                    print(f"  {label}: {done}/{len(jobs)} ({new} generated, {rate:.1f}/s, {time.time() - t0:.0f} s)", flush=True)
+        try:
+            with ThreadPoolExecutor(max_workers=self.workers) as ex:
+                futs = {ex.submit(self.generate, j["messages"], j["max_tokens"], j.get("seed", 0), j.get("sampling")): i
+                        for i, j in enumerate(jobs)}
+                for f in as_completed(futs):
+                    out[futs[f]] = f.result()
+                    done += 1
+                    if done % every == 0 or done == len(jobs):
+                        new = self.counts["generated"] - before["generated"]
+                        rate = new / max(1e-9, time.time() - t0)
+                        print(f"  {label}: {done}/{len(jobs)} ({new} generated, {rate:.1f}/s, {time.time() - t0:.0f} s)", flush=True)
+        finally:
+            flush()                                     # what was generated is on Drive even if the batch stops
         return out

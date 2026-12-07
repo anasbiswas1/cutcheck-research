@@ -1,0 +1,82 @@
+{
+  "card": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56
+  },
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "kernel": [
+    "Using MarlinLinearKernel for mixed-precision linear",
+    "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+  ],
+  "kv": {
+    "kv_tokens": 48640,
+    "max_len": 4096,
+    "concurrency": 11.88
+  },
+  "llama_calls": {
+    "requested": 15360,
+    "served": 1099,
+    "generated": 14261,
+    "request_errors": 0,
+    "prompt_tokens": 3310197,
+    "completion_tokens": 126637,
+    "seconds": 30966.49400000002
+  },
+  "store": {
+    "in_memory": 14633,
+    "old_layout_files": 29285,
+    "unwritten": 0,
+    "shards_written": 32
+  },
+  "seconds": {
+    "install": 148,
+    "prep": 16,
+    "indexes": 30,
+    "llama_preflight": 178,
+    "llama_stage": 1295
+  },
+  "servers_started": {
+    "llama": true
+  },
+  "llama_preflight": {
+    "lengths": {
+      "question from record, campus": 190,
+      "answer from passage, campus": 406,
+      "question from record, hotpotqa": 354,
+      "answer from passage, hotpotqa": 569,
+      "answer comparison": 318
+    },
+    "limit": 4096,
+    "chains": 6,
+    "replies_read": 6,
+    "kernel": [
+      "Using MarlinLinearKernel for mixed-precision linear",
+      "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
+    ],
+    "seconds": 177
+  },
+  "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
+  "same_jobs_and_cards_as_04c": {
+    "campus": {
+      "jobs": 3600,
+      "same_job": 3600,
+      "same_job_and_cards": 3600
+    },
+    "hotpotqa": {
+      "jobs": 1020,
+      "same_job": 1020,
+      "same_job_and_cards": 1020
+    }
+  },
+  "verifier_version": "4",
+  "total_seconds": 1722,
+  "offline_dry_run": false
+}

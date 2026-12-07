@@ -171,7 +171,7 @@ def _scripted_judge_2(messages: list[dict]) -> str:
     ref = re.search(r"(?m)^Reference answer: (.*)$", u).group(1)
     cand = re.search(r"(?m)^Candidate answer: (.*)$", u).group(1)
     r, c = set(norm_squad(ref).split()), set(norm_squad(cand).split())
-    same = "yes" if r and len(r & c) >= 0.5 * len(r) else "no"
+    same = "yes" if r and c and (r <= c or c <= r) else "no"
     return f"Reference: {ref}\nCandidate: {cand}\nSame: {same}"
 
 

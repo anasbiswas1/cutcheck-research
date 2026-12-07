@@ -289,6 +289,151 @@ def _scripted_pair(messages: list[dict]) -> str:
 G.SCRIPTED[PAIR_SYSTEM] = _scripted_pair
 
 
+# Version 4 (notebook 04d; amendment 8). Version 3 never found a contradiction: asked whether a sentence and a record
+# are about the same subject, the model answered no whenever their values differed. Version 4 asks the model only to
+# pull answers out of text, which it does well: each record shown is turned into one question and its answer; the
+# question is answered from the passage alone (or "none"); the validated answer judge (version 2) compares the two
+# answers. This is the question-answering check of factual consistency (QAGS, Wang et al. 2020; QuestEval, Scialom et
+# al. 2021) used as one step of the verifier.
+QG_SYSTEM = ("You turn a reference record into one question and its answer. Write exactly two lines:\n"
+             "Question: a short question that the record answers, naming the person, course or thing it is about\n"
+             "Answer: the record's answer to that question, in a few words")
+
+QA_SYSTEM = ("Answer the question from the passage alone. Write exactly two lines:\n"
+             "Answer: the answer as the passage gives it, in a few words, or none if the passage does not answer this "
+             "question about this exact person, course or thing\n"
+             "Sentence: the number of the passage sentence that gives the answer, or none")
+
+_QLINE = re.compile(r"(?im)^\W*question\W*?[:\-]\s*\**\s*(.+?)\s*$")
+_ALINE = re.compile(r"(?im)^\W*answer\W*?[:\-]\s*\**\s*(.+?)\s*\**\s*$")
+_SLINE = re.compile(r"(?im)^\W*sentence\W*?[:\-]\s*\**\s*\(?(\d+|none)\b")
+_NONEISH = re.compile(r"(?i)^\W*(none|n/?a|not (stated|given|mentioned|answered|specified)|no answer|unknown)\W*$")
+
+
+def qg_messages(card: str) -> list[dict]:
+    return [{"role": "system", "content": QG_SYSTEM}, {"role": "user", "content": f"Record: {html.unescape(card)}"}]
+
+
+def parse_qg(text: str) -> dict | None:
+    q, a = _QLINE.search(text or ""), _ALINE.search(text or "")
+    if not q or not a or _NONEISH.match(a.group(1)):
+        return None
+    return {"question": q.group(1).strip(" *"), "answer": a.group(1).strip(" *")}
+
+
+def qa_messages(chunk_text: str, question: str) -> list[dict]:
+    sents = "\n".join(f"({i + 1}) {html.unescape(s)}" for i, s in enumerate(sentences(chunk_text)))
+    return [{"role": "system", "content": QA_SYSTEM}, {"role": "user", "content": f"Passage:\n{sents}\n\nQuestion: {question}"}]
+
+
+def parse_qa(text: str, n_sentences: int) -> dict:
+    """answer None means the passage does not answer the question (or the reply cannot be read: read False)."""
+    a, sm = _ALINE.search(text or ""), _SLINE.search(text or "")
+    if not a:
+        return {"answer": None, "sentence": None, "read": False}
+    ans = a.group(1).strip(" *")
+    sent = int(sm.group(1)) if sm and sm.group(1).isdigit() and 1 <= int(sm.group(1)) <= n_sentences else None
+    return {"answer": None if _NONEISH.match(ans) else ans, "sentence": sent, "read": True}
+
+
+def _current_cards(job: dict, refs: dict) -> list[dict]:
+    byid = refs[job["coverage"]].by_id
+    return [c for c in (byid[x] for x in job["cards"]) if not c.get("archived")]
+
+
+def qg_jobs(jobs: list[dict], refs: dict) -> list[dict]:
+    """One question per distinct current record shown to any verdict-3 job."""
+    seen = {}
+    for j in jobs:
+        if j["kind"] == "v3":
+            for c in _current_cards(j, refs):
+                if c["text"] not in seen:
+                    seen[c["text"]] = {"key": c["text"], "messages": qg_messages(c["text"]), "max_tokens": config.M_OUT_QG}
+    return list(seen.values())
+
+
+def qa_jobs(t: dict, jobs: list[dict], refs: dict, qg: dict) -> list[dict]:
+    """One answer per distinct (passage, record) whose record gave a question."""
+    seen = {}
+    for j in jobs:
+        if j["kind"] == "v3":
+            for c in _current_cards(j, refs):
+                key = (t["text"][j["cid"]], c["text"])
+                if qg.get(c["text"]) and key not in seen:
+                    seen[key] = {"key": key, "messages": qa_messages(key[0], qg[c["text"]]["question"]), "max_tokens": config.M_OUT_QA}
+    return list(seen.values())
+
+
+def compare_jobs(qg: dict, qa: dict) -> tuple[dict, list[dict]]:
+    """Relation of every (passage, record) the passage answers: an exact match (after the answer normaliser) is an
+    agreement; any other pair of answers goes to the answer judge (version 2). Returns the relations settled without
+    the judge and the judge jobs (each keyed by its (passage, record))."""
+    import grading as GR
+    settled, jobs = {}, []
+    for key, r in qa.items():
+        if r["answer"] is None:
+            continue
+        g = qg[key[1]]
+        if GR.norm_squad(r["answer"]) == GR.norm_squad(g["answer"]):
+            settled[key] = "agreement"
+        else:
+            jobs.append({"key": key, "messages": GR.judge_messages_2(g["question"], g["answer"], r["answer"]), "max_tokens": config.M_OUT_JUDGE_2})
+    return settled, jobs
+
+
+def verdict3_from_qa(job: dict, t: dict, refs: dict, qa: dict, rel: dict) -> dict:
+    """Any contradiction -> DEFECT (the defective sentence is the one the passage answer came from, the earliest when
+    several); otherwise any agreement -> SUPPORTED; otherwise UNRESOLVED."""
+    chunk = t["text"][job["cid"]]
+    con, agr = [], []
+    for k, c in enumerate(job["cards"], start=1):
+        key = (chunk, refs[job["coverage"]].by_id[c]["text"])
+        r = rel.get(key)
+        if r == "contradiction":
+            con.append((qa[key]["sentence"] or 10 ** 6, k))
+        elif r == "agreement":
+            agr.append(k)
+    if con:
+        con.sort()
+        s0 = con[0][0] if con[0][0] < 10 ** 6 else None
+        return {"verdict": "DEFECT", "sentence": s0, "evidence": sorted({k for _, k in con}), "parsed": True}
+    if agr:
+        return {"verdict": "SUPPORTED", "sentence": None, "evidence": sorted(agr), "parsed": True}
+    return {"verdict": "UNRESOLVED", "sentence": None, "evidence": [], "parsed": True}
+
+
+def _scripted_qg(messages: list[dict]) -> str:
+    """Dry-run reply (record layout; not a model)."""
+    card = re.search(r"(?m)^Record: (.*)$", messages[-1]["content"]).group(1)
+    body = card.split(". ", 1)[-1]
+    if "=" in body:
+        head, val = body.split("=", 1)
+        ent, _, attr = head.partition(":")
+        return f"Question: What is the {attr.strip() or 'detail'} of {ent.strip()}?\nAnswer: {val.strip(' .')}"
+    return f"Question: What does the record say about {body[:40]}?\nAnswer: {body.split(':')[-1].strip(' .')[:40]}"
+
+
+def _scripted_qa(messages: list[dict]) -> str:
+    """Dry-run reply (word overlap; not a model)."""
+    u = messages[-1]["content"]
+    q = re.search(r"(?m)^Question: (.*)$", u).group(1)
+    m = re.search(r"What is the (.*) of (.*)\?$", q)
+    if not m:
+        return "Answer: none\nSentence: none"
+    ent = _words(m.group(2))
+    for mm in re.finditer(r"(?m)^\((\d+)\) (.*)$", u):
+        sw = _words(mm.group(2))
+        if ent and ent <= sw:
+            digits = re.findall(r"[A-Z][a-z]+ \d+\.\d+|\d+ [A-Z][a-z]+ \d{4}|\d+%|\d+", mm.group(2))
+            if digits:
+                return f"Answer: {digits[-1]}\nSentence: {mm.group(1)}"
+    return "Answer: none\nSentence: none"
+
+
+G.SCRIPTED[QG_SYSTEM] = _scripted_qg
+G.SCRIPTED[QA_SYSTEM] = _scripted_qa
+
+
 def parse_verdict(text: str, labels: tuple) -> dict:
     t = text or ""
     m = re.search(r"verdict\s*[:\-]\s*\**\s*([A-Za-z]+)", t, re.I)
@@ -405,7 +550,8 @@ def build_jobs(t: dict, receipts: list[dict], refs: dict[str, "RefIndex"], k_q: 
 def evaluate(t: dict, jobs: list[dict], recs: list[dict], outcomes: dict[str, dict], refs: dict[str, "RefIndex"],
              version: str = "1", pairs: tuple | None = None) -> tuple[list[dict], dict]:
     """Per-job rows (prediction, truth) and accuracy tables by verdict, coverage, split and, for verdict 3, chunk kind.
-    Version 3 reads verdict 1 as version 2 does and verdict 3 from `pairs` = (per-job pair keys, pair results)."""
+    Version 3 reads verdict 1 as version 2 does and verdict 3 from `pairs` = (per-job pair keys, pair results); version 4
+    takes `recs` as the verdict-3 predictions themselves (verdict-3 jobs only)."""
     rows = []
     for i, (j, rec) in enumerate(zip(jobs, recs)):
         o = outcomes[j["receipt_id"]]
@@ -413,6 +559,8 @@ def evaluate(t: dict, jobs: list[dict], recs: list[dict], outcomes: dict[str, di
         cur = refs[j["coverage"]].current
         if version == "3" and j["kind"] == "v3":
             p = verdict3_from_pairs(pairs[0][i], pairs[1], rec.get("text", ""))
+        elif version == "4":
+            p = rec                                     # version 4: the verdict-3 prediction is computed beforehand
         else:
             p = parse_job(j, rec.get("text", ""), "2" if version == "3" else version)
         if j["kind"] == "v1":
