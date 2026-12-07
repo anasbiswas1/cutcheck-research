@@ -12,15 +12,8 @@
     "openai": "2.54.0",
     "scikit-learn": "1.6.1"
   },
-  "kernel": [
-    "Using MarlinLinearKernel for mixed-precision linear",
-    "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
-  ],
-  "kv": {
-    "kv_tokens": 99328,
-    "max_len": 4096,
-    "concurrency": 24.25
-  },
+  "kernel": [],
+  "kv": {},
   "version_2_replies": {
     "requested": 4620,
     "served": 4620,
@@ -32,23 +25,23 @@
   },
   "pair_check_calls": {
     "requested": 10001,
-    "served": 0,
-    "generated": 10001,
+    "served": 10001,
+    "generated": 0,
     "request_errors": 0,
-    "prompt_tokens": 1848222,
-    "completion_tokens": 130012,
-    "seconds": 9023.201000000012
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "seconds": 0.0
   },
   "seconds": {
-    "install": 146,
-    "prep": 16,
-    "indexes": 3978,
-    "llama_preflight": 247,
-    "llama_stage": 380
+    "install": 155,
+    "prep": 12,
+    "indexes": 1718,
+    "llama_preflight": 256,
+    "llama_stage": 4446
   },
   "servers_started": {
     "llama_for_version_2": false,
-    "llama": true
+    "llama": false
   },
   "llama_preflight": {
     "lengths": {
@@ -62,7 +55,7 @@
       "Using MarlinLinearKernel for mixed-precision linear",
       "Using MarlinLinearKernel for AutoAWQMarlinLinearMethod"
     ],
-    "seconds": 247
+    "seconds": 255
   },
   "model": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4",
   "same_jobs_and_cards_as_04b": {
@@ -78,6 +71,6 @@
     }
   },
   "verifier_version": "3",
-  "total_seconds": 4823,
+  "total_seconds": 6633,
   "offline_dry_run": false
 }
