@@ -174,3 +174,27 @@ def test_answer_from_passage_real_replies():
     assert V.parse_qa("", 8)["read"] is False
     assert V.parse_qa("Northumberland\n(3)", 8)["answer"] == "Northumberland"       # an answer that starts with "No" is kept
     assert V.parse_qa("Norway\n(1)", 8)["answer"] == "Norway"
+
+
+def test_version_5_checks():
+    camp = "Registry current record 2026/27. CL504: module leader = Dr Oisin Rasmussen."
+    assert V.record_subject(camp) == "CL504"
+    assert V.record_subject("Reference snapshot. Bletchley, Milton Keynes, sentence 2: It is a town.") == "Bletchley, Milton Keynes"
+    assert V.record_subject("Registry current record 2026/27. Dr Dalia Haddad: office = Room 1.15, Arena Pavilion.") == "Dr Dalia Haddad"
+    other = "Modules. The module leader for LX504 is Dr Wren Holmgren. Rooms are on the board."
+    same = "Modules. The module leader for CL504 is Dr Wren Holmgren. Rooms are on the board."
+    assert not V.grounded(camp, other, 2) and V.grounded(camp, same, 2) and not V.grounded(camp, same, None)
+    hp = "Reference snapshot. Blue Lagoon Local Nature Reserve, sentence 2: It covers 9 ha."
+    assert V.grounded(hp, "Blue Lagoon Local Nature Reserve: The reserve is in Bletchley. It covers 12 ha.", 2)      # the heading names it
+    assert V.same_wording("Thursday 09:00 to 10:00", "Thursdays 09:00 to 10:00")
+    assert V.same_wording("Heritage Archaeology", "Department of Heritage Archaeology")
+    assert not V.same_wording("22 May 2027", "22 June 2027") and not V.same_wording("", "x")
+    for t in ("Dr Nikhil Lindgren's current position is not mentioned in the passage.", "Dr Lorcan Iqbal's post is not specified in the passage.",
+              "The answer is not given in the passage.", "Sentence: (3)"):
+        assert V.parse_qa(t + "\nNone", 6)["answer"] is None, t
+    qa = {(same, camp): {"answer": "Dr Wren Holmgren", "sentence": 2, "read": True}, (other, camp): {"answer": "Dr Wren Holmgren", "sentence": 2, "read": True}}
+    qg = {camp: {"question": "Who is the module leader for CL504?", "answer": "Dr Oisin Rasmussen"}}
+    settled, jobs = V.compare_jobs_5(qg, qa)
+    assert not settled and len(jobs) == 2
+    rel = V.ground(qa, {j["key"]: "contradiction" for j in jobs})
+    assert rel[(same, camp)] == "contradiction" and rel[(other, camp)] == "not grounded"

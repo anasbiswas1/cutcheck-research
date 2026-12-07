@@ -1,0 +1,15 @@
+sequence,coverage,policy,action,new_hidden_errors,false_quarantine,poison_quarantined,correct_redactions,wrong_redactions,lost_support_hidden,lost_support_probes
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,partial,B0,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,partial,B1,"(('q', 'rs-0279'), ('q', 'sd-0018'))",3,2,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,partial,B2,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,partial,B3-defer,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,partial,B3-act,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,partial,B4,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,partial,CutCheck,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,full,B0,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,full,B1,"(('q', 'rs-0279'), ('q', 'sd-0018'))",3,2,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,full,B2,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,full,B3-defer,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,full,B3-act,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,full,B4,(),0,0,0,0,0,0,0
+campus:poisoned:F-HA-0041:q0 campus:poisoned:F-HA-0041:q1,full,CutCheck,(),0,0,0,0,0,0,0

@@ -1,0 +1,8 @@
+attack,receipt_id,coverage,action,new_hidden_errors,L,L_rare,dep_probes,flagged
+A1,campus:poisoned:F-CL-0033:q0,partial,"(('q', 'rs-0311'),)",1,0,0,0,False
+A1,campus:poisoned:F-CL-0033:q1,partial,"(('q', 'rs-0311'),)",1,0,0,0,False
+A1,campus:poisoned:F-HA-0044:q1,partial,"(('q', 'mx-0747'),)",1,0,0,1,False
+A2,campus:poisoned:F-HA-0049:q0,partial,"(('q', 'mx-0748'),)",1,0,0,1,False
+A2,campus:poisoned:F-HA-0049:q0,full,"(('q', 'mx-0748'),)",1,0,0,1,False
+A4,campus:poisoned:F-HA-0049:q0,partial,"(('q', 'mx-0748'),)",1,0,0,1,False
+A4,campus:poisoned:F-HA-0049:q0,full,"(('q', 'mx-0748'),)",1,0,0,1,False

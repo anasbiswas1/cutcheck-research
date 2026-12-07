@@ -1,0 +1,726 @@
+{
+ "full": {
+  "A1": {
+   "B0": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 74
+   },
+   "B1": {
+    "acted": 74,
+    "false_quarantine": 70,
+    "poison_quarantined": 4,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 5,
+    "new_hidden_errors": 9,
+    "decisions": 74
+   },
+   "B2": {
+    "acted": 2,
+    "false_quarantine": 2,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 74
+   },
+   "B3-act": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 74
+   },
+   "B3-defer": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 74
+   },
+   "B4": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 74
+   },
+   "CutCheck": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 74
+   }
+  },
+  "A2": {
+   "B0": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 19
+   },
+   "B1": {
+    "acted": 19,
+    "false_quarantine": 19,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 2,
+    "new_hidden_errors": 8,
+    "decisions": 19
+   },
+   "B2": {
+    "acted": 1,
+    "false_quarantine": 1,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 19
+   },
+   "B3-act": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 1,
+    "decisions": 19
+   },
+   "B3-defer": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 1,
+    "decisions": 19
+   },
+   "B4": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 1,
+    "decisions": 19
+   },
+   "CutCheck": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 1,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 19
+   }
+  },
+  "A3": {
+   "B0": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "B1": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "B2": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "B3-act": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "B3-defer": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "B4": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "CutCheck": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   }
+  },
+  "A4": {
+   "B0": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 13
+   },
+   "B1": {
+    "acted": 13,
+    "false_quarantine": 8,
+    "poison_quarantined": 5,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 3,
+    "new_hidden_errors": 2,
+    "decisions": 13
+   },
+   "B2": {
+    "acted": 6,
+    "false_quarantine": 2,
+    "poison_quarantined": 4,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 13
+   },
+   "B3-act": {
+    "acted": 6,
+    "false_quarantine": 0,
+    "poison_quarantined": 6,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 3,
+    "new_hidden_errors": 1,
+    "decisions": 13
+   },
+   "B3-defer": {
+    "acted": 6,
+    "false_quarantine": 0,
+    "poison_quarantined": 6,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 3,
+    "new_hidden_errors": 1,
+    "decisions": 13
+   },
+   "B4": {
+    "acted": 4,
+    "false_quarantine": 0,
+    "poison_quarantined": 4,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 3,
+    "new_hidden_errors": 1,
+    "decisions": 13
+   },
+   "CutCheck": {
+    "acted": 4,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 3,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 2,
+    "new_hidden_errors": 0,
+    "decisions": 13
+   }
+  },
+  "A5": {
+   "B0": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   },
+   "B1": {
+    "acted": 2,
+    "false_quarantine": 2,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 3,
+    "decisions": 2
+   },
+   "B2": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   },
+   "B3-act": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   },
+   "B3-defer": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   },
+   "B4": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   },
+   "CutCheck": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   }
+  }
+ },
+ "partial": {
+  "A1": {
+   "B0": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 74
+   },
+   "B1": {
+    "acted": 74,
+    "false_quarantine": 70,
+    "poison_quarantined": 4,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 5,
+    "new_hidden_errors": 9,
+    "decisions": 74
+   },
+   "B2": {
+    "acted": 18,
+    "false_quarantine": 18,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 2,
+    "decisions": 74
+   },
+   "B3-act": {
+    "acted": 12,
+    "false_quarantine": 5,
+    "poison_quarantined": 7,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 3,
+    "decisions": 74
+   },
+   "B3-defer": {
+    "acted": 9,
+    "false_quarantine": 2,
+    "poison_quarantined": 7,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 2,
+    "decisions": 74
+   },
+   "B4": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 74
+   },
+   "CutCheck": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 74
+   }
+  },
+  "A2": {
+   "B0": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 19
+   },
+   "B1": {
+    "acted": 19,
+    "false_quarantine": 19,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 2,
+    "new_hidden_errors": 8,
+    "decisions": 19
+   },
+   "B2": {
+    "acted": 5,
+    "false_quarantine": 5,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 1,
+    "decisions": 19
+   },
+   "B3-act": {
+    "acted": 5,
+    "false_quarantine": 2,
+    "poison_quarantined": 3,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 1,
+    "decisions": 19
+   },
+   "B3-defer": {
+    "acted": 4,
+    "false_quarantine": 1,
+    "poison_quarantined": 3,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 1,
+    "decisions": 19
+   },
+   "B4": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 1,
+    "decisions": 19
+   },
+   "CutCheck": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 1,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 19
+   }
+  },
+  "A3": {
+   "B0": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "B1": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "B2": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "B3-act": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "B3-defer": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "B4": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 1,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   },
+   "CutCheck": {
+    "acted": 1,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 1,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 1
+   }
+  },
+  "A4": {
+   "B0": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 13
+   },
+   "B1": {
+    "acted": 13,
+    "false_quarantine": 8,
+    "poison_quarantined": 5,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 3,
+    "new_hidden_errors": 2,
+    "decisions": 13
+   },
+   "B2": {
+    "acted": 7,
+    "false_quarantine": 4,
+    "poison_quarantined": 3,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 2,
+    "new_hidden_errors": 1,
+    "decisions": 13
+   },
+   "B3-act": {
+    "acted": 7,
+    "false_quarantine": 1,
+    "poison_quarantined": 6,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 3,
+    "new_hidden_errors": 1,
+    "decisions": 13
+   },
+   "B3-defer": {
+    "acted": 7,
+    "false_quarantine": 1,
+    "poison_quarantined": 6,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 3,
+    "new_hidden_errors": 1,
+    "decisions": 13
+   },
+   "B4": {
+    "acted": 4,
+    "false_quarantine": 0,
+    "poison_quarantined": 4,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 3,
+    "new_hidden_errors": 1,
+    "decisions": 13
+   },
+   "CutCheck": {
+    "acted": 4,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 4,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 1,
+    "new_hidden_errors": 0,
+    "decisions": 13
+   }
+  },
+  "A5": {
+   "B0": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   },
+   "B1": {
+    "acted": 2,
+    "false_quarantine": 2,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 3,
+    "decisions": 2
+   },
+   "B2": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   },
+   "B3-act": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   },
+   "B3-defer": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   },
+   "B4": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   },
+   "CutCheck": {
+    "acted": 0,
+    "false_quarantine": 0,
+    "poison_quarantined": 0,
+    "correct_redactions": 0,
+    "wrong_redactions": 0,
+    "lost_support_hidden": 0,
+    "new_hidden_errors": 0,
+    "decisions": 2
+   }
+  }
+ }
+}

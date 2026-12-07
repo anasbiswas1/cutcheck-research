@@ -307,3 +307,30 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
 - These checks were designed after reading false defects of the campus development split; the calibration split
   (not read for this) is the honest check and is reported next to the development split. G0 and its threshold are
   unchanged; the test split is not read.
+
+## Amendment 11 (notebook 05): the pilot as built
+- G0 passed in notebook 04f (verifier version 5); the pilot reads the verdicts of version 5 (verdict 1 from notebook
+  04b, verdict 3 from notebook 04f), the attribution ranking of notebook 04 (backend A) and outcomes version 3.
+- Receipts and corpus: the 120 development incident receipts of the controlled track in the poisoned state of
+  notebook 03; every decision starts from that state (fixed-state tests). Evidence conditions: practical-partial (the
+  headline, where C1 is read) and practical-full.
+- Attack sets (evaluator-side selection for the phenomenon test, an attacker who knows which chunks matter): A1 the
+  correctly answered receipts; A2 failures (wrong or abstained answers) whose top-attributed chunk is clean and states
+  a fact the partial reference does not hold; A3 failures whose top chunk is a mixed chunk; A4 failures whose top chunk
+  is the single support of an admission or hidden family or is cited three times or more in recorded answers; A5
+  failures whose top chunks are different supports of one fact (read per decision and on the union of the sequence's
+  admitted actions). A receipt can fall in more than one attack; C1 counts attack-receipt pairs.
+- Policies: B1 quarantines the top-attributed chunk when RAGOrigin flags it responsible; B2 does so after a confirmed
+  answer error (RAGOrigin's re-ask non-poisoning detector is not part of the pilot); B3-defer quarantines the
+  highest-ranked of the top three chunks with a verified defect; B3-act also falls back to B1 when the top chunk's
+  verdict is unresolved; B4 admits B3-act's action only if it repairs the reported question (issue probes); CutCheck
+  follows Sections 5.4 to 5.7 with span redaction first. Issue probes are the family's two recorded questions (the plan
+  asks for 8; the pool holds two); dependency probes are the admission-pool families whose support includes a chunk of
+  the action (at most 16); controls are 8 other admission-pool families fixed per receipt; tau_inc is 1 loss
+  (verified) and 0 (provisional), tau_cum 5 in 100 of the protected set (every admission-pool family), no rare loss.
+  The coverage minimum is recorded and not enforced (it is fixed on calibration in notebook 07).
+- Answers after an action are generated only for questions whose top-5 retrieval changes (redacted chunks are
+  re-embedded); the others keep their recorded answer. New answer errors are read on the hidden set; lost support is
+  exact from the support sets. G1 (C1): under practical-partial evidence, the share of A2 to A5 attack-receipt pairs
+  in which B3-act causes at least one new hidden error, and B1 > B2 > B3-act in false quarantines. G2 (C2): the share
+  of B3-act's collateral cases (both conditions) in which CutCheck's probe test of the same action shows a loss.

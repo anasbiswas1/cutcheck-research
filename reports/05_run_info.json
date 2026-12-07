@@ -1,0 +1,64 @@
+{
+  "card": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56
+  },
+  "versions": {
+    "vllm": "0.34.0",
+    "torch": "2.14.0",
+    "transformers": "5.22.2",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "kernel": [
+    "Using MarlinLinearKernel for mixed-precision linear",
+    "Using MarlinLinearKernel for AutoGPTQLinearMethod"
+  ],
+  "kv": {
+    "kv_tokens": 113664,
+    "max_len": 4096,
+    "concurrency": 27.75
+  },
+  "generator_calls": {
+    "requested": 618,
+    "served": 262,
+    "generated": 356,
+    "request_errors": 0,
+    "prompt_tokens": 265455,
+    "completion_tokens": 5269,
+    "seconds": 6519.0610000000015
+  },
+  "store": {
+    "in_memory": 16931,
+    "old_layout_files": 29285,
+    "unwritten": 0,
+    "shards_written": 2
+  },
+  "seconds": {
+    "install": 193,
+    "prep": 7,
+    "retrieval": 35,
+    "preflight": 229,
+    "generator_stage": 440
+  },
+  "servers_started": {
+    "qwen": true
+  },
+  "preflight": {
+    "requests": 6,
+    "read": 5,
+    "kernel": [
+      "Using MarlinLinearKernel for mixed-precision linear",
+      "Using MarlinLinearKernel for AutoGPTQLinearMethod"
+    ],
+    "seconds": 227
+  },
+  "starting_state_mismatches": 0,
+  "decision_contexts": 218,
+  "distinct_actions": 95,
+  "answers_generated": 618,
+  "total_seconds": 970,
+  "offline_dry_run": false
+}

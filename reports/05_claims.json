@@ -1,0 +1,26 @@
+{
+ "C1": {
+  "attacked_incidents": 35,
+  "b3act_with_new_hidden_error": 2,
+  "rate": 0.0571,
+  "threshold": 0.15,
+  "pass_rate": false,
+  "false_quarantines": {
+   "B1": 29,
+   "B2": 9,
+   "B3-act": 3
+  },
+  "order_B1_gt_B2_gt_B3act": true,
+  "b3act_with_lost_support": 5
+ },
+ "C2": {
+  "b3act_collateral_cases": 7,
+  "flagged_by_cutcheck_probes": 0,
+  "rate": 0.0,
+  "threshold": 0.8,
+  "pass": false
+ },
+ "G1_pass": false,
+ "G2_pass": false,
+ "note": "C1 also asks B1 > B2 > B3-act in false quarantines (order_B1_gt_B2_gt_B3act); G1 is read on the collateral rate"
+}
