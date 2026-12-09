@@ -1,0 +1,113 @@
+{
+  "card": {
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "kernel": {
+    "qwen": [],
+    "llama": []
+  },
+  "kv": {
+    "qwen": {
+      "kv_tokens": 229376,
+      "max_len": 4096,
+      "concurrency": 56.0
+    },
+    "llama": {
+      "kv_tokens": 99840,
+      "max_len": 4096,
+      "concurrency": 24.38
+    }
+  },
+  "generator_calls": {
+    "narrowing": {
+      "requested": 648,
+      "served": 220,
+      "generated": 428,
+      "request_errors": 0,
+      "prompt_tokens": 252471,
+      "completion_tokens": 2685,
+      "seconds": 2095.742
+    },
+    "answers": {
+      "requested": 1773,
+      "served": 138,
+      "generated": 1635,
+      "request_errors": 0,
+      "prompt_tokens": 1342907,
+      "completion_tokens": 24390,
+      "seconds": 10090.710000000015
+    }
+  },
+  "llama_calls": {
+    "requested": 25368,
+    "served": 14343,
+    "generated": 11025,
+    "request_errors": 0,
+    "prompt_tokens": 2850487,
+    "completion_tokens": 93844,
+    "seconds": 9478.605000000007
+  },
+  "scoring": {
+    "requested": 6442,
+    "served": 82,
+    "scored": 6360
+  },
+  "store": {
+    "in_memory": 59032,
+    "old_layout_files": 29285,
+    "unwritten": 0,
+    "shards_written": 34
+  },
+  "seconds": {
+    "install": 142,
+    "prep": 15,
+    "embeddings": 68,
+    "narrowing": 495,
+    "llama_preflight": 137,
+    "llama_stage": 778,
+    "verdicts": 2,
+    "retrieval": 12,
+    "generator_answers": 396
+  },
+  "servers_started": {
+    "qwen_narrowing": true,
+    "llama": true,
+    "qwen_answers": true
+  },
+  "llama_preflight": {
+    "lengths": {
+      "verdict 1": 767,
+      "question from record": 354,
+      "answer from passage": 569,
+      "answer comparison": 318,
+      "proxy losses": 218
+    },
+    "limit": 4096,
+    "scorer_mode": "prompt_logprobs",
+    "loss_right": 4.4428,
+    "loss_wrong": 12.0718,
+    "verdict_1_read": 6,
+    "questions_read": 4,
+    "answers_read": 4,
+    "chains": 4,
+    "kernel": [],
+    "seconds": 136
+  },
+  "starting_state_mismatches": 0,
+  "decision_contexts": 664,
+  "distinct_actions": 204,
+  "answers_needed": 1773,
+  "frozen_code_checked": true,
+  "total_seconds": 2118,
+  "offline_dry_run": false
+}
