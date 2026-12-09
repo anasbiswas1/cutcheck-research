@@ -89,3 +89,24 @@ def test_amendment_12_wrong_answers_only_and_retrieval_dependents():
     w.out[r] = {**w.out[r], "outcome": "abstain"}
     sets, _ = P.attack_sets(w, "dev")
     assert not any(r in v for k, v in sets.items() if k != "A1")   # an abstention is not reported
+
+
+def test_amendment_14_every_flagged_sentence_is_a_candidate():
+    """A verdict-3 row that lists several contradicted sentences gives a redaction candidate for each, earliest first,
+    before the whole chunk; without the list (or with every_sentence off) only the earliest sentence is tried."""
+    w = _world()
+    r = "campus:poisoned:F-1:q0"
+    assert P.cutcheck_plan(w, r, "full")["candidates"] == [(("r", "c1", 2),), (("q", "c1"),)]
+    w.v3s[(r, "full", "c1")] = [1, 2]
+    plan = P.cutcheck_plan(w, r, "full")
+    assert plan["candidates"] == [(("r", "c1", 1),), (("r", "c1", 2),), (("q", "c1"),)]
+    assert P.cutcheck_plan(w, r, "full", every_sentence=False)["candidates"] == [(("r", "c1", 2),), (("q", "c1"),)]
+
+
+def test_admission_coverage_minimum_and_parameters():
+    plan = {"warrant": "verified", "candidates": [(("r", "c1", 2),), (("q", "c1"),)]}
+    few = {"G": 1.0, "L": 0, "L_rare": 0, "L_cum": 0.0, "dep_probes": 1}
+    many = {"G": 1.0, "L": 2, "L_rare": 0, "L_cum": 0.0, "dep_probes": 9}
+    assert P.admit_cutcheck(plan, [few, many])[0] == (("r", "c1", 2),)
+    assert P.admit_cutcheck(plan, [few, many], cov_min=2)[0] == ()                 # the span is deferred; the chunk loses 2
+    assert P.admit_cutcheck(plan, [few, many], tau_inc={"verified": 2}, cov_min=2)[0] == (("q", "c1"),)

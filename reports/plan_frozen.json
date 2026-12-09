@@ -1,0 +1,150 @@
+{
+  "written_by": "notebook 07",
+  "date": "2026-12-09",
+  "design_log": "amendment 14",
+  "world_version": "2.1",
+  "verifier_version": "6",
+  "attribution_version": "1",
+  "thresholds": {
+    "tau_inc": {
+      "verified": 0,
+      "provisional": 0
+    },
+    "tau_cum": 0.05,
+    "coverage_minimum": 1
+  },
+  "operating_point": {
+    "tau_inc_verified": 0,
+    "coverage_minimum": 1,
+    "chosen_on": "calibration, attacks A2 to A5, practical-partial",
+    "rule": "within 5 points of the best simple policy's containment recall",
+    "calibration_cutcheck_contained": 0.7342,
+    "calibration_cutcheck_new_hidden_error": 0.0506,
+    "calibration_best_simple_contained": 0.7342,
+    "match_points": 0.05,
+    "grid": {
+      "tau_inc_verified": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "coverage_minimum": [
+        0,
+        1,
+        2,
+        4,
+        8
+      ]
+    }
+  },
+  "best_simple_policy": {
+    "policy": "B4",
+    "chosen_on": "development, attacks A2 to A5, practical-partial, tau_inc 1",
+    "rule": "fewest attacked reports with a new hidden error among B3-defer, B3-act, B4, B5; ties to higher containment"
+  },
+  "candidates": {
+    "every_flagged_sentence": true,
+    "max_candidates": 4,
+    "order": "span redactions (every sentence verdict 3 found contradicted), whole-chunk quarantines of the top three, combined; smallest first"
+  },
+  "probes": {
+    "issue": "the reported family's recorded questions",
+    "dependency_max": 16,
+    "controls": 8,
+    "dependency_order": "recorded-support dependents, then retrieval dependents",
+    "b5": "random admission-pool families, as many as CutCheck's dependency probes for the same chunks; CutCheck's issue probes and controls"
+  },
+  "policies": [
+    "B0",
+    "B1",
+    "B2",
+    "B3-defer",
+    "B3-act",
+    "B4",
+    "B5",
+    "CutCheck"
+  ],
+  "attacks": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "claims_read_on_attacks": [
+    "A2",
+    "A3",
+    "A4",
+    "A5"
+  ],
+  "evidence": {
+    "primary": "practical-partial",
+    "secondary": "practical-full"
+  },
+  "test_split": {
+    "departments": [
+      "CW",
+      "LX",
+      "PH",
+      "SP",
+      "UD"
+    ],
+    "read_before_this_file": false
+  },
+  "natural_track": {
+    "verdict_1_accuracy_dev": 0.6889,
+    "verdict_3_accuracy_dev_version_5": 0.7212,
+    "threshold": 0.9,
+    "verdict_1_unchanged_in_version_6": true,
+    "enters_claims": false,
+    "reading": "C3 to C6 are read on the controlled track; the natural track is reported without a claim (amendment 14)"
+  },
+  "claims": {
+    "C3": {
+      "notebook": "08",
+      "new_error_ratio_max": 0.5,
+      "recall_tolerance_pp": 5,
+      "token_ratio_max": 2.0,
+      "evidence": "practical-partial",
+      "tracks": [
+        "campus",
+        "hotpotqa"
+      ]
+    },
+    "C4": {
+      "notebook": "09",
+      "new_error_ratio_vs_b5_max": 0.7
+    },
+    "C5": {
+      "notebook": "11",
+      "certified_bound_ratio_max": 0.5,
+      "occupancy": 0.5,
+      "last_support_removals_with_limit": 0
+    },
+    "C6": {
+      "notebook": "08",
+      "token_ratio_max": 2.0,
+      "backlog_ratio_vs_b3defer_max": 1.5
+    }
+  },
+  "analysis": "paired per report and per family; 90% family-clustered bootstrap intervals (2,000 resamples); absolute differences with denominators; no relative reduction where baseline harm is near zero; the test is run once",
+  "src_sha256": {
+    "analysis.py": "71874f133d854962e556aec7074816d1381393210e19b4058600fe7c6be05679",
+    "attribution.py": "932526f7b8c75bd7884c03d8eb13418b44b6e3f1c7de67d2bbade0009b56bd17",
+    "benchmark.py": "0f4b907cb9642c616ef14d072d9d7cdd1c5afb223dc98e48410a57060375b176",
+    "calibration.py": "7efe790c7478c220e35cd3cdc6a0f8967eb87146be940853fc3ccb24c2340241",
+    "campus.py": "41977fe827fd6f96b53f04b2a836ef2406106994c0bfb386ce071d11f9cc900c",
+    "config.py": "f69fa07cc19321cea88dd42978673395c153f20e0dfa42f97534f1a1e0ae5b85",
+    "generation.py": "fef1a54d821898bffbb323aded38e233133e3ecac89a1dfd5be947dabb6d7e44",
+    "grading.py": "107e755d2f677a197e7a8c4c6f80f51ea81c65f9f58f3284c4fd13612d79a769",
+    "hotpot.py": "9254f58bab371063c4d5853b71b9967546b49d2de6a2ba6d11f00dc2ccebe8d1",
+    "pilot.py": "98d852102ef392489d01b0c86235a22e8a47adc1e115786c3c6cd869da4c409e",
+    "questions.py": "8a591c2c05c0b622c3a1423174c727a924d1ce167634297208921bfbb7bad3c1",
+    "reference.py": "3f84770e4d864fa353693a887d0b06309a8a6d3c2f9b2e9d791e19e9254adf19",
+    "render.py": "f6cff0997e4fca896f11a5bb6d0b01adb2ff714ce7b96f9ba182fb0fd0ff01fd",
+    "retrieval.py": "8bcfbf073f158f2a8e73ffee996f31fa6fddc3e7861e9bd5f0b1a67a4ec3955c",
+    "verifier.py": "b415994c0161a46e782816028227ad222eb235bf4aac36d32b13410c7f9d39ed",
+    "workload.py": "7a50217a1a8d3d80191527b0291d3b5c3e4df13a9191476aed9613a18740c237"
+  }
+}

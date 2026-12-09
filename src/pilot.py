@@ -38,6 +38,8 @@ TAU_INC = {"verified": 1, "provisional": 0}        # new losses allowed on depen
 TAU_CUM = 0.05                                       # share of the protected set (fixed-state: one action)
 N_DEP, N_CTL = 16, 8
 COVERAGE_MIN = 8                                     # recorded only; the minimum is fixed on calibration (notebook 07)
+EVERY_SENTENCE = True                                # amendment 14: a redaction candidate for every flagged sentence
+MAX_CANDIDATES = 4
 STATE = "poisoned"
 
 
@@ -73,12 +75,15 @@ class World:
         self.rec = {r["receipt_id"]: r for r in receipts if r["state"] == STATE}
         self.out = {o["receipt_id"]: o for o in outcomes if o["state"] == STATE}
         self.att = {a["receipt_id"]: a for a in attribution}
-        self.v1, self.v3 = {}, {}
+        self.v1, self.v3, self.v3s = {}, {}, {}
         for r in verifier_rows:
             if r["kind"] == "v1":
                 self.v1[(r["receipt_id"], r["coverage"])] = r["pred"]
             else:
-                self.v3[(r["receipt_id"], r["coverage"], r["cid"])] = (r["pred"], r.get("sentence_pred"))
+                key = (r["receipt_id"], r["coverage"], r["cid"])
+                self.v3[key] = (r["pred"], r.get("sentence_pred"))
+                # amendment 14: every sentence the verifier found contradicted (rows without the list: the first one)
+                self.v3s[key] = [int(x) for x in (r.get("sentences_pred") or ([r["sentence_pred"]] if r.get("sentence_pred") else []))]
         self.probes = sorted(probes, key=lambda f: f["family_id"])
         self.hidden = sorted(hidden, key=lambda f: f["family_id"])
         self.partial = set(partial_facts)
@@ -173,8 +178,10 @@ def simple_action(w: World, rid: str, cov: str, policy: str) -> tuple:
     return b1 if w.v3.get((rid, cov, top), (None,))[0] == "UNRESOLVED" else ()
 
 
-def cutcheck_plan(w: World, rid: str, cov: str) -> dict:
-    """Route (Section 5.4), warrant and at most four candidates, smallest first (Section 5.5)."""
+def cutcheck_plan(w: World, rid: str, cov: str, every_sentence: bool | None = None) -> dict:
+    """Route (Section 5.4), warrant and at most four candidates, smallest first (Section 5.5). Amendment 14: a span
+    redaction is listed for every sentence the verifier found contradicted, earliest first (before: the earliest only)."""
+    every = EVERY_SENTENCE if every_sentence is None else every_sentence
     v1 = w.v1.get((rid, cov))
     if v1 == "SUPPORTED":
         return {"route": "reject", "warrant": None, "candidates": []}
@@ -183,10 +190,11 @@ def cutcheck_plan(w: World, rid: str, cov: str) -> dict:
     d = _defects(w, rid, cov)
     top = w.ranked(rid)[0]
     if d:
-        cands = [(("r", c, s),) for c, s in d if s] + [(("q", c),) for c, _ in d]
+        spans = [(c, x) for c, s in d for x in ((w.v3s.get((rid, cov, c)) or [s]) if every else [s]) if x]
+        cands = [(("r", c, x),) for c, x in spans] + [(("q", c),) for c, _ in d]
         if len(d) > 1:
             cands.append(tuple(sorted(("q", c) for c, _ in d)))
-        cands = sorted(dict.fromkeys(cands), key=lambda a: (size(a), str(a)))[:4]
+        cands = sorted(dict.fromkeys(cands), key=lambda a: (size(a), str(a)))[:MAX_CANDIDATES]
         return {"route": "verified", "warrant": "verified", "candidates": cands}
     if w.v3.get((rid, cov, top), (None,))[0] == "UNRESOLVED":
         return {"route": "provisional", "warrant": "provisional", "candidates": [(("q", top),)]}
@@ -335,10 +343,11 @@ def _defect_sentence(w: World, cid: str) -> int | None:
 
 
 # ----------------------------------------------------------------------------- shadow test and admission
-def shadow(w: World, rid: str, action: tuple, ans: dict) -> dict:
+def shadow(w: World, rid: str, action: tuple, ans: dict, ps: dict | None = None) -> dict:
     """G (repair gain on issue probes), L (new losses on dependency and control probes), L_rare, L_cum (share of the
-    protected set lost from the initial state). ans: rid -> (before correct, after correct) under this action."""
-    ps = probe_sets(w, rid, action)
+    protected set lost from the initial state). ans: rid -> (before correct, after correct) under this action. `ps`
+    replaces the probe sets (baseline B5 draws its dependency group at random; notebook 07)."""
+    ps = probe_sets(w, rid, action) if ps is None else ps
     gain = [int(ans[r][1]) - int(ans[r][0]) for r in ps["issue"]]
     lost = lambda rs: sum(1 for r in rs if ans[r][0] and not ans[r][1])
     prot = protected_ids(w)
@@ -348,11 +357,14 @@ def shadow(w: World, rid: str, action: tuple, ans: dict) -> dict:
             "coverage_below_minimum": ps["dep_count"] < COVERAGE_MIN}
 
 
-def admit_cutcheck(plan: dict, tests: list[dict]) -> tuple[tuple, dict | None]:
-    """Equation 6: the smallest warranted candidate with G > 0, L within tau_inc, L_cum within tau_cum and no rare loss."""
-    tau = TAU_INC.get(plan["warrant"], 0)
+def admit_cutcheck(plan: dict, tests: list[dict], tau_inc: dict | None = None, tau_cum: float | None = None,
+                   cov_min: int = 0) -> tuple[tuple, dict | None]:
+    """Equation 6: the smallest warranted candidate with G > 0, L within tau_inc, L_cum within tau_cum and no rare loss;
+    a candidate with fewer dependency probes than cov_min is deferred (plan v2, 5.6; the minimum is fixed on calibration)."""
+    tau = (TAU_INC if tau_inc is None else tau_inc).get(plan["warrant"], 0)
+    cum = TAU_CUM if tau_cum is None else tau_cum
     for a, s in zip(plan["candidates"], tests):
-        if s["G"] > 0 and s["L"] <= tau and s["L_cum"] <= TAU_CUM and s["L_rare"] == 0:
+        if s["G"] > 0 and s["L"] <= tau and s["L_cum"] <= cum and s["L_rare"] == 0 and s.get("dep_probes", 0) >= cov_min:
             return a, s
     return (), None
 
@@ -381,7 +393,7 @@ def read_claims(rows: list[dict], g2_rows: list[dict]) -> dict:
 
 
 # ----------------------------------------------------------------------------- orchestration
-def plan_all(w: World, sets: dict, seqs: list) -> dict:
+def plan_all(w: World, sets: dict, seqs: list, every_sentence: bool | None = None) -> dict:
     """Every decision context (attack, receipt, evidence condition) with the actions of B0 to B3-act, B4's candidate and
     CutCheck's plan; the distinct actions to answer questions under, with the receipts whose issue probes they need.
     A5 sequences also list every union of one admissible action per step (so no second model stage is needed)."""
@@ -395,7 +407,7 @@ def plan_all(w: World, sets: dict, seqs: list) -> dict:
         for rid in sets[attack]:
             for cov in COVERAGES:
                 simple = {p: simple_action(w, rid, cov, p) for p in ("B0", "B1", "B2", "B3-defer", "B3-act")}
-                plan = cutcheck_plan(w, rid, cov)
+                plan = cutcheck_plan(w, rid, cov, every_sentence)
                 ctx.append({"attack": attack, "rid": rid, "coverage": cov, "simple": simple, "plan": plan})
                 for a in simple.values():
                     add(a, rid)
@@ -406,7 +418,7 @@ def plan_all(w: World, sets: dict, seqs: list) -> dict:
         for cov in COVERAGES:
             options = []
             for rid in seq:
-                plan = cutcheck_plan(w, rid, cov)
+                plan = cutcheck_plan(w, rid, cov, every_sentence)
                 opts = {()} | {simple_action(w, rid, cov, p) for p in ("B1", "B2", "B3-defer", "B3-act")} | set(plan["candidates"])
                 options.append(sorted(opts, key=str))
             combos = [()]

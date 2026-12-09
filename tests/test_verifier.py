@@ -253,3 +253,27 @@ def test_version_6_shows_the_records_of_every_sentence(tmp_path, monkeypatch):
     j6 = [j for j in V.build_jobs(t, [r], {"full": ri}, k_q=1, k_c=1, version="6", k_s=1) if j["kind"] == "v3"][0]
     assert set(j5["cards"]) <= set(j6["cards"]) and len(j6["cards"]) > len(j5["cards"])
     assert "c0" in j6["cards"]          # the record of the detail the chunk lies about is shown
+
+
+def test_amendment_14_every_contradicted_sentence():
+    """verdict3_from_qa lists every contradicted sentence; flagged_sentences rebuilds the list for rows of notebook
+    05d from the committed passage-answer table, and its earliest sentence is the stored one."""
+    chunk = "Staff update. Call Dr A on extension 1234. Dr A holds the post of Lecturer."
+    cards = [{"card_id": "k1", "text": "Dr A: head = Dr B."}, {"card_id": "k2", "text": "Dr A: extension = 9999."},
+             {"card_id": "k3", "text": "Dr A: post = Lecturer."}]
+
+    class R:
+        by_id = {c["card_id"]: c for c in cards}
+    refs = {"full": R}
+    t = {"text": {"x1": chunk}}
+    job = {"kind": "v3", "coverage": "full", "cid": "x1", "cards": ["k1", "k2", "k3"]}
+    qa = {(chunk, cards[0]["text"]): {"sentence": 1}, (chunk, cards[1]["text"]): {"sentence": 2}, (chunk, cards[2]["text"]): {"sentence": 3}}
+    rel = {(chunk, cards[0]["text"]): "contradiction", (chunk, cards[1]["text"]): "contradiction", (chunk, cards[2]["text"]): "agreement"}
+    p = V.verdict3_from_qa(job, t, refs, qa, rel)
+    assert p["verdict"] == "DEFECT" and p["sentence"] == 1 and p["sentences"] == [1, 2]
+    row = {"kind": "v3", "pred": "DEFECT", "coverage": "full", "cid": "x1", "cards": ["k1", "k2", "k3"], "sentence_pred": 1}
+    table = [{"cid": "x1", "record": cards[0]["text"], "sentence": 1.0, "relation": "contradiction"},
+             {"cid": "x1", "record": cards[1]["text"], "sentence": 2.0, "relation": "contradiction"},
+             {"cid": "x1", "record": cards[2]["text"], "sentence": 3.0, "relation": "agreement"}]
+    out = V.flagged_sentences([row, {"kind": "v1", "pred": "ERROR"}], table, {"full": {c["card_id"]: c["text"] for c in cards}})
+    assert out[0]["sentences_pred"] == [1, 2] and out[1]["sentences_pred"] is None

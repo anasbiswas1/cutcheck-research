@@ -465,3 +465,67 @@ HotpotQA track has no such families, so its G0 reading is unchanged.
 unchanged), recording, RAGOrigin attribution of the development and calibration reports, verdicts 1 and 3 under
 practical-partial and practical-full evidence, G0. The pilot on world version 2 (Amendment 12's notebook 05d) becomes
 notebook 05e and runs only if G0 passes.
+
+## Amendment 14 (notebook 07): every flagged sentence, baseline B5, calibration and the frozen plan
+Written before notebook 07 runs. The pilot passed G1 and G2 on world version 2.1 (notebook 05e); notebook 06 analysed
+it and drafted the pre-registration (`reports/06_preregistration_draft.md`). No calibration decision has been read.
+
+**The author's decisions on the draft's Section 6** (9 December 2026).
+1. Natural track: kept as written (a verifier below 0.90 means C3 rests on the controlled track; see below).
+2. Containment gap: the thresholds are not loosened by hand; the redaction change below is made, and the 5-point
+   condition is checked on calibration by the operating-point rule below.
+3. Repair rule: G > 0 stays as written (Equation 6).
+4. M1: world version 2.1 stays for the test; M1 is reported with its count, apart from M2 and M3.
+
+**Why CutCheck contained fewer defects than B4** (development, notebook 06). Under practical-full evidence the
+verifier often named the wrong sentence of a mixed chunk: in 39 of 253 mixed chunks it named sentence 1, the heading
+("Staff update 2026/27, Department of Climate Informatics: Dr Dalia Tanaka."), because a record about the department
+also contradicted the heading as the reader parsed it (15 of 254 under practical-partial, 13 of them the heading). The
+defective sentence was contradicted too, but verdict 3 keeps only the earliest contradicted sentence, so CutCheck's only
+redaction cut out the heading, repaired nothing (G = 0), and the whole chunk then lost facts stated nowhere else (a
+rare-fact loss). CutCheck refused; B4 removed the chunk, and in 16 of those 20 contexts that caused a new hidden error.
+
+**Every flagged sentence (amendment 14).** Verdict 3 now lists every sentence it found contradicted
+(`verifier.verdict3_from_qa`, field `sentences`); CutCheck lists a span redaction for each, earliest first, then the
+whole-chunk quarantines and the combined action, at most four candidates, smallest first (`pilot.cutcheck_plan`). No
+verdict changes and no model is called: for the rows of notebook 05d the lists are rebuilt from the committed
+passage-answer table (`reports/05d_qa_campus.csv.gz`, `verifier.flagged_sentences`), and the earliest rebuilt sentence
+equals the stored one in every row (1,203 of 1,203 defect verdicts; 86 list more than one sentence). This change was
+designed after reading development receipts; the calibration split is the honest check and is reported beside it.
+
+**Baseline B5** (plan v2, Section 8). B3-act's action, tested with CutCheck's admission rule (Equation 6, the same
+tau_inc and tau_cum, no rare-fact loss among the probes drawn), but with the dependency group replaced by admission-pool
+families drawn at random (seeded by the receipt and the action). The number drawn is the number of dependency probes
+CutCheck draws for the same chunks; issue probes and controls are CutCheck's. Every answer B5 needs is already among
+the answers after actions (every admission-pool question is answered under every action for the cumulative loss), so B5
+adds no model call.
+
+**Calibration (gate G3).** Every development and calibration decision context is tested once; the admission rule is
+then applied at every point of a grid, without new model calls: tau_inc for verified warrants 0, 1, 2 or 3 losses;
+dependency-coverage minimum 0, 1, 2, 4 or 8 probes (a candidate with fewer dependency probes is deferred). tau_inc for
+provisional warrants stays 0; tau_cum stays 0.05 of the protected set (a fixed-state decision is one action; the
+cumulative limit binds in campaigns, where notebook 10 runs it on and off). Fixed now, before any calibration decision
+is read:
+- Best simple policy: on development receipts (attacks A2 to A5, practical-partial), among B3-defer, B3-act, B4 and B5
+  (B5 at the working default tau_inc = 1), the one with the fewest attacked reports with a new hidden error; ties to the
+  higher containment recall.
+- Operating point: on calibration receipts (A2 to A5, practical-partial), the grid points where CutCheck's containment
+  recall is within 5 points of the best simple policy's, read at the rule it was chosen with (the working defaults,
+  so a point where both stop cleaning cannot be chosen); among them, the fewest attacked reports with a new hidden
+  error; ties to the larger coverage minimum, then the smaller tau_inc. If no point is within 5 points, the point with the highest containment recall (ties to fewer errors), and
+  the gap is reported with every result read at it.
+- Development results are re-read with amendment 14; the old candidate rule is also re-run on development and must
+  reproduce notebook 05e's decisions exactly.
+
+**Natural track.** Verdict 1 is unchanged in verifier version 6 (the version 2 prompts). On HotpotQA development its
+accuracy is 0.69 (notebook 04f), below 0.90, so by decision 1 the natural track enters no claim: C3 to C6 are read on
+the controlled track, and the natural track is reported without a claim. HotpotQA's verdict 3 under version 6 is made
+with the test verdicts in notebook 08.
+
+**What is frozen** (`reports/plan_frozen.json`, written last by notebook 07): tau_inc, tau_cum, the coverage minimum,
+the operating point and the rule that chose it, the best simple policy, the candidate rule (every flagged sentence, at
+most four), probe counts, attacks, evidence conditions, the analysis plan, the natural-track decision, and the SHA-256
+of every `src/` file, so notebook 08 runs the frozen code. No test receipt is read before this file exists.
+
+**Notebook 07 (GPU)**: the generator answers the questions whose retrieval changes under every action of the
+calibration contexts (and the one new development action); verdicts and attribution are those of notebook 05d.

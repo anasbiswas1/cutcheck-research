@@ -1,0 +1,64 @@
+{
+  "card": {
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "kernel": [],
+  "kv": {
+    "kv_tokens": 229376,
+    "max_len": 4096,
+    "concurrency": 56.0
+  },
+  "generator_calls": {
+    "requested": 1951,
+    "served": 1198,
+    "generated": 753,
+    "request_errors": 0,
+    "prompt_tokens": 624801,
+    "completion_tokens": 11593,
+    "seconds": 4352.6300000000065
+  },
+  "store": {
+    "in_memory": 45931,
+    "old_layout_files": 29285,
+    "unwritten": 0,
+    "shards_written": 2
+  },
+  "seconds": {
+    "install": 143,
+    "prep": 11,
+    "retrieval": 36,
+    "preflight": 239,
+    "generator_stage": 388,
+    "analysis": 8
+  },
+  "servers_started": {
+    "qwen": true
+  },
+  "preflight": {
+    "requests": 6,
+    "read": 5,
+    "kernel": [],
+    "seconds": 238
+  },
+  "starting_state_mismatches": 0,
+  "decision_contexts": {
+    "dev": 396,
+    "calib": 286,
+    "dev_05e_rule": 396,
+    "calib_05e_rule": 286
+  },
+  "distinct_actions": 203,
+  "answers_needed": 1951,
+  "total_seconds": 893,
+  "offline_dry_run": false
+}

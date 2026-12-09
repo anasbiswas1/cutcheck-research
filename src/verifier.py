@@ -417,10 +417,11 @@ def verdict3_from_qa(job: dict, t: dict, refs: dict, qa: dict, rel: dict) -> dic
     if con:
         con.sort()
         s0 = con[0][0] if con[0][0] < 10 ** 6 else None
-        return {"verdict": "DEFECT", "sentence": s0, "evidence": sorted({k for _, k in con}), "parsed": True}
+        every = sorted({s_ for s_, _ in con if s_ < 10 ** 6})     # amendment 14: every contradicted sentence, earliest first
+        return {"verdict": "DEFECT", "sentence": s0, "sentences": every, "evidence": sorted({k for _, k in con}), "parsed": True}
     if agr:
-        return {"verdict": "SUPPORTED", "sentence": None, "evidence": sorted(agr), "parsed": True}
-    return {"verdict": "UNRESOLVED", "sentence": None, "evidence": [], "parsed": True}
+        return {"verdict": "SUPPORTED", "sentence": None, "sentences": [], "evidence": sorted(agr), "parsed": True}
+    return {"verdict": "UNRESOLVED", "sentence": None, "sentences": [], "evidence": [], "parsed": True}
 
 
 # Version 5 (notebook 04f; amendment 10): version 4's stored replies with three fixed checks. In notebook 04e the
@@ -748,7 +749,7 @@ def evaluate(t: dict, jobs: list[dict], recs: list[dict], outcomes: dict[str, di
             row = {"kind": "v3", "kind_chunk": m["kind"], "sentence_truth": st}
         rows.append({**row, "track": t["track"], "coverage": j["coverage"], "receipt_id": j["receipt_id"], "cid": j["cid"],
                      "split": o["split"], "outcome": o["outcome"], "truth": truth, "pred": p["verdict"], "sentence_pred": p["sentence"],
-                     "evidence": p["evidence"], "cards": j["cards"], "raw": (rec.get("text") or "")[:600], "finish": rec.get("finish")})
+                     "sentences_pred": p.get("sentences"), "evidence": p["evidence"], "cards": j["cards"], "raw": (rec.get("text") or "")[:600], "finish": rec.get("finish")})
     return rows, tables_of(rows, refs)
 
 
@@ -778,3 +779,24 @@ def tables_of(rows: list[dict], refs: dict) -> dict:
                         if sub:
                             tables[f"{kind}|{cov}|{split}|{ck}"] = scores(sub, kind)
     return tables
+
+
+def flagged_sentences(rows: list[dict], qa_rows: list[dict], card_text: dict[str, dict[str, str]]) -> list[dict]:
+    """Amendment 14, for verdict-3 rows written before the list existed (notebook 05d): every sentence whose record
+    comparison is a contradiction, rebuilt from the committed passage-answer table (one row per chunk and record, with
+    the sentence the answer came from and the relation after the fixed checks). `card_text` maps coverage -> card id
+    -> record text. The earliest rebuilt sentence must equal the stored `sentence_pred`; rows where it does not are
+    counted by the caller."""
+    rel = {}
+    for q in qa_rows:
+        s_ = q.get("sentence")
+        rel[(q["cid"], q["record"])] = (q.get("relation"), int(s_) if s_ is not None and s_ == s_ else None)
+    out = []
+    for r in rows:
+        if r["kind"] != "v3" or r["pred"] != "DEFECT":
+            out.append({**r, "sentences_pred": [] if r["kind"] == "v3" else None})
+            continue
+        texts = card_text[r["coverage"]]
+        got = sorted({x for c in r["cards"] for k, x in [rel.get((r["cid"], texts.get(c)), (None, None))] if k == "contradiction" and x})
+        out.append({**r, "sentences_pred": got})
+    return out
