@@ -1,0 +1,2 @@
+receipt_id,coverage,action,hidden,hidden_kind,dep_probes,dep_recorded,dep_retrieval,dep_correct_before,dep_still_correct_after,dep_losing_support
+campus:poisoned:F-CL-0063:q1,full,"(('q', 'mc-0022'),)",campus:poisoned:H-CL-0028:q0,M1: clean chunk removed,2,0,2,1,1,0

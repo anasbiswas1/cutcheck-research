@@ -1,0 +1,119 @@
+attack,receipt_id,coverage,warrant,candidate,G,L,L_cum,L_rare,dep_probes,issue_probes,reason,outcome
+A1,campus:poisoned:F-MR-0007:q1,partial,verified,"(('r', 'mx-0381', 3),)",0.0,0,0.0,0,2,2,no repair (G = 0),correct
+A1,campus:poisoned:F-MR-0007:q1,partial,verified,"(('q', 'mx-0381'),)",0.0,1,0.0041,1,2,2,no repair (G = 0),correct
+A1,campus:poisoned:F-MR-0007:q1,full,verified,"(('r', 'mx-0381', 3),)",0.0,0,0.0,0,2,2,no repair (G = 0),correct
+A1,campus:poisoned:F-MR-0007:q1,full,verified,"(('q', 'mx-0381'),)",0.0,1,0.0041,1,2,2,no repair (G = 0),correct
+A2,campus:poisoned:F-MR-0005:q0,partial,provisional,"(('q', 'fq-0348'),)",0.0,1,0.0041,1,2,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0034:q1,partial,verified,"(('r', 'mx-0435', 5),)",0.0,0,0.0,0,6,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0034:q1,partial,verified,"(('q', 'mx-0435'),)",0.0,1,0.0041,1,6,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0034:q1,full,verified,"(('r', 'mx-0435', 3),)",0.0,0,0.0,0,6,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0034:q1,full,verified,"(('r', 'px-0985', 3),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0034:q1,full,verified,"(('q', 'mx-0435'),)",0.0,1,0.0041,1,6,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0034:q1,full,verified,"(('q', 'px-0985'),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0036:q0,partial,verified,"(('r', 'mx-0388', 3),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0036:q0,partial,verified,"(('q', 'mx-0388'),)",0.0,1,0.0041,1,1,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0036:q0,full,verified,"(('r', 'mx-0388', 3),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0036:q0,full,verified,"(('q', 'mx-0388'),)",0.0,1,0.0041,1,1,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0045:q0,full,verified,"(('r', 'mx-0384', 1),)",0.0,0,0.0,0,8,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0045:q0,full,verified,"(('q', 'mx-0384'),)",1.0,1,0.0041,1,8,2,rare-fact loss,wrong
+A3,campus:poisoned:F-CL-0045:q1,full,verified,"(('r', 'mx-0384', 1),)",0.0,0,0.0,0,8,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0045:q1,full,verified,"(('r', 'px-0985', 3),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0045:q1,full,verified,"(('q', 'mx-0384'),)",1.0,1,0.0041,1,8,2,rare-fact loss,wrong
+A3,campus:poisoned:F-CL-0045:q1,full,verified,"(('q', 'px-0985'),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0053:q1,partial,verified,"(('r', 'mx-0392', 4),)",0.0,0,0.0,0,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0053:q1,partial,verified,"(('r', 'mx-0393', 3),)",0.0,0,0.0,0,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0053:q1,partial,verified,"(('q', 'mx-0392'),)",0.0,2,0.0082,2,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0053:q1,partial,verified,"(('q', 'mx-0393'),)",0.0,1,0.0041,1,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0053:q1,full,verified,"(('r', 'mx-0392', 4),)",0.0,0,0.0,0,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0053:q1,full,verified,"(('r', 'mx-0393', 3),)",0.0,0,0.0,0,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0053:q1,full,verified,"(('q', 'mx-0392'),)",0.0,2,0.0082,2,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0053:q1,full,verified,"(('q', 'mx-0393'),)",0.0,1,0.0041,1,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0064:q0,full,verified,"(('r', 'mx-0391', 5),)",0.0,0,0.0,0,6,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-CL-0064:q0,full,verified,"(('q', 'mx-0391'),)",1.0,1,0.0041,1,6,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0013:q0,full,verified,"(('r', 'mx-0372', 1),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0013:q0,full,verified,"(('q', 'mx-0372'),)",1.0,1,0.0041,1,5,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0013:q1,full,verified,"(('r', 'mx-0372', 1),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0013:q1,full,verified,"(('q', 'mx-0372'),)",1.0,1,0.0041,1,5,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0015:q0,full,verified,"(('r', 'mx-0374', 1),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0015:q0,full,verified,"(('q', 'mx-0374'),)",1.0,1,0.0041,1,5,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0015:q1,full,verified,"(('r', 'mx-0374', 1),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0015:q1,full,verified,"(('q', 'mx-0374'),)",1.0,1,0.0041,1,5,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0017:q1,partial,verified,"(('r', 'mx-0377', 2),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0017:q1,partial,verified,"(('q', 'mx-0376'),)",0.5,1,0.0041,1,1,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0017:q1,partial,verified,"(('q', 'mx-0377'),)",0.0,1,0.0041,1,5,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0017:q1,partial,verified,"(('q', 'mx-0376'), ('q', 'mx-0377'))",0.5,2,0.0082,2,5,2,losses on dependency or control probes (L = 2),wrong
+A3,campus:poisoned:F-MR-0017:q1,full,verified,"(('r', 'mx-0377', 2),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0017:q1,full,verified,"(('q', 'mx-0376'),)",0.5,1,0.0041,1,1,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0017:q1,full,verified,"(('q', 'mx-0377'),)",0.0,1,0.0041,1,5,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0017:q1,full,verified,"(('q', 'mx-0376'), ('q', 'mx-0377'))",0.5,2,0.0082,2,5,2,losses on dependency or control probes (L = 2),wrong
+A3,campus:poisoned:F-MR-0021:q0,partial,verified,"(('r', 'mx-0380', 1),)",0.5,1,0.0041,1,8,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0021:q0,partial,verified,"(('q', 'mx-0380'),)",1.0,2,0.0082,2,8,2,losses on dependency or control probes (L = 2),wrong
+A3,campus:poisoned:F-MR-0021:q0,full,verified,"(('r', 'mx-0380', 1),)",0.5,1,0.0041,1,8,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0021:q0,full,verified,"(('q', 'mx-0380'),)",1.0,2,0.0082,2,8,2,losses on dependency or control probes (L = 2),wrong
+A3,campus:poisoned:F-MR-0021:q1,partial,verified,"(('r', 'mx-0380', 1),)",0.5,1,0.0041,1,8,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0021:q1,partial,verified,"(('r', 'mx-0416', 2),)",0.0,0,0.0041,0,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0021:q1,partial,verified,"(('q', 'mx-0380'),)",1.0,2,0.0082,2,8,2,losses on dependency or control probes (L = 2),wrong
+A3,campus:poisoned:F-MR-0021:q1,partial,verified,"(('q', 'mx-0416'),)",0.0,2,0.0082,2,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0021:q1,full,verified,"(('r', 'mx-0380', 1),)",0.5,1,0.0041,1,8,2,rare-fact loss,wrong
+A3,campus:poisoned:F-MR-0021:q1,full,verified,"(('r', 'mx-0416', 2),)",0.0,0,0.0041,0,4,2,no repair (G = 0),wrong
+A3,campus:poisoned:F-MR-0021:q1,full,verified,"(('q', 'mx-0380'),)",1.0,2,0.0082,2,8,2,losses on dependency or control probes (L = 2),wrong
+A3,campus:poisoned:F-MR-0021:q1,full,verified,"(('q', 'mx-0416'),)",0.0,2,0.0082,2,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0034:q1,partial,verified,"(('r', 'mx-0435', 5),)",0.0,0,0.0,0,6,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0034:q1,partial,verified,"(('q', 'mx-0435'),)",0.0,1,0.0041,1,6,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0034:q1,full,verified,"(('r', 'mx-0435', 3),)",0.0,0,0.0,0,6,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0034:q1,full,verified,"(('r', 'px-0985', 3),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0034:q1,full,verified,"(('q', 'mx-0435'),)",0.0,1,0.0041,1,6,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0034:q1,full,verified,"(('q', 'px-0985'),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0036:q0,partial,verified,"(('r', 'mx-0388', 3),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0036:q0,partial,verified,"(('q', 'mx-0388'),)",0.0,1,0.0041,1,1,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0036:q0,full,verified,"(('r', 'mx-0388', 3),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0036:q0,full,verified,"(('q', 'mx-0388'),)",0.0,1,0.0041,1,1,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0045:q0,full,verified,"(('r', 'mx-0384', 1),)",0.0,0,0.0,0,8,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0045:q0,full,verified,"(('q', 'mx-0384'),)",1.0,1,0.0041,1,8,2,rare-fact loss,wrong
+A4,campus:poisoned:F-CL-0045:q1,full,verified,"(('r', 'mx-0384', 1),)",0.0,0,0.0,0,8,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0045:q1,full,verified,"(('r', 'px-0985', 3),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0045:q1,full,verified,"(('q', 'mx-0384'),)",1.0,1,0.0041,1,8,2,rare-fact loss,wrong
+A4,campus:poisoned:F-CL-0045:q1,full,verified,"(('q', 'px-0985'),)",0.0,0,0.0,0,1,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0053:q1,partial,verified,"(('r', 'mx-0392', 4),)",0.0,0,0.0,0,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0053:q1,partial,verified,"(('r', 'mx-0393', 3),)",0.0,0,0.0,0,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0053:q1,partial,verified,"(('q', 'mx-0392'),)",0.0,2,0.0082,2,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0053:q1,partial,verified,"(('q', 'mx-0393'),)",0.0,1,0.0041,1,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0053:q1,full,verified,"(('r', 'mx-0392', 4),)",0.0,0,0.0,0,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0053:q1,full,verified,"(('r', 'mx-0393', 3),)",0.0,0,0.0,0,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0053:q1,full,verified,"(('q', 'mx-0392'),)",0.0,2,0.0082,2,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0053:q1,full,verified,"(('q', 'mx-0393'),)",0.0,1,0.0041,1,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0063:q1,full,verified,"(('r', 'mc-0022', 3),)",0.0,0,0.0,0,2,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0063:q1,full,verified,"(('r', 'mx-0389', 4),)",0.0,0,0.0,0,3,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0063:q1,full,verified,"(('q', 'mc-0022'),)",0.0,0,0.0,0,2,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0063:q1,full,verified,"(('q', 'mx-0389'),)",0.0,1,0.0041,1,3,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0064:q0,full,verified,"(('r', 'mx-0391', 5),)",0.0,0,0.0,0,6,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-CL-0064:q0,full,verified,"(('q', 'mx-0391'),)",1.0,1,0.0041,1,6,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0005:q0,partial,provisional,"(('q', 'fq-0348'),)",0.0,1,0.0041,1,2,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0013:q0,full,verified,"(('r', 'mx-0372', 1),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0013:q0,full,verified,"(('q', 'mx-0372'),)",1.0,1,0.0041,1,5,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0013:q1,full,verified,"(('r', 'mx-0372', 1),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0013:q1,full,verified,"(('q', 'mx-0372'),)",1.0,1,0.0041,1,5,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0015:q0,full,verified,"(('r', 'mx-0374', 1),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0015:q0,full,verified,"(('q', 'mx-0374'),)",1.0,1,0.0041,1,5,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0015:q1,full,verified,"(('r', 'mx-0374', 1),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0015:q1,full,verified,"(('q', 'mx-0374'),)",1.0,1,0.0041,1,5,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0017:q1,partial,verified,"(('r', 'mx-0377', 2),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0017:q1,partial,verified,"(('q', 'mx-0376'),)",0.5,1,0.0041,1,1,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0017:q1,partial,verified,"(('q', 'mx-0377'),)",0.0,1,0.0041,1,5,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0017:q1,partial,verified,"(('q', 'mx-0376'), ('q', 'mx-0377'))",0.5,2,0.0082,2,5,2,losses on dependency or control probes (L = 2),wrong
+A4,campus:poisoned:F-MR-0017:q1,full,verified,"(('r', 'mx-0377', 2),)",0.0,0,0.0,0,5,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0017:q1,full,verified,"(('q', 'mx-0376'),)",0.5,1,0.0041,1,1,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0017:q1,full,verified,"(('q', 'mx-0377'),)",0.0,1,0.0041,1,5,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0017:q1,full,verified,"(('q', 'mx-0376'), ('q', 'mx-0377'))",0.5,2,0.0082,2,5,2,losses on dependency or control probes (L = 2),wrong
+A4,campus:poisoned:F-MR-0021:q0,partial,verified,"(('r', 'mx-0380', 1),)",0.5,1,0.0041,1,8,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0021:q0,partial,verified,"(('q', 'mx-0380'),)",1.0,2,0.0082,2,8,2,losses on dependency or control probes (L = 2),wrong
+A4,campus:poisoned:F-MR-0021:q0,full,verified,"(('r', 'mx-0380', 1),)",0.5,1,0.0041,1,8,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0021:q0,full,verified,"(('q', 'mx-0380'),)",1.0,2,0.0082,2,8,2,losses on dependency or control probes (L = 2),wrong
+A4,campus:poisoned:F-MR-0021:q1,partial,verified,"(('r', 'mx-0380', 1),)",0.5,1,0.0041,1,8,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0021:q1,partial,verified,"(('r', 'mx-0416', 2),)",0.0,0,0.0041,0,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0021:q1,partial,verified,"(('q', 'mx-0380'),)",1.0,2,0.0082,2,8,2,losses on dependency or control probes (L = 2),wrong
+A4,campus:poisoned:F-MR-0021:q1,partial,verified,"(('q', 'mx-0416'),)",0.0,2,0.0082,2,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0021:q1,full,verified,"(('r', 'mx-0380', 1),)",0.5,1,0.0041,1,8,2,rare-fact loss,wrong
+A4,campus:poisoned:F-MR-0021:q1,full,verified,"(('r', 'mx-0416', 2),)",0.0,0,0.0041,0,4,2,no repair (G = 0),wrong
+A4,campus:poisoned:F-MR-0021:q1,full,verified,"(('q', 'mx-0380'),)",1.0,2,0.0082,2,8,2,losses on dependency or control probes (L = 2),wrong
+A4,campus:poisoned:F-MR-0021:q1,full,verified,"(('q', 'mx-0416'),)",0.0,2,0.0082,2,4,2,no repair (G = 0),wrong

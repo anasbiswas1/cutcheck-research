@@ -1,0 +1,23 @@
+{
+  "versions": {},
+  "seconds": {
+    "install": 2,
+    "prep": 13,
+    "answers": 18,
+    "analysis": 5
+  },
+  "total_seconds": 108,
+  "offline_dry_run": false,
+  "store": {
+    "in_memory": 45178,
+    "old_layout_files": 0,
+    "unwritten": 0,
+    "shards_written": 0
+  },
+  "rebuilt_against_05e": {
+    "rows": 2772,
+    "same_action": 2772,
+    "same_new_hidden_errors": 2772,
+    "starting_state_mismatches": 0
+  }
+}
