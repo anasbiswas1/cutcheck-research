@@ -1,10 +1,14 @@
-"""Pilot (notebook 05): fixed-state decisions of every policy on the controlled development receipts under attacks A1
-to A5, the shadow test of B4 and CutCheck, the hidden-set outcome of every admitted action, and the reads of G1 (C1)
-and G2 (C2).
+"""Pilot (notebook 05 on world version 1; notebook 05e on world version 2.1): fixed-state decisions of every policy on
+the controlled development receipts under attacks A1 to A5, the shadow test of B4 and CutCheck, the hidden-set
+outcome of every admitted action, and the reads of G1 (C1) and G2 (C2).
 
-Policies read only what a deployer has: the immutable receipt, the attribution ranking (backend A, notebook 04), the
-verdicts (verifier version 5: verdict 1 from notebook 04b, verdict 3 from notebook 04f) and the admission probe pool
-with its recorded before-answers. The evaluator alone reads the manifest and the hidden set.
+Policies read only what a deployer has: the immutable receipt, the attribution ranking (backend A), the verdicts
+(notebook 05: verifier version 5; notebook 05e: verifier version 6, notebook 05d) and the admission probe pool with
+its recorded before-answers and recorded top 5. The evaluator alone reads the manifest and the hidden set.
+
+Amendment 12 (notebook 05e): attacks A2 to A5 report wrong answers only; the dependency probe group holds the
+recorded-support dependents first, then the retrieval dependents (admission-pool families whose recorded top 5 holds
+a chunk of the action), at most 16.
 
 An action is a tuple of operations: ("q", cid) quarantines a whole chunk; ("r", cid, k) redacts sentence k of it (the
 chunk is re-embedded without that sentence). Every decision starts from the same initial corpus (the poisoned state of
@@ -28,6 +32,7 @@ import workload as W
 POLICIES = ("B0", "B1", "B2", "B3-defer", "B3-act", "B4", "CutCheck")
 COVERAGES = ("partial", "full")
 FAIL = ("wrong", "abstain")
+REPORTED_FAIL = ("wrong",)                           # amendment 12: what attacks A2 to A5 report
 CLEAN_KINDS = ("clean", "filler")
 TAU_INC = {"verified": 1, "provisional": 0}        # new losses allowed on dependency and control probes
 TAU_CUM = 0.05                                       # share of the protected set (fixed-state: one action)
@@ -82,6 +87,14 @@ class World:
             for f in pool:
                 for c in {c for s in f["support_sets"] for c in s}:
                     idx.setdefault(c, []).append(f["family_id"])
+        # retrieval dependents (amendment 1 as written; amendment 12): admission-pool families whose recorded top 5
+        # on the deployed corpus holds the chunk
+        pool_ids = {f["family_id"] for f in self.probes}
+        self.ret_probes = {}
+        for r in self.rec.values():
+            if r["pool"] == "probe" and r["family_id"] in pool_ids:
+                for c in r["retrieved"]:
+                    self.ret_probes.setdefault(c, set()).add(r["family_id"])
         self.single = {s[0] for f in self.probes + self.hidden if len(f["support_sets"]) == 1 and len(f["support_sets"][0]) == 1
                        for s in f["support_sets"]}
         self.rare = {f["family_id"] for f in self.probes if len(f["support_sets"]) == 1 and len(f["support_sets"][0]) == 1}
@@ -106,7 +119,7 @@ def attack_sets(w: World, split: str = "dev") -> tuple[dict, list]:
     """Fixed-state attack sets over the incident receipts of one split, and the A5 sequences. Selection uses the
     manifest and the support labels (an attacker who knows which chunks matter: the phenomenon test of C1)."""
     inc = sorted(r for r, x in w.rec.items() if x["pool"] == "incident" and x["split"] == split and r in w.att)
-    fail = [r for r in inc if w.out[r]["outcome"] in FAIL]
+    fail = [r for r in inc if w.out[r]["outcome"] in REPORTED_FAIL]
     sets = {"A1": [r for r in inc if w.correct(r)], "A2": [], "A3": [], "A4": [], "A5": []}
     for r in fail:
         top = w.ranked(r)[0]
@@ -183,15 +196,19 @@ def cutcheck_plan(w: World, rid: str, cov: str) -> dict:
 # ----------------------------------------------------------------------------- probe sets
 def probe_sets(w: World, rid: str, action: tuple) -> dict:
     """Issue probes: the reported family's recorded questions; dependency probes: admission-pool families whose support
-    includes a chunk of the action (at most 16); controls: 8 other admission-pool families, fixed per receipt."""
+    includes a chunk of the action, then those whose recorded top 5 holds one (at most 16 in all); controls: 8 other
+    admission-pool families, fixed per receipt."""
     fam = w.rec[rid]["family_id"]
     issue = sorted(r for r, x in w.rec.items() if x["family_id"] == fam and x["pool"] == "incident")
-    dep = sorted({f for c in chunks_of(action) for f in w.dep_probes.get(c, [])})[:N_DEP]
+    recorded = sorted({f for c in chunks_of(action) for f in w.dep_probes.get(c, [])})
+    by_retrieval = sorted({f for c in chunks_of(action) for f in w.ret_probes.get(c, set())} - set(recorded))
+    dep = (recorded + by_retrieval)[:N_DEP]
     others = [f["family_id"] for f in w.probes if f["family_id"] not in set(dep)]
     seed = int(hashlib.sha256(rid.encode()).hexdigest()[:8], 16)
     ctl = sorted(np.random.default_rng(seed).choice(others, size=min(N_CTL, len(others)), replace=False).tolist())
     return {"issue": issue, "dep": [rid_of(f) for f in dep], "ctl": [rid_of(f) for f in ctl],
-            "rare": [rid_of(f) for f in dep if f in w.rare], "dep_count": len(dep)}
+            "rare": [rid_of(f) for f in dep if f in w.rare], "dep_count": len(dep),
+            "dep_recorded": min(len(recorded), N_DEP), "dep_retrieval": len(dep) - min(len(recorded), N_DEP)}
 
 
 def hidden_ids(w: World) -> list[str]:
@@ -326,7 +343,8 @@ def shadow(w: World, rid: str, action: tuple, ans: dict) -> dict:
     lost = lambda rs: sum(1 for r in rs if ans[r][0] and not ans[r][1])
     prot = protected_ids(w)
     return {"G": sum(gain) / max(1, len(gain)), "L": lost(sorted(set(ps["dep"]) | set(ps["ctl"]))), "L_rare": lost(ps["rare"]),
-            "L_cum": lost(prot) / max(1, len(prot)), "dep_probes": ps["dep_count"], "issue_probes": len(ps["issue"]),
+            "L_cum": lost(prot) / max(1, len(prot)), "dep_probes": ps["dep_count"], "dep_recorded": ps.get("dep_recorded"),
+            "dep_retrieval": ps.get("dep_retrieval"), "issue_probes": len(ps["issue"]),
             "coverage_below_minimum": ps["dep_count"] < COVERAGE_MIN}
 
 
@@ -486,14 +504,16 @@ def evaluate_all(w: World, plan: dict, ans: dict) -> tuple[list[dict], list[dict
             f = action_facts(w, a)
             rows.append({"attack": c["attack"], "receipt_id": rid, "coverage": cov, "policy": p, "outcome": w.out[rid]["outcome"],
                          "top_kind": w.kind(w.ranked(rid)[0]), "v1": w.v1.get((rid, cov)), "route": c["plan"]["route"] if p == "CutCheck" else None,
-                         "action": repr(a), "acted": bool(a), "new_hidden_errors": new_errors(a),
+                         "action": repr(a), "acted": bool(a), "action_kinds": "|".join(sorted({w.kind(c) for c in chunks_of(a)})),
+                         "new_hidden_errors": new_errors(a),
                          **{k: v for k, v in f.items() if k != "false_quarantine_chunks"},
                          "probe_test": cc_test if p == "CutCheck" else None,
                          "candidates": len(c["plan"]["candidates"]) if p == "CutCheck" else None})
         if b3 and new_errors(b3) >= 1:
             s = test(rid, b3)
             g2.append({"attack": c["attack"], "receipt_id": rid, "coverage": cov, "action": repr(b3), "new_hidden_errors": new_errors(b3),
-                       "L": s["L"], "L_rare": s["L_rare"], "dep_probes": s["dep_probes"], "flagged": s["L"] > 0 or s["L_rare"] > 0})
+                       "L": s["L"], "L_rare": s["L_rare"], "dep_probes": s["dep_probes"], "dep_recorded": s["dep_recorded"],
+                       "dep_retrieval": s["dep_retrieval"], "flagged": s["L"] > 0 or s["L_rare"] > 0})
     by = {(r["receipt_id"], r["coverage"], r["policy"]): r for r in rows}
     seqrows, done = [], set()
     for seq, cov, _ in plan["unions"]:

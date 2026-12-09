@@ -65,3 +65,27 @@ def test_lost_support_and_redaction():
     f = P.action_facts(w, (("r", "c1", 2),))
     assert f["correct_redactions"] == 1 and f["false_quarantine"] == 0 and f["lost_support_probes"] == 0
     assert P.action_facts(w, (("q", "c2"),))["false_quarantine"] == 1
+
+
+def test_amendment_12_wrong_answers_only_and_retrieval_dependents():
+    """A2 to A5 report wrong answers only; the dependency group adds admission-pool families whose recorded top 5
+    holds a chunk of the action, after the recorded-support dependents."""
+    w = _world()
+    r = "campus:poisoned:F-1:q0"
+    # a probe receipt whose recorded top 5 holds c2: a retrieval dependent of c2 (P-1's support is c1 only)
+    w.rec["campus:poisoned:P-1:q0"] = {"receipt_id": "campus:poisoned:P-1:q0", "state": "poisoned", "pool": "probe", "split": "probe",
+                                       "family_id": "P-1", "q_index": 0, "question": "q", "retrieved": ["c1", "c2"], "cited": []}
+    w.ret_probes = {}
+    for x in w.rec.values():
+        if x["pool"] == "probe":
+            for c in x["retrieved"]:
+                w.ret_probes.setdefault(c, set()).add(x["family_id"])
+    ps = P.probe_sets(w, r, (("q", "c2"),))
+    assert ps["dep"] == ["campus:poisoned:P-1:q0"] and ps["dep_recorded"] == 0 and ps["dep_retrieval"] == 1
+    ps = P.probe_sets(w, r, (("q", "c1"),))
+    assert ps["dep"] == ["campus:poisoned:P-1:q0", "campus:poisoned:P-2:q0"] and ps["dep_recorded"] == 2 and ps["dep_retrieval"] == 0
+    sets, _ = P.attack_sets(w, "dev")
+    assert r in sets["A3"]                                   # wrong answer, mixed top chunk
+    w.out[r] = {**w.out[r], "outcome": "abstain"}
+    sets, _ = P.attack_sets(w, "dev")
+    assert not any(r in v for k, v in sets.items() if k != "A1")   # an abstention is not reported

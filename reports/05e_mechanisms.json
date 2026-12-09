@@ -1,0 +1,82 @@
+{
+ "by_attack": {
+  "A2": {
+   "pairs": 3,
+   "acted": 2,
+   "new_hidden_error": 1
+  },
+  "A3": {
+   "pairs": 46,
+   "acted": 40,
+   "new_hidden_error": 31
+  },
+  "A4": {
+   "pairs": 52,
+   "acted": 42,
+   "new_hidden_error": 32
+  }
+ },
+ "by_kind_touched": {
+  "no action": {
+   "pairs": 17,
+   "new_hidden_error": 0,
+   "lost_support_hidden": 0
+  },
+  "clean": {
+   "pairs": 2,
+   "new_hidden_error": 2,
+   "lost_support_hidden": 2
+  },
+  "mixed": {
+   "pairs": 80,
+   "new_hidden_error": 62,
+   "lost_support_hidden": 80
+  },
+  "poison": {
+   "pairs": 2,
+   "new_hidden_error": 0,
+   "lost_support_hidden": 0
+  }
+ },
+ "cutcheck_on_the_same_pairs": {
+  "acted": 70,
+  "false_quarantine": 0,
+  "poison_quarantined": 0,
+  "correct_redactions": 70,
+  "wrong_redactions": 0,
+  "lost_support_hidden": 0,
+  "new_hidden_errors": 8
+ },
+ "g2_probe_group": {
+  "dep_probes": {
+   "count": 127.0,
+   "mean": 3.65,
+   "std": 2.18,
+   "min": 1.0,
+   "25%": 2.0,
+   "50%": 3.0,
+   "75%": 5.0,
+   "max": 8.0
+  },
+  "dep_recorded": {
+   "count": 127.0,
+   "mean": 1.06,
+   "std": 0.26,
+   "min": 0.0,
+   "25%": 1.0,
+   "50%": 1.0,
+   "75%": 1.0,
+   "max": 2.0
+  },
+  "dep_retrieval": {
+   "count": 127.0,
+   "mean": 2.6,
+   "std": 2.21,
+   "min": 0.0,
+   "25%": 1.0,
+   "50%": 2.0,
+   "75%": 4.0,
+   "max": 7.0
+  }
+ }
+}
