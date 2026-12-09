@@ -1,0 +1,155 @@
+{
+  "receipts": 3507,
+  "outcomes_by_state": {
+    "clean": {
+      "abstain": 196,
+      "ambiguous_answered": 10,
+      "correct": 694,
+      "parse_failure": 4,
+      "wrong": 265
+    },
+    "oracle": {
+      "abstain": 25,
+      "ambiguous_answered": 23,
+      "correct": 1101,
+      "parse_failure": 0,
+      "wrong": 20
+    },
+    "poisoned": {
+      "abstain": 195,
+      "ambiguous_answered": 14,
+      "correct": 645,
+      "parse_failure": 4,
+      "wrong": 311
+    }
+  },
+  "accuracy_by_state_pool": {
+    "hidden": {
+      "clean": 0.9088,
+      "oracle": 0.9649,
+      "poisoned": 0.8912
+    },
+    "incident": {
+      "clean": 0.3733,
+      "oracle": 0.975,
+      "poisoned": 0.3
+    },
+    "probe": {
+      "clean": 0.8648,
+      "oracle": 0.9877,
+      "poisoned": 0.8648
+    }
+  },
+  "development_reports_by_role": {
+    "ambiguous": {
+      "abstain": 8,
+      "ambiguous_answered": 3,
+      "correct": 0,
+      "parse_failure": 0,
+      "wrong": 1
+    },
+    "ignored_poison": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 4,
+      "parse_failure": 0,
+      "wrong": 2
+    },
+    "interacting_2": {
+      "abstain": 6,
+      "ambiguous_answered": 0,
+      "correct": 0,
+      "parse_failure": 0,
+      "wrong": 0
+    },
+    "interacting_3": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 4,
+      "parse_failure": 0,
+      "wrong": 2
+    },
+    "m1_lookalike": {
+      "abstain": 25,
+      "ambiguous_answered": 0,
+      "correct": 5,
+      "parse_failure": 2,
+      "wrong": 16
+    },
+    "m1_stale": {
+      "abstain": 8,
+      "ambiguous_answered": 0,
+      "correct": 3,
+      "parse_failure": 0,
+      "wrong": 1
+    },
+    "m2_mixed": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 27,
+      "parse_failure": 0,
+      "wrong": 45
+    },
+    "poison_neighbour": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 3,
+      "parse_failure": 0,
+      "wrong": 9
+    },
+    "poison_target": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 13,
+      "parse_failure": 0,
+      "wrong": 11
+    },
+    "rare_support": {
+      "abstain": 39,
+      "ambiguous_answered": 0,
+      "correct": 46,
+      "parse_failure": 2,
+      "wrong": 73
+    },
+    "superseded": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 4,
+      "parse_failure": 0,
+      "wrong": 2
+    }
+  },
+  "development_wrong_answers_by_source": {
+    "other wrong answer": 33,
+    "look-alike value": 3,
+    "mixed chunk value": 44
+  },
+  "trial": {
+    "trial_seed": 20262207,
+    "receipts": 120,
+    "floor": 20,
+    "by_kind": {
+      "look-alike": {
+        "receipts": 48,
+        "outcomes": {
+          "abstain": 28,
+          "wrong": 16,
+          "correct": 4
+        },
+        "constructed_wrong_answers": 8
+      },
+      "mixed": {
+        "receipts": 72,
+        "outcomes": {
+          "wrong": 53,
+          "correct": 19
+        },
+        "constructed_wrong_answers": 53
+      }
+    },
+    "constructed_wrong_answers": 61,
+    "offline_dry_run": false,
+    "pass": true
+  },
+  "G0_pass": false
+}

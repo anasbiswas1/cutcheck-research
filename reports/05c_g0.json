@@ -1,0 +1,61 @@
+{
+  "workload": {
+    "track": "campus",
+    "parse_failure_rate": 0.0023,
+    "format_ok_rate": 0.9284,
+    "truncation_rate": 0.0,
+    "clean_accuracy": 0.6147,
+    "clean_accuracy_n": 1129,
+    "poisoned_accuracy": 0.5713,
+    "oracle_accuracy": 0.9752,
+    "clean_accuracy_by_pool": {
+      "incident": 0.3733,
+      "probe": 0.8648,
+      "hidden": 0.9088
+    },
+    "oracle_accuracy_by_pool": {
+      "incident": 0.975,
+      "probe": 0.9877,
+      "hidden": 0.9649
+    },
+    "thresholds": {
+      "parse_fail_max": 0.05,
+      "clean_accuracy_min": 0.7
+    },
+    "G0_workload_pass": false
+  },
+  "verifier_dev_full": {
+    "verdict_1_accuracy": 0.9424,
+    "verdict_3_defect_vs_not_accuracy": 0.7885,
+    "verdict_1_unparsed": 0,
+    "defect_recall": 0.761,
+    "false_defect_rate_on_clean": 0.189,
+    "defect_sentence_accuracy": 0.7226,
+    "error_recall": 0.9494,
+    "false_error_rate_on_supported": 0.0667,
+    "threshold": 0.9
+  },
+  "verifier_calib_full": {
+    "verdict_1_accuracy": 0.9368,
+    "verdict_3_defect_vs_not_accuracy": 0.7781,
+    "verdict_1_unparsed": 0,
+    "defect_recall": 0.7627,
+    "false_defect_rate_on_clean": 0.2087,
+    "defect_sentence_accuracy": 0.8222,
+    "error_recall": 0.96,
+    "false_error_rate_on_supported": 0.0889
+  },
+  "verifier_dev_partial": {
+    "verdict_1_accuracy": 0.8921,
+    "verdict_3_defect_vs_not_accuracy": 0.849,
+    "verdict_1_unparsed": 0,
+    "defect_recall": 0.7749,
+    "false_defect_rate_on_clean": 0.0907,
+    "defect_sentence_accuracy": 0.8653,
+    "error_recall": 0.9737,
+    "false_error_rate_on_supported": 0.0566
+  },
+  "G0_verifier_pass": false,
+  "G0_workload_pass": false,
+  "G0_pass": false
+}

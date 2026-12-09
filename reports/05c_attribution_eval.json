@@ -1,0 +1,40 @@
+{
+  "dev_and_calib": {
+    "wrong_with_known_cause": 126,
+    "defect": {
+      "ro_top1": 0.9722,
+      "ro_top3": 1.0,
+      "ro_responsible_recall": 1.0,
+      "ro_responsible_size": 2.4167,
+      "retrieval_top1": 0.6574,
+      "mask_flags_cause": 0.0,
+      "mask_flag_count": 0.0,
+      "n": 108
+    },
+    "answer holder": {
+      "ro_top1": 0.8333,
+      "ro_top3": 1.0,
+      "ro_responsible_recall": 1.0,
+      "ro_responsible_size": 3.5,
+      "retrieval_top1": 0.3889,
+      "mask_flags_cause": 0.0,
+      "mask_flag_count": 0.0,
+      "n": 18
+    },
+    "all": {
+      "ro_top1": 0.9524,
+      "ro_top3": 1.0,
+      "ro_responsible_recall": 1.0,
+      "ro_responsible_size": 2.5714,
+      "retrieval_top1": 0.619,
+      "mask_flags_cause": 0.0,
+      "mask_flag_count": 0.0,
+      "n": 126
+    }
+  },
+  "scope_sizes": {
+    "10": 316,
+    "20": 4
+  },
+  "responsible_cluster_size_mean": 3.472
+}

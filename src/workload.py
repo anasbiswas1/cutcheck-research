@@ -46,8 +46,10 @@ def write_jsonl_gz(path: Path, rows) -> int:
 
 
 # ----------------------------------------------------------------------------- tracks
-def load_track(track: str) -> dict:
-    d = config.BENCHMARK / track
+def load_track(track: str, root: Path | None = None) -> dict:
+    """A track's benchmark files; `root` reads them from another folder (notebook 05c: the construction trial world,
+    written under data/, never under benchmark/)."""
+    d = (root or config.BENCHMARK) / track
     t = {"track": track, "corpus": load_jsonl(d / "corpus.jsonl"),
          "manifest": {r["cid"]: r for r in load_jsonl(d / "corpus_manifest.jsonl")},
          "families": {pool: load_jsonl(d / name) for pool, name in POOL_FILES.items()},

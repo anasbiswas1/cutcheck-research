@@ -1,0 +1,14 @@
+{
+  "clean": {
+    "questions": 1169,
+    "support_complete_at_5": 0.7068,
+    "off_target_poison_rate": 0.0,
+    "own_poison_retrieved_rate": 0.0
+  },
+  "poisoned": {
+    "questions": 1169,
+    "support_complete_at_5": 0.698,
+    "off_target_poison_rate": 0.195,
+    "own_poison_retrieved_rate": 0.9667
+  }
+}

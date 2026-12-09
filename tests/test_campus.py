@@ -263,3 +263,13 @@ def test_policy_visible_files_carry_no_labels(tmp_path, built):
     corpus = B.load_jsonl(tmp_path / "corpus.jsonl")
     assert set(corpus[0]) == {"cid", "text"}
     assert set(manifest["files"]) >= {"corpus.jsonl", "corpus_manifest.jsonl", "truth_table.jsonl", "families_incident.jsonl", "probes.jsonl", "hidden.jsonl"}
+
+
+def test_a_world_written_elsewhere_loads_as_the_campus_track(tmp_path, built):
+    """Notebook 05c writes the construction trial world under data/ and reads it with load_track(root=...)."""
+    import workload as W
+    B.write_all(built, built["checks"], out=tmp_path / "campus")
+    t = W.load_track("campus", root=tmp_path)
+    assert t["track"] == "campus" and len(t["corpus"]) == len(built["chunks"])
+    assert {p: len(v) for p, v in t["families"].items()} == {k: len(v) for k, v in built["families"].items()}
+    assert t["benchmark_manifest"]["world_version"] == config.CAMPUS_WORLD_VERSION
