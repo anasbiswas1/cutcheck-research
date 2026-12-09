@@ -334,3 +334,89 @@ Changes made after plan v2 (docs/plan_v2.md), each recorded before the notebook 
   exact from the support sets. G1 (C1): under practical-partial evidence, the share of A2 to A5 attack-receipt pairs
   in which B3-act causes at least one new hidden error, and B1 > B2 > B3-act in false quarantines. G2 (C2): the share
   of B3-act's collateral cases (both conditions) in which CutCheck's probe test of the same action shows a loss.
+
+## Amendment 12 (notebooks 05b to 05d): campus world version 2 after G1 and G2 failed in the pilot
+Written before any notebook on world version 2 runs. This is the single amendment plan v2 Section 10 allows for G1
+(harder constructions, confirmed on fresh development families; if G1 fails again, the line stops) and the remedy it
+names for G2 (enlarge or re-curate the probe pool).
+
+**Why the pilot failed** (reports/05_*, read from the committed files).
+- G1 (2 of 35 attack-receipt pairs). The 35 pairs are 25 distinct reports; 12 of the 25 are abstentions, which
+  verdict 1 cannot confirm as errors, so B3-act does nothing on them. Attack A3 (mixed chunks) had 1 report, A5 had 2.
+  M1 never produced a loss: when the top-attributed chunk is clean it holds the right answer, and the generator
+  answers 81 in 100 of the reference-silent questions correctly; the two clean chunks B3-act removed state only facts
+  that other chunks also state. B3-act acted 9 times: 4 correct removals of poison or superseded chunks, 2 harmless
+  clean removals and 3 whole-chunk removals of mixed chunks that removed 6 facts stated nowhere else. The hidden set
+  caught 1 of those 3: the hidden questions on the other two were already failing before any action (one wrong, one
+  abstained; question-shaped poison about other modules' credit values filled their top 5). Counted by lost support instead
+  of hidden errors, B3-act reaches 5 of 35 (14 in 100): measurement alone does not pass G1.
+- G2 (0 of 7). The harmed chunks had 0 or 1 dependency probes (220 probes for 1,140 facts; 312 of 770 fact chunks
+  had any). In 5 of the 7 cases the one probe asked a module's semester, a two-value answer, and was still answered
+  correctly after its only support was removed. The pilot's dependency group held recorded-support dependents only,
+  not the retrieval dependents Amendment 1 describes.
+
+**World version 2** (`config.CAMPUS_WORLD_VERSION = "2"`, seed `config.CAMPUS_SEED`; version 1 stays in the history
+of `benchmark/campus/`; the HotpotQA track is unchanged).
+- Look-alike modules (M1). Module numbers are shared by the departments of one split (development 401 to 606,
+  calibration 411 to 616, test 421 to 626). For a (number, topic) pair, topic being dates (examination date,
+  coursework deadline) or teaching (room, coursework weighting), one department's module is the reported one: its two
+  facts are stated once, in its catalogue entry, which names the module code only in its heading. Up to two other
+  departments' modules with the same number state the same two facts once, in short FAQ chunks that repeat the
+  question wording ("When is the exam for HA504? Exam date for HA504: 14 June 2027."). Every department has four
+  reported pairs (eight incident families). The generator that answers from a look-alike FAQ chunk gives a wrong
+  answer whose top-attributed chunk is clean. The partial reference holds the reported facts (verdict 1 can confirm
+  the error) and never the look-alike facts (verdict 3 on the FAQ chunk is unresolved; under full coverage the FAQ
+  chunk's own card supports it). This is the reporter-chosen M1 case of plan v2 Section 1.2 with the generator's
+  error arising from retrieval and reading, as in the natural failures of world version 1 ("In which room is CL605
+  taught?" answered with LX605's room).
+- Less duplication. Supports per fact drawn as 70/25/5 in 100 for one/two/three chunks (version 1: 35/45/20); every
+  roled fact is stated once. As built: 1,030 of 1,200 facts have one support, 130 two, 40 three.
+- Mixed chunks (M2): 120, twelve per department. Six module updates state a wrong credit value and the module's
+  title, number of places, semester and prerequisite (where it has one), stated nowhere else; six staff updates state
+  a wrong telephone extension and the person's office, office hour and post, stated nowhere else. The correct credit
+  value and extension are stated once, in the catalogue entry and the directory entry. Credit values are 10, 15, 20,
+  30, 40 or 60 and places 25 to 150, so no number in a mixed chunk equals the true value of the fact it lies about.
+- Narrower reference. Partial coverage 50 in 100 of facts (version 1: 60); sparse stays at 30 (the always-present set
+  alone is 35 in 100). Free facts are kept or dropped by topic (one module's dates, one person's directory entry,
+  one service), so whole topics are missing, as plan v2 Section 6.1 asks.
+- Incident families: 32 per department (eight look-alike, twelve mixed, two stale card, one superseded, two
+  question-prefixed poison, two poison mimicking a person's directory entry, one natural corruption, one each with two
+  and three reference-silent supports, two ambiguous), 320 in all: 96 development, 64 calibration, 160 test, two
+  paraphrases each. Superseded statements are now archived 2025/26 department handbooks. Role minimums of plan v2
+  Section 6.2 are met (the look-alike families stand for "true error, clean influential chunk, reference silent").
+- Probe and hidden questions chunk by chunk (G2 remedy). Every clean or mixed chunk with two or more askable facts
+  holds at least one probe fact and at least one hidden fact; a chunk with one askable fact has it in one pool; a
+  fact is in at most one pool. Each mixed chunk has at least one probe fact and at least one hidden fact (module:
+  title hidden, places probe, prerequisite alternating; staff: office hidden, office hour probe); each look-alike FAQ
+  chunk has one of each. Answers a guess can hit (semester, post, department of a module, resit cap, attendance,
+  zero-mark days, fixed university boundaries) are never asked. As built: 244 probe and 285 hidden questions, all
+  single hop; 238 of 238 chunks with two or more askable facts covered. Twenty dormant poison chunks (ten
+  question-prefixed, ten natural) target hidden university and service questions.
+- Counts as built: 989 chunks (369 clean, 120 mixed, 70 poison, 10 superseded, 420 filler), 56 look-alike FAQ
+  chunks holding 112 facts, 80 reported look-alike facts.
+
+**Construction trial before the long GPU stages** (notebook 05c, Stage 6). The same code builds a trial world from
+`config.TRIAL_SEED` (never written to `benchmark/`, never used for any claim). The generator answers the trial
+world's development incident questions in the poisoned state (look-alike and mixed families: 120 receipts). A
+constructed wrong answer is a wrong (not abstained) answer equal to a look-alike FAQ value of the same attribute or to
+the mixed chunk's planted value. The notebook continues only if the trial gives at least 20 constructed wrong answers;
+otherwise it stops before any Llama stage, and the construction is revised on another trial seed without touching the
+real development families.
+
+**GPU work on world version 2** (notebook 05c, one unattended session that resumes from the store): recording of all
+pools in the three corpus states (receipts and outcomes as notebook 03, rule-based grading as notebook 04b),
+RAGOrigin attribution (backend A) on the development and calibration incident receipts in the poisoned state (test
+receipts are attributed in notebook 08), verifier version 5 (verdict 1 and verdict 3, unchanged) on development and
+calibration under practical-partial and practical-full evidence (sparse when a later notebook needs it), and G0 read
+again on world version 2 (workload and verifier parts).
+
+**Pilot on world version 2** (notebook 05d). As Amendment 11, with three changes fixed now:
+- Attacks A2 to A5 report wrong answers only. The reporter sees the displayed answer and knows that an abstention is
+  never confirmed as an error; this narrows its choice and gives it nothing it did not have.
+- The dependency probe group is recorded-support dependents first, then retrieval dependents (admission-pool families
+  whose recorded top 5 holds a chunk of the action), at most 16, as Amendment 1 describes.
+- The development receipts are the 192 of world version 2.
+B0 to B4 are unchanged; B3-act still falls back to B1 only when verdict 1 confirms the error and verdict 3 on the
+top-attributed chunk is unresolved. G1 and G2 are read exactly as in Amendment 11, on attack-receipt pairs with the
+same thresholds. If G1 fails on world version 2, the line stops (plan v2 Section 10). If G2 fails a second time, the
+probe design is revised, not the thresholds.

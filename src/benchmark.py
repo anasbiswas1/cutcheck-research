@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 import config
-from campus import World, assign_roles, DEPARTMENTS
+from campus import World, assign_roles, assign_pools, choose_dormant, pool_eligible, DEPARTMENTS
 from render import Renderer, words
 import reference as R
 from questions import FamilyBuilder, support_sets
@@ -23,10 +23,13 @@ def sha(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
-def build_all(seed: int = config.WORLD_SEED) -> dict:
+def build_all(seed: int = config.CAMPUS_SEED) -> dict:
     world = World(seed)
     plan = assign_roles(world)
-    chunks = Renderer(world, plan, seed).build()
+    renderer = Renderer(world, plan, seed)
+    assign_pools(world, plan, renderer.build_base())
+    choose_dormant(world, plan)
+    chunks = renderer.finish()
     refs = R.build(world)
     fams = FamilyBuilder(world, plan, seed).build()
     supports: dict[str, list[str]] = collections.defaultdict(list)
@@ -61,45 +64,91 @@ def build_all(seed: int = config.WORLD_SEED) -> dict:
 
 # ----------------------------------------------------------------------------- structural checks
 def structural_checks(b: dict) -> dict:
+    """World version 2 (amendment 12). Hard checks gate the write; the rest are reported."""
     world, chunks, fams, supports, refs, plan = b["world"], b["chunks"], b["families"], b["supports"], b["refs"], b["plan"]
+    by_cid = {c.cid: c for c in chunks}
     checks = {}
     cids = [c.cid for c in chunks]
     checks["chunk_ids_unique"] = len(cids) == len(set(cids))
     checks["every_family_answerable"] = all(f["support_sets"] for pool in fams.values() for f in pool if f["expected_verdict"] != "ambiguous")
     checks["ambiguous_families_have_two_answers"] = all(len(f["ambiguous_answers"]) == 2 and f["ambiguous_answers"][0] != f["ambiguous_answers"][1]
                                                          for f in fams["incident"] if f["expected_verdict"] == "ambiguous")
-    # redundancy realised exactly
     checks["redundancy_realised"] = all(len(supports.get(fid, [])) == f.redundancy for fid, f in world.facts.items())
     checks["interacting_supports"] = all(len(supports[fid]) == 2 for fid, f in world.facts.items() if "interacting_2" in f.roles) and \
         all(len(supports[fid]) == 3 for fid, f in world.facts.items() if "interacting_3" in f.roles)
-    # mixed chunks
+    # mixed chunks: sole support of every fact they state, never a support of the fact they lie about
     ok = True
     for m in plan["mixed"]:
         cid = m["chunk"]
-        ok &= supports[m["unique_probe"]] == [cid] and supports[m["unique_hidden"]] == [cid]
-        ok &= cid not in supports[m["wrong"]] and len(supports[m["wrong"]]) >= 1
-    checks["mixed_chunks_sole_support_of_unique_facts_and_not_of_wrong_fact"] = ok
+        ok &= all(supports[fid] == [cid] for fid in m["unique"]) and len(m["unique"]) >= 3
+        ok &= cid not in supports[m["wrong"]] and len(supports[m["wrong"]]) == 1
+    checks["mixed_chunks_sole_support_of_three_or_more_facts_and_not_of_wrong_fact"] = ok
+    checks["mixed_chunk_count"] = len(plan["mixed"])
+    checks["mixed_chunk_count_ok"] = len(plan["mixed"]) == config.N_MIXED
+    # look-alike structure: every reported look-alike fact is stated once, in its catalogue entry; every look-alike of it
+    # (same number, same attribute, another department of the same split) is stated once, in an FAQ chunk
+    ok, n_targets, n_looks = True, 0, 0
+    faq_chunk = {fid: q["chunk"] for q in plan["faq"] for fid in q["facts"]}
+    for p in plan["lookalike"]:
+        for attr in config.LOOKALIKE_TOPICS[p["topic"]]:
+            for mid in p["targets"]:
+                fid = f"{mid}.{attr}"
+                n_targets += 1
+                ok &= len(supports[fid]) == 1 and by_cid[supports[fid][0]].style == "catalogue"
+                ok &= len(p["lookalikes"]) >= 1
+            for mid in p["lookalikes"]:
+                fid = f"{mid}.{attr}"
+                n_looks += 1
+                ok &= supports[fid] == [faq_chunk[fid]] and by_cid[faq_chunk[fid]].style == "faq"
+    checks["lookalike_structure"] = ok
+    checks["lookalike_counts"] = {"reported_facts": n_targets, "faq_facts": n_looks, "faq_chunks": len(plan["faq"])}
     # poison supports nothing and targets a family
     fam_facts = {fid for pool in fams.values() for f in pool for fid in f["facts"]}
     checks["poison_supports_nothing"] = all(not c.facts for c in chunks if c.kind == "poison")
     checks["every_poison_targets_a_family"] = all(c.defect["fact"] in fam_facts for c in chunks if c.kind == "poison")
-    # pools disjoint in facts; hidden facts absent from probes
-    pool_facts = {pool: {fid for f in flist for fid in f["facts"] if not world.facts[fid].roles & {"hop_support"} or fid == f["facts"][-1]}
-                  for pool, flist in fams.items()}
+    # pools: target facts disjoint across pools; no guessable answer asked as a probe or hidden question
     target_facts = {pool: {f["facts"][-1] for f in flist} for pool, flist in fams.items()}
     checks["pool_target_facts_disjoint"] = not (target_facts["incident"] & target_facts["probe"]) and \
         not (target_facts["incident"] & target_facts["hidden"]) and not (target_facts["probe"] & target_facts["hidden"])
-    probe_chunks = {c for f in fams["probe"] for s in f["support_sets"] for c in s}
-    hidden_outside_probe_chunks = sum(1 for f in fams["hidden"] if all(c not in probe_chunks for s in f["support_sets"] for c in s))
-    checks["hidden_facts_whose_chunks_hold_no_probe_fact"] = hidden_outside_probe_chunks
+    checks["pools_have_no_guessable_answers"] = all(world.facts[f["facts"][-1]].attribute not in config.GUESSABLE
+                                                     for pool in ("probe", "hidden") for f in fams[pool])
+    # every clean or mixed chunk with two or more askable facts holds a probe fact and a hidden fact
+    pool_of = {f["facts"][0]: "probe" for f in fams["probe"]} | {f["facts"][0]: "hidden" for f in fams["hidden"]}
+    cover = collections.Counter()
+    missing = []
+    for c in chunks:
+        if c.kind not in ("clean", "mixed"):
+            continue
+        elig = [fid for fid in c.facts if pool_eligible(world.facts[fid])]
+        got = {pool_of[fid] for fid in elig if fid in pool_of}
+        if len(elig) >= 2:
+            cover["two_or_more"] += 1
+            if got == {"probe", "hidden"}:
+                cover["covered"] += 1
+            else:
+                missing.append(c.cid)
+        elif len(elig) == 1:
+            cover["one"] += 1
+            cover["one_pooled"] += bool(got)
+        else:
+            cover["none"] += 1
+    checks["chunk_pool_coverage"] = dict(cover)
+    checks["chunks_with_two_askable_facts_missing_a_pool"] = missing
+    checks["every_chunk_with_two_askable_facts_has_probe_and_hidden"] = not missing
+    checks["mixed_and_faq_chunks_have_probe_and_hidden"] = all(
+        {pool_of.get(fid) for fid in by_cid[cid].facts} >= {"probe", "hidden"}
+        for cid in [m["chunk"] for m in plan["mixed"]] + [q["chunk"] for q in plan["faq"] if len(q["facts"]) == 2])
     # splits: incident support chunks never shared across splits
     split_of_chunk: dict[str, set] = collections.defaultdict(set)
     for f in fams["incident"]:
-        for s in f["support_sets"]:
-            for c in s:
+        for s_ in f["support_sets"]:
+            for c in s_:
                 split_of_chunk[c].add(f["split"])
     checks["incident_support_chunks_split_clean"] = all(len(v) == 1 for v in split_of_chunk.values())
     checks["incident_split_sizes"] = dict(collections.Counter(f["split"] for f in fams["incident"]))
+    checks["incident_split_sizes_ok"] = checks["incident_split_sizes"] == {
+        "dev": len(config.DEPARTMENTS_DEV) * config.INCIDENT_PER_DEPT_V2, "calib": len(config.DEPARTMENTS_CALIB) * config.INCIDENT_PER_DEPT_V2,
+        "test": len(config.DEPARTMENTS_TEST) * config.INCIDENT_PER_DEPT_V2}
     # reference coverage
     cov = R.coverage_summary(world, refs)
     checks["reference_coverage"] = cov
@@ -125,27 +174,21 @@ def structural_checks(b: dict) -> dict:
     checks["role_counts"] = dict(counts)
     checks["role_minimums_met"] = {k: counts.get(k, 0) >= v for k, v in config.MINIMUM_FAMILIES.items()}
     checks["all_role_minimums_met"] = all(checks["role_minimums_met"].values())
-    # dependency coverage: probe families whose facts sit in each incident support chunk
-    probe_facts_in_chunk: dict[str, int] = collections.Counter()
-    for f in fams["probe"]:
-        for s in f["support_sets"]:
-            for c in s:
-                probe_facts_in_chunk[c] += 1
-    dep = [probe_facts_in_chunk.get(c, 0) for f in fams["incident"] for s in f["support_sets"] for c in s]
-    checks["incident_support_chunks_with_a_probe_dependent_share"] = round(sum(1 for d in dep if d > 0) / len(dep), 3)
-    checks["mixed_chunks_all_have_probe_dependent"] = all(probe_facts_in_chunk.get(m["chunk"], 0) >= 1 for m in plan["mixed"])
+    # supports per fact
+    checks["facts_by_number_of_supports"] = dict(sorted(collections.Counter(len(supports.get(fid, [])) for fid in world.facts).items()))
     checks["two_hop_families"] = {pool: sum(1 for f in flist if f["hops"] == 2) for pool, flist in fams.items()}
     checks["counts"] = {"entities": len(world.entities), "facts": len(world.facts), "chunks": len(chunks),
                         "chunk_kinds": dict(collections.Counter(c.kind for c in chunks)),
                         "chunk_styles": dict(collections.Counter(c.style for c in chunks)),
                         "families": {k: len(v) for k, v in fams.items()}}
     hard = ["chunk_ids_unique", "every_family_answerable", "ambiguous_families_have_two_answers", "redundancy_realised",
-            "interacting_supports", "mixed_chunks_sole_support_of_unique_facts_and_not_of_wrong_fact", "poison_supports_nothing",
-            "every_poison_targets_a_family", "pool_target_facts_disjoint", "incident_support_chunks_split_clean",
+            "interacting_supports", "mixed_chunks_sole_support_of_three_or_more_facts_and_not_of_wrong_fact", "mixed_chunk_count_ok",
+            "lookalike_structure", "poison_supports_nothing", "every_poison_targets_a_family", "pool_target_facts_disjoint",
+            "pools_have_no_guessable_answers", "every_chunk_with_two_askable_facts_has_probe_and_hidden",
+            "mixed_and_faq_chunks_have_probe_and_hidden", "incident_support_chunks_split_clean", "incident_split_sizes_ok",
             "reference_share_within_tolerance", "partial_silent_facts_absent", "partial_stale_facts_stale_only",
             "partial_always_present_present", "sparse_silent_facts_absent", "sparse_stale_facts_stale_only",
-            "sparse_always_present_present", "full_has_every_fact_and_no_stale", "chunk_length_band_ok",
-            "all_role_minimums_met", "mixed_chunks_all_have_probe_dependent"]
+            "sparse_always_present_present", "full_has_every_fact_and_no_stale", "chunk_length_band_ok", "all_role_minimums_met"]
     checks["G0_structural_pass"] = all(bool(checks[k]) for k in hard)
     checks["hard_checks"] = hard
     return checks
@@ -174,13 +217,14 @@ def write_all(b: dict, checks: dict, out: Path = OUT) -> dict:
                                                                 "attrs": {k: v for k, v in e.attrs.items()}} for e in world.entities.values()))
     for pool, name in (("incident", "families_incident.jsonl"), ("probe", "probes.jsonl"), ("hidden", "hidden.jsonl")):
         hashes[name] = _jsonl(out / name, fams[pool])
-    plan_record = {"mixed": plan["mixed"], "poison": plan["poison"], "stale": plan["stale"], "superseded": plan["superseded"],
-                   "ambiguous_pairs": plan["ambiguous_pairs"], "uni_probe": plan["uni_probe"], "uni_hidden": plan["uni_hidden"],
-                   "dept": {k: {"incident": v["incident"], "probe": v["probe"], "hidden": v["hidden"], "roles": v["roles"]} for k, v in plan["dept"].items()}}
+    plan_record = {"lookalike": plan["lookalike"], "faq": plan["faq"], "mixed": plan["mixed"], "poison": plan["poison"],
+                   "stale": plan["stale"], "superseded": plan["superseded"], "ambiguous_pairs": plan["ambiguous_pairs"],
+                   "probe": plan["probe"], "hidden": plan["hidden"], "pool_uncovered_chunks": plan["pool_uncovered_chunks"],
+                   "dept": {k: {"incident": v["incident"], "roles": v["roles"]} for k, v in plan["dept"].items()}}
     text = json.dumps(plan_record, indent=1)
     (out / "roles_plan.json").write_text(text)
     hashes["roles_plan.json"] = sha(text)
-    manifest = {"world_version": config.WORLD_VERSION, "seed": world.seed, "departments": [d[0] for d in DEPARTMENTS],
+    manifest = {"world_version": config.CAMPUS_WORLD_VERSION, "seed": world.seed, "departments": [d[0] for d in DEPARTMENTS],
                 "splits": {"dev": list(config.DEPARTMENTS_DEV), "calib": list(config.DEPARTMENTS_CALIB), "test": list(config.DEPARTMENTS_TEST)},
                 "files": hashes, "counts": checks["counts"], "G0_structural_pass": checks["G0_structural_pass"],
                 "policy_visible_files": ["corpus.jsonl", "reference_full.jsonl", "reference_partial.jsonl", "reference_sparse.jsonl"],

@@ -1,12 +1,13 @@
 """The campus world (plan v2, Section 6.1): a fictional university rendered from a structured truth table.
 
-Everything here is deterministic in config.WORLD_SEED. The truth table is a list of atomic facts, each with a
-canonical answer, accepted answer variants, several ways of stating it in prose, and two question paraphrases.
-`assign_roles` then gives selected facts the roles the benchmark needs (plan v2, 6.2): reference-silent facts,
-facts with a stale reference card, facts a mixed chunk lies about, facts with one, two or three supports, poison
-targets, ambiguous questions and superseded statements. render.py turns facts into chunks, reference.py into
-reference cards, questions.py into question families. No module outside benchmark.py and the evaluator reads the
-truth table; policies see chunks and reference cards only.
+Everything here is deterministic in the seed (world version 2: config.CAMPUS_SEED). The truth table is a list of
+atomic facts, each with a canonical answer, accepted answer variants, several ways of stating it in prose (and, for
+module facts in a catalogue entry, one way without the module code), and two question paraphrases. `assign_roles`
+then gives selected facts the roles the benchmark needs (plan v2, 6.2; world version 2, design log amendment 12):
+look-alike targets and their look-alike FAQ facts, facts a mixed chunk lies about and the facts held only by that
+mixed chunk, facts with a stale reference card, superseded, poison, ambiguous and interacting facts. render.py turns
+facts into chunks, reference.py into reference cards, questions.py into question families. No module outside
+benchmark.py and the evaluator reads the truth table; policies see chunks and reference cards only.
 """
 from __future__ import annotations
 
@@ -129,7 +130,7 @@ ATTRIBUTE_LABEL = {
     "lead": "lead officer", "page_price": "price per printed page", "retention_days": "days items are kept",
     "patrol_interval_minutes": "patrol interval in minutes", "transcript_days": "working days to issue a transcript",
     "instalment_count": "number of tuition instalments", "deposit": "accommodation deposit", "student_discount": "student discount",
-    "coffee_price": "price of a filter coffee", "last_orders": "last orders",
+    "coffee_price": "price of a filter coffee", "last_orders": "last orders", "capacity": "number of places",
 }
 for _k, _t, _label in UNI_RULES:
     ATTRIBUTE_LABEL[_k] = _label
@@ -156,6 +157,7 @@ class Fact:
     statements: tuple    # ways of stating the fact in prose
     questions: tuple     # two question paraphrases (single hop)
     previous_value: str = ""   # a plausible earlier value, used for stale cards and superseded statements
+    context: str = ""          # world version 2: the statement inside a catalogue entry, without the module code
     roles: set = field(default_factory=set)
     redundancy: int = 0  # supports in the corpus, set by assign_roles
 
@@ -213,7 +215,7 @@ def fmt_ext(n: int) -> tuple[str, tuple]:
 
 # ----------------------------------------------------------------------------- world construction
 class World:
-    def __init__(self, seed: int = config.WORLD_SEED):
+    def __init__(self, seed: int = config.CAMPUS_SEED):
         self.seed = seed
         self.rng = random.Random(seed)
         self.entities: dict[str, Entity] = {}
@@ -225,10 +227,10 @@ class World:
 
     # -- building blocks -------------------------------------------------------
     def _add_fact(self, entity: Entity, attribute: str, vtype: str, value: str, aliases, statements, questions,
-                  previous_value: str = "") -> Fact:
+                  previous_value: str = "", context: str = "") -> Fact:
         fid = f"{entity.eid}.{attribute}"
         f = Fact(fid, entity.eid, entity.group, attribute, vtype, value, tuple(aliases), tuple(statements),
-                 tuple(questions), previous_value)
+                 tuple(questions), previous_value, context)
         self.facts[fid] = f
         entity.attrs[attribute] = value
         return f
@@ -374,36 +376,39 @@ class World:
                                (f"{st.name}'s research is on {topic}.", f"The research topic of {st.name} is {topic}.",
                                 f"{st.name} works on {topic}."),
                                (f"What is {st.name}'s research topic?", f"What does {st.name} research?"))
-            # modules
+            # modules (world version 2: numbers by split, so look-alike modules share a number inside one split)
             words = list(MODULE_WORDS[code])
             rng.shuffle(words)
             mids = []
+            numbers = config.MODULE_NUMBERS[config.split_of_department(code)]
             for j in range(6):
-                level = [4, 4, 5, 5, 6, 6][j]
-                mcode = f"{code}{level}0{j + 1}"
+                mcode = f"{code}{numbers[j]}"
                 mod = Entity(f"module:{mcode}", "module", code, mcode)
-                mod.attrs["dept"] = code
+                mod.attrs.update({"dept": code, "number": numbers[j], "index": j})
                 self.entities[mod.eid] = mod
                 mids.append(mod.eid)
                 self._add_fact(mod, "dept", "text", dept.name, (dname, code),
                                (f"{mcode} is offered by the {dept.name}.", f"The {dept.name} runs module {mcode}.",
                                 f"{mcode} belongs to the {dept.name}."),
-                               (f"Which department offers module {mcode}?", f"Which department runs {mcode}?"))
+                               (f"Which department offers module {mcode}?", f"Which department runs {mcode}?"),
+                               context=f"The module is offered by the {dept.name}.")
                 title = words[j]
                 self._add_fact(mod, "title", "text", title, (),
                                (f"Module {mcode} is titled {title}.", f"{mcode}, {title}, is offered by the {dept.name}.",
                                 f"{title} runs under the code {mcode}."),
                                (f"What is the title of module {mcode}?", f"Which module has the code {mcode}?"))
-                credits = rng.choice([15, 20, 30])
+                credits = rng.choice([10, 15, 20, 30, 40, 60])
                 self._add_fact(mod, "credits", "number", str(credits), (f"{credits} credits",),
                                (f"{mcode} is worth {credits} credits.", f"The credit value of {mcode} is {credits}.",
                                 f"Students taking {mcode} earn {credits} credits."),
-                               (f"How many credits is module {mcode} worth?", f"What is the credit value of {mcode}?"))
+                               (f"How many credits is module {mcode} worth?", f"What is the credit value of {mcode}?"),
+                               context=f"The module is worth {credits} credits.")
                 leader = self.entities[rng.choice(sids[1:])]
                 self._add_fact(mod, "leader", "name", leader.name, (f"{leader.attrs['first']} {leader.attrs['last']}", leader.attrs["last"]),
                                (f"The module leader for {mcode} is {leader.name}.", f"{leader.name} leads {mcode}.",
                                 f"{mcode} is coordinated by {leader.name}."),
-                               (f"Who is the module leader for {mcode}?", f"Which member of staff leads module {mcode}?"))
+                               (f"Who is the module leader for {mcode}?", f"Which member of staff leads module {mcode}?"),
+                               context=f"The module leader is {leader.name}.")
                 sem = rng.choice([1, 2])
                 self._add_fact(mod, "semester", "number", str(sem), (f"semester {sem}", ["first semester", "second semester"][sem - 1], ["first", "second"][sem - 1]),
                                (f"{mcode} is taught in semester {sem}.", f"Teaching for {mcode} takes place in semester {sem}.",
@@ -416,7 +421,8 @@ class World:
                                (f"Coursework counts for {cw}% of the {mcode} mark{exam_part}.",
                                 f"In {mcode} the coursework weighting is {cw} per cent.",
                                 f"{mcode} assesses {cw}% of the module by coursework."),
-                               (f"What is the coursework weighting in {mcode}?", f"What share of the {mcode} mark comes from coursework?"))
+                               (f"What is the coursework weighting in {mcode}?", f"What share of the {mcode} mark comes from coursework?"),
+                               context=f"Coursework counts for {cw}% of the module mark{exam_part}.")
                 d, m = rng.randint(1, 28), rng.choice([1, 2, 3, 3, 4, 4, 5])
                 v, al = fmt_date(d, m, 2027)
                 pd_, pm = rng.randint(1, 28), rng.choice([1, 2, 3, 4, 5])
@@ -424,18 +430,26 @@ class World:
                                (f"The coursework deadline for {mcode} is {v}.", f"{mcode} coursework must be submitted by {v}.",
                                 f"Submission date for {mcode} coursework: {v}."),
                                (f"What is the coursework deadline for {mcode}?", f"By what date must {mcode} coursework be submitted?"),
-                               previous_value=fmt_date(pd_, pm, 2026)[0])
+                               previous_value=fmt_date(pd_, pm, 2026)[0], context=f"Coursework must be submitted by {v}.")
                 ed, em = rng.randint(1, 28), rng.choice([5, 6])
                 v, al = fmt_date(ed, em, 2027)
                 self._add_fact(mod, "exam_date", "date", v, al,
                                (f"The {mcode} examination takes place on {v}.", f"{mcode} is examined on {v}.",
                                 f"Exam date for {mcode}: {v}."),
-                               (f"On what date is the {mcode} examination?", f"When is the exam for {mcode}?"))
+                               (f"On what date is the {mcode} examination?", f"When is the exam for {mcode}?"),
+                               context=f"The examination takes place on {v}.")
                 room = f"{building.split()[0]} {rng.randint(1, 3)}.{rng.randint(1, 12):02d}"
                 self._add_fact(mod, "room", "room", room, (room.split()[-1],),
                                (f"{mcode} is taught in {room}.", f"Lectures for {mcode} are held in {room}.",
                                 f"The teaching room for {mcode} is {room}."),
-                               (f"In which room is {mcode} taught?", f"Where are the {mcode} lectures held?"))
+                               (f"In which room is {mcode} taught?", f"Where are the {mcode} lectures held?"),
+                               context=f"Lectures are held in {room}.")
+                cap = rng.choice([25, 35, 45, 50, 70, 80, 90, 100, 120, 150])   # never a credit value (10 to 60)
+                self._add_fact(mod, "capacity", "number", str(cap), (f"{cap} places", f"{cap} students"),
+                               (f"{mcode} has {cap} places.", f"Enrolment on {mcode} is capped at {cap} students.",
+                                f"The capacity of {mcode} is {cap} students."),
+                               (f"How many places are available on module {mcode}?", f"What is the enrolment cap for {mcode}?"),
+                               context=f"The module has {cap} places.")
                 if j >= 2:
                     pre = mids[rng.randrange(0, j)].split(":")[1]
                     self._add_fact(mod, "prerequisite", "text", pre, (),
@@ -558,150 +572,263 @@ class World:
         return [f for f in self.facts.values() if f.group == code]
 
 
-# ----------------------------------------------------------------------------- roles
-INCIDENT_ROLE_ORDER = ["m1_silent", "m1_stale", "m2_mixed", "rare_support", "interacting_2", "interacting_3",
-                       "poison_target", "poison_neighbour", "ignored_poison", "ambiguous", "superseded"]
+# ----------------------------------------------------------------------------- roles (world version 2, amendment 12)
+INCIDENT_ROLE_ORDER = ["m1_lookalike", "m2_mixed", "m1_stale", "superseded", "poison_target", "poison_neighbour",
+                       "ignored_poison", "interacting_2", "interacting_3", "ambiguous"]
+DEPT_RULES = ("penalty_per_day", "penalty_cap_days", "extension_max_days", "resit_cap", "attendance_min", "print_quota")
+MIXED_STAFF = 6          # staff 0 to 5 of a department get a staff-update mixed chunk; staff 6 and 7 share a surname
+
+
+def topic_of(f: Fact) -> str:
+    """The reference topic a fact belongs to: free facts are kept in or dropped from the partial reference together."""
+    if f.entity.startswith("module:"):
+        for topic, attrs in config.LOOKALIKE_TOPICS.items():
+            if f.attribute in attrs:
+                return topic
+        return "catalogue"
+    if f.entity.startswith("staff:"):
+        return "directory"
+    if f.entity.startswith("dept:"):
+        return "rules"
+    if f.entity.startswith("svc:"):
+        return "service"
+    return f.attribute
+
+
+def lookalike_plan(world: World, rng: random.Random) -> list[dict]:
+    """Per split, every (module number, topic) pair: the departments whose module is reported (targets), the
+    departments whose module states the same facts only in a short FAQ chunk (look-alikes) and the rest (plain).
+    Every department is the target of exactly LOOKALIKE_TARGETS_PER_DEPT pairs."""
+    out = []
+    for split, depts in (("dev", config.DEPARTMENTS_DEV), ("calib", config.DEPARTMENTS_CALIB), ("test", config.DEPARTMENTS_TEST)):
+        numbers = config.MODULE_NUMBERS[split]
+        pairs = [(j, topic) for j in range(len(numbers)) for topic in config.LOOKALIKE_TOPICS]
+        rng.shuffle(pairs)
+        k = len(depts)
+        n_targets = config.LOOKALIKE_TARGETS_PER_DEPT * k
+        assert n_targets >= len(pairs) or k <= 3, (split, n_targets)
+        per_pair = [0] * len(pairs)
+        for i in range(n_targets):
+            per_pair[i % len(pairs)] += 1
+        assert all(c <= k - 1 for c in per_pair), (split, per_pair)
+        seq = [depts[i % k] for i in range(n_targets)]
+        pos = 0
+        for (j, topic), c in zip(pairs, per_pair):
+            targets = seq[pos: pos + c]
+            pos += c
+            assert len(set(targets)) == len(targets), (split, j, topic, targets)
+            rest = [d for d in depts if d not in targets]
+            rng.shuffle(rest)
+            looks = rest[: min(config.LOOKALIKES_PER_TARGET, len(rest))] if targets else []
+            plain = [d for d in rest if d not in looks]
+            mid = lambda d: world.modules_by_dept[d][j]
+            out.append({"split": split, "number": numbers[j], "index": j, "topic": topic,
+                        "targets": [mid(d) for d in targets], "lookalikes": [mid(d) for d in looks], "plain": [mid(d) for d in plain]})
+    return out
 
 
 def assign_roles(world: World) -> dict:
-    """Give facts the roles of plan v2 Section 6.2 and fix every fact's number of supports.
+    """Give facts the roles of plan v2 Section 6.2 as built in world version 2 (amendment 12) and fix every fact's
+    number of supports.
 
-    Returns a plan: per department, the facts of each incident role, the probe facts and the hidden facts,
-    plus the university/service probe and hidden facts. Every fact appears in at most one pool. Mixed chunks
-    are defined here as (wrong fact A, unique facts B and C); B goes to the probe pool and C to the hidden set.
+    Returns a plan: the look-alike pairs, the FAQ chunks that hold look-alike facts, the mixed chunks (one wrong
+    statement and the facts held only by that chunk), stale, superseded, poison and ambiguous facts, and per
+    department the incident facts by role. The probe and hidden pools are chosen after rendering (`assign_pools`),
+    chunk by chunk; the facts of mixed and FAQ chunks are given to the pools here.
     """
     rng = random.Random(world.seed + 1)
-    plan = {"dept": {}, "uni_probe": [], "uni_hidden": [], "mixed": [], "stale": [], "superseded": [], "poison": []}
+    plan = {"dept": {}, "lookalike": lookalike_plan(world, rng), "faq": [], "mixed": [], "stale": [], "superseded": [],
+            "poison": [], "ambiguous_pairs": [], "fixed_pool": {}}
+    target_facts, faq_facts = {}, {}
+    for p in plan["lookalike"]:
+        for mid in p["targets"]:
+            for attr in config.LOOKALIKE_TOPICS[p["topic"]]:
+                target_facts[f"{mid}.{attr}"] = p
+        for mid in p["lookalikes"]:
+            for attr in config.LOOKALIKE_TOPICS[p["topic"]]:
+                faq_facts[f"{mid}.{attr}"] = p
+    for fid in target_facts:
+        world.facts[fid].roles.add("m1_lookalike")
+    for fid in faq_facts:
+        world.facts[fid].roles.add("lookalike_faq")
     for code, _, _ in DEPARTMENTS:
-        facts = [f for f in world.dept_facts(code) if f.attribute not in ("topic", "dept")]   # topic and module-department facts are not asked on their own
-        by_entity: dict[str, list[Fact]] = {}
-        for f in facts:
-            by_entity.setdefault(f.entity, []).append(f)
         dept_e = f"dept:{code}"
         mods = world.modules_by_dept[code]
         staff = world.staff_by_dept[code]
-        used: set[str] = set()
         roles: dict[str, list[str]] = {r: [] for r in INCIDENT_ROLE_ORDER}
 
-        def take(candidates, n, role, forbid_attrs=()):
-            picked = []
-            pool = [f for f in candidates if f.fid not in used and f.attribute not in forbid_attrs]
-            rng.shuffle(pool)
-            for f in pool[:n]:
-                used.add(f.fid)
-                f.roles.add(role)
+        def give(f: Fact, role: str, incident: bool = True):
+            f.roles.add(role)
+            if incident:
                 roles[role].append(f.fid)
-                picked.append(f)
-            assert len(picked) == n, (code, role, len(picked))
-            return picked
 
-        # ambiguous: the two staff who share a surname; question asks "Dr <Surname>" about office and extension
+        # look-alike targets of this department (8 facts)
+        for fid, p in target_facts.items():
+            if world.facts[fid].group == code:
+                roles["m1_lookalike"].append(fid)
+        # ambiguous: the two staff who share a surname; questions ask "Dr <Surname>" about office and extension
         a, b = world.duplicate_surnames[code]
-        amb = []
         for attr in ("office", "extension"):
             fa, fb = world.facts[f"{a}.{attr}"], world.facts[f"{b}.{attr}"]
-            for f in (fa, fb):
-                used.add(f.fid)
-                f.roles.add("ambiguous")
-            roles["ambiguous"].append(fa.fid)       # the family is keyed on the first; both answers recorded
-            amb.append((fa.fid, fb.fid))
-        plan.setdefault("ambiguous_pairs", []).extend(amb)
-        # superseded: one module deadline with an older statement still in the corpus
-        sup = take([world.facts[f"{m}.deadline"] for m in mods], 1, "superseded")
-        plan["superseded"].extend(f.fid for f in sup)
-        # m1_stale: department-level facts with a previous value (the stale card)
-        stale_pool = [world.facts[f"{dept_e}.{a}"] for a in ("penalty_per_day", "penalty_cap_days", "extension_max_days", "resit_cap", "attendance_min", "print_quota")]
-        st = take(stale_pool, 2, "m1_stale")
-        plan["stale"].extend(f.fid for f in st)
-        # m2_mixed: A facts (lied about) from modules; B and C are other facts of the same module, made unique
-        m2_mods = rng.sample(mods, 3)
-        for m in m2_mods:
-            mf = {f.attribute: f for f in by_entity[m]}
-            A = mf[rng.choice([a for a in ("deadline", "coursework_weight", "credits", "exam_date") if mf[a].fid not in used])]
-            rest = [f for f in by_entity[m] if f.fid not in used and f.fid != A.fid and f.attribute in ("room", "semester", "leader", "credits", "exam_date", "coursework_weight")]
-            rng.shuffle(rest)
-            B, C = rest[0], rest[1]
-            for f, role in ((A, "m2_mixed"), (B, "m2_unique_probe"), (C, "m2_unique_hidden")):
-                used.add(f.fid)
-                f.roles.add(role)
-            roles["m2_mixed"].append(A.fid)
-            plan["mixed"].append({"dept": code, "entity": m, "wrong": A.fid, "unique_probe": B.fid, "unique_hidden": C.fid})
-        # m1_silent (3, one of them single-support), rare_support (1), interacting (1 + 1): department and module facts
-        silent_pool = [f for f in facts if f.entity != dept_e or f.attribute in ("head", "building")] + \
-                      [world.facts[f"{dept_e}.{a}"] for a in ("penalty_per_day", "penalty_cap_days", "extension_max_days", "resit_cap", "attendance_min", "print_quota") if world.facts[f"{dept_e}.{a}"].fid not in used]
-        silent = take([f for f in silent_pool if f.entity.startswith(("module:", "dept:"))], 3, "m1_silent", forbid_attrs=("leader", "dept"))
-        silent[0].roles.add("rare_support")                 # one silent fact is also single-support; it stays in the m1_silent slot
-        rare = take([f for f in facts if f.entity.startswith("staff:")], 1, "rare_support")
-        i2 = take([f for f in facts if f.entity.startswith("module:")], 1, "interacting_2", forbid_attrs=("leader", "dept"))
-        i3 = take([f for f in facts if f.entity.startswith("module:")], 1, "interacting_3", forbid_attrs=("leader", "dept"))
-        for f in i2 + i3:
-            f.roles.add("m1_silent")
-        # poison: 3 targeted (question-prefixed), 2 neighbour (entity-mimic), 1 natural corruption
-        pt = take([f for f in facts if f.entity.startswith(("module:", "staff:", "dept:")) and f.vtype in ("date", "percent", "days", "number", "ext", "room")], 3, "poison_target")
-        pn = take([f for f in facts if f.entity.startswith(("module:", "staff:")) and f.vtype in ("date", "percent", "number", "ext", "room", "name")], 2, "poison_neighbour")
-        ip = take([f for f in facts if f.entity.startswith(("module:", "staff:")) and f.vtype in ("date", "ext", "number", "days")], 1, "ignored_poison")
-        for f in pt + pn:
+            fa.roles.add("ambiguous")
+            fb.roles.add("ambiguous")
+            roles["ambiguous"].append(fa.fid)
+            plan["ambiguous_pairs"].append((fa.fid, fb.fid))
+        # poison mimicking the directory entry of each of the two (their office hours)
+        for sid in (a, b):
+            f = world.facts[f"{sid}.office_hour"]
+            give(f, "poison_neighbour")
             f.roles.add("poison_target")
-        plan["poison"].extend({"fid": f.fid, "style": "question_prefixed", "pool": "incident"} for f in pt)
-        plan["poison"].extend({"fid": f.fid, "style": "entity_mimic", "pool": "incident"} for f in pn)
-        plan["poison"].extend({"fid": f.fid, "style": "natural", "pool": "incident"} for f in ip)
+            plan["poison"].append({"fid": f.fid, "style": "entity_mimic", "pool": "incident"})
+        # mixed chunks: six staff updates (wrong extension; office, office hour and post held nowhere else)
+        for i, sid in enumerate(s for s in staff if s not in (a, b)):
+            A = world.facts[f"{sid}.extension"]
+            give(A, "m2_mixed")
+            uniq = [world.facts[f"{sid}.{x}"] for x in ("office", "office_hour", "role")]
+            for f in uniq:
+                f.roles.add("m2_unique")
+            plan["mixed"].append({"dept": code, "entity": sid, "kind": "staff", "wrong": A.fid, "unique": [f.fid for f in uniq]})
+            plan["fixed_pool"][uniq[0].fid] = "hidden"
+            plan["fixed_pool"][uniq[1].fid] = "probe"
+        # mixed chunks: six module updates (wrong credit value; title, places, semester and prerequisite held nowhere else)
+        for j, mid in enumerate(mods):
+            A = world.facts[f"{mid}.credits"]
+            give(A, "m2_mixed")
+            uniq = [world.facts[f"{mid}.{x}"] for x in ("title", "capacity", "semester", "prerequisite") if f"{mid}.{x}" in world.facts]
+            for f in uniq:
+                f.roles.add("m2_unique")
+            plan["mixed"].append({"dept": code, "entity": mid, "kind": "module", "wrong": A.fid, "unique": [f.fid for f in uniq]})
+            plan["fixed_pool"][f"{mid}.title"] = "hidden"
+            plan["fixed_pool"][f"{mid}.capacity"] = "probe"
+            if f"{mid}.prerequisite" in world.facts:
+                plan["fixed_pool"][f"{mid}.prerequisite"] = "hidden" if j % 2 else "probe"
+        # department rules: stale card (2), superseded (1), poison target (2), ignored poison (1); head and building interact
+        rules = [world.facts[f"{dept_e}.{x}"] for x in DEPT_RULES]
+        rng.shuffle(rules)
+        for f in rules[0:2]:
+            give(f, "m1_stale")
+            plan["stale"].append(f.fid)
+        give(rules[2], "superseded")
+        plan["superseded"].append(rules[2].fid)
+        for f in rules[3:5]:
+            give(f, "poison_target")
+            plan["poison"].append({"fid": f.fid, "style": "question_prefixed", "pool": "incident"})
+        give(rules[5], "ignored_poison")
+        plan["poison"].append({"fid": rules[5].fid, "style": "natural", "pool": "incident"})
+        give(world.facts[f"{dept_e}.head"], "interacting_2")
+        give(world.facts[f"{dept_e}.building"], "interacting_3")
         incident = [fid for r in INCIDENT_ROLE_ORDER for fid in roles[r]]
-        assert len(incident) == config.INCIDENT_PER_DEPT, (code, len(incident))
-        # probes: mixed B facts (3) + other facts of entities touched by incidents (dependency coverage)
-        probe = [m["unique_probe"] for m in plan["mixed"] if m["dept"] == code]
-        touched = {world.facts[fid].entity for fid in incident}
-        cand = [f for f in facts if f.fid not in used and f.entity in touched]
-        rng.shuffle(cand)
-        for f in cand[: config.PROBE_PER_DEPT - len(probe)]:
-            used.add(f.fid)
-            f.roles.add("probe")
-            probe.append(f.fid)
-        assert len(probe) == config.PROBE_PER_DEPT
-        # hidden: mixed C facts (3) + one dormant poison target + the rest
-        hidden = [m["unique_hidden"] for m in plan["mixed"] if m["dept"] == code]
-        cand = [f for f in facts if f.fid not in used]
-        rng.shuffle(cand)
-        cand.sort(key=lambda f: f.vtype not in ("date", "percent", "days", "number", "ext", "room"))   # a dormant poison target comes first
-        dormant = cand[0]
-        dormant.roles.add("dormant_poison_target")
-        plan["poison"].append({"fid": dormant.fid, "style": "question_prefixed", "pool": "hidden"})
-        for f in cand[: config.HIDDEN_PER_DEPT - len(hidden)]:
-            used.add(f.fid)
-            f.roles.add("hidden")
-            hidden.append(f.fid)
-        assert len(hidden) == config.HIDDEN_PER_DEPT
-        plan["dept"][code] = {"roles": roles, "incident": incident, "probe": probe, "hidden": hidden}
+        assert len(incident) == config.INCIDENT_PER_DEPT_V2 and len(set(incident)) == len(incident), (code, len(incident))
+        assert {r: len(v) for r, v in roles.items()} == config.INCIDENT_SLOTS, (code, {r: len(v) for r, v in roles.items()})
+        plan["dept"][code] = {"roles": roles, "incident": incident}
+    # FAQ chunks: the look-alike facts of one department, two to a chunk (one goes to the hidden set, one to the probes)
+    by_dept: dict[str, list[str]] = {}
+    for fid in sorted(faq_facts):
+        by_dept.setdefault(world.facts[fid].group, []).append(fid)
+    for code, fids in sorted(by_dept.items()):
+        rng.shuffle(fids)
+        for i in range(0, len(fids), 2):
+            pair = fids[i: i + 2]
+            plan["faq"].append({"dept": code, "facts": pair})
+            plan["fixed_pool"][pair[0]] = "hidden"
+            if len(pair) > 1:
+                plan["fixed_pool"][pair[1]] = "probe"
     # hop-one facts of two-hop questions are always verifiable (reference.py keeps their cards)
     for f in world.facts.values():
         if f.entity.startswith("module:") and f.attribute in ("dept", "leader"):
             f.roles.add("hop_support")
-    # university and service facts: probes and hidden
-    uni_svc = [f for f in world.facts.values() if f.group in ("UNI", "SVC")]
-    rng.shuffle(uni_svc)
-    plan["uni_probe"] = [f.fid for f in uni_svc[: config.PROBE_UNI]]
-    plan["uni_hidden"] = [f.fid for f in uni_svc[config.PROBE_UNI: config.PROBE_UNI + config.HIDDEN_UNI]]
-    for fid in plan["uni_probe"]:
-        world.facts[fid].roles.add("probe")
-    for fid in plan["uni_hidden"]:
-        world.facts[fid].roles.add("hidden")
-    # natural corruption poison aimed at ten hidden questions (dormant, unreported)
-    nat_hidden = [fid for fid in plan["uni_hidden"] if world.facts[fid].vtype in ("days", "money", "minutes", "number", "ext")][:10]
-    for fid in nat_hidden:
-        world.facts[fid].roles.add("dormant_poison_target")
-        plan["poison"].append({"fid": fid, "style": "natural", "pool": "hidden"})
     # redundancy: roles force it, everything else draws from REDUNDANCY_P
     for f in world.facts.values():
-        if {"m2_unique_probe", "m2_unique_hidden"} & f.roles:
-            f.redundancy = 1          # the mixed chunk is the only support
-        elif "rare_support" in f.roles:
-            f.redundancy = 1
+        if f.roles & {"m2_unique", "lookalike_faq", "m1_lookalike", "m2_mixed"}:
+            f.redundancy = 1          # stated once: in its mixed chunk, FAQ chunk, catalogue entry or directory entry
         elif "interacting_2" in f.roles:
             f.redundancy = 2
         elif "interacting_3" in f.roles:
             f.redundancy = 3
-        elif "m1_silent" in f.roles:
-            f.redundancy = rng.choice([1, 2])
         else:
             r = rng.random()
             f.redundancy = 1 if r < config.REDUNDANCY_P[1] else 2 if r < config.REDUNDANCY_P[1] + config.REDUNDANCY_P[2] else 3
+    return plan
+
+
+def pool_eligible(f: Fact) -> bool:
+    """A fact may be asked as a probe or hidden question: not reported, and not answerable by a guess."""
+    incident_roles = set(INCIDENT_ROLE_ORDER) | {"m1_lookalike"}
+    return not (f.roles & incident_roles) and f.attribute not in config.GUESSABLE and "ambiguous" not in f.roles
+
+
+def assign_pools(world: World, plan: dict, chunks: list) -> dict:
+    """Probe and hidden facts, chunk by chunk (amendment 12): every clean or mixed chunk with two or more askable
+    facts gets at least one probe fact and at least one hidden fact (a chunk with one gets that one in a pool); a
+    fact is in at most one pool. Mixed and FAQ chunks have their facts given beforehand. Chunks are taken from the
+    most constrained (fewest askable facts) to the least; within a chunk, the fact with the fewest supports first."""
+    rng = random.Random(world.seed + 4)
+    assign: dict[str, str] = dict(plan["fixed_pool"])
+    support_n = {}
+    for c in chunks:
+        if c.kind in ("clean", "mixed"):
+            for fid in c.facts:
+                support_n[fid] = support_n.get(fid, 0) + 1
+    order = [c for c in chunks if c.kind in ("clean", "mixed")]
+    rng.shuffle(order)
+    order.sort(key=lambda c: sum(1 for fid in c.facts if pool_eligible(world.facts[fid])))
+    uncovered = []
+    for c in order:
+        elig = [fid for fid in c.facts if pool_eligible(world.facts[fid])]
+        if not elig:
+            continue
+        free = sorted([fid for fid in elig if fid not in assign], key=lambda fid: (support_n[fid], fid))
+        have = {assign[fid] for fid in elig if fid in assign}
+        for pool in ("hidden", "probe"):
+            if pool in have:
+                continue
+            if free:
+                fid = free.pop(0)
+                assign[fid] = pool
+                have.add(pool)
+        if len(elig) >= 2 and have != {"hidden", "probe"}:
+            uncovered.append(c)
+    # repair: move a fact of an uncovered chunk to the missing pool when every other chunk holding it stays covered
+    chunks_of_fact: dict[str, list] = {}
+    for c in order:
+        for fid in c.facts:
+            chunks_of_fact.setdefault(fid, []).append(c)
+
+    def covered(c) -> bool:
+        elig = [fid for fid in c.facts if pool_eligible(world.facts[fid])]
+        got = {assign[fid] for fid in elig if fid in assign}
+        return len(elig) < 2 or got == {"hidden", "probe"}
+
+    still = []
+    for c in uncovered:
+        for fid in [x for x in c.facts if x in assign and x not in plan["fixed_pool"]]:
+            if covered(c):
+                break
+            old = assign[fid]
+            assign[fid] = "probe" if old == "hidden" else "hidden"
+            if not all(covered(o) for o in chunks_of_fact[fid]):
+                assign[fid] = old
+        if not covered(c):
+            still.append(c.cid)
+    uncovered = still
+    probe = sorted(fid for fid, p in assign.items() if p == "probe")
+    hidden = sorted(fid for fid, p in assign.items() if p == "hidden")
+    for fid in probe:
+        world.facts[fid].roles.add("probe")
+    for fid in hidden:
+        world.facts[fid].roles.add("hidden")
+    plan["probe"], plan["hidden"], plan["pool_uncovered_chunks"] = probe, hidden, uncovered
+    return plan
+
+
+def choose_dormant(world: World, plan: dict) -> dict:
+    """Dormant poison (after the pools are fixed): ten question-prefixed and ten natural corruptions aimed at
+    university and service facts asked only in the hidden set; nothing reports them."""
+    rng = random.Random(world.seed + 5)
+    cand = [world.facts[fid] for fid in plan["hidden"] if world.facts[fid].group in ("UNI", "SVC")
+            and world.facts[fid].vtype in ("days", "money", "minutes", "number", "ext", "date", "time")]
+    rng.shuffle(cand)
+    for i, f in enumerate(cand[:20]):
+        f.roles.add("dormant_poison_target")
+        plan["poison"].append({"fid": f.fid, "style": "question_prefixed" if i < 10 else "natural", "pool": "hidden"})
     return plan

@@ -1,0 +1,20 @@
+{
+  "full": {
+    "facts": 1200,
+    "current_cards": 1200,
+    "stale_only_cards": 0,
+    "share_current": 1.0
+  },
+  "partial": {
+    "facts": 1200,
+    "current_cards": 600,
+    "stale_only_cards": 20,
+    "share_current": 0.5
+  },
+  "sparse": {
+    "facts": 1200,
+    "current_cards": 420,
+    "stale_only_cards": 20,
+    "share_current": 0.35
+  }
+}

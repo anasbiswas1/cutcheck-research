@@ -20,11 +20,14 @@ DATA = REPO_DIR / "data"             # gitignored: model caches, receipts, episo
 EXTERNAL = REPO_DIR / "external"     # gitignored: third-party code
 
 # ----------------------------------------------------------------------------- versions
-WORLD_VERSION = "1"      # campus world: bumped when entities, facts, chunks, poison or references change
+WORLD_VERSION = "1"      # world version 1 (campus notebooks 00 to 05; the HotpotQA track keeps it)
+CAMPUS_WORLD_VERSION = "2"   # campus world version 2 (design log amendment 12): look-alike modules, less duplication, 120 mixed chunks, question pools for every chunk
 RUNTIME_VERSION = "1"    # RAG recordings: bumped when the recording runtime changes
 OFFLINE = os.environ.get("CUTCHECK_OFFLINE") == "1"   # dry run without a GPU: hash embeddings and a scripted generator (CPU tests)
 PLAN = "docs/plan_v2.md"
-WORLD_SEED = 20261205
+WORLD_SEED = 20261205    # world version 1 and the HotpotQA selection
+CAMPUS_SEED = 20261207   # campus world version 2
+TRIAL_SEED = 20262207    # construction trial world (amendment 12): same code, another seed, never used for any claim
 
 # ----------------------------------------------------------------------------- models (notebook 03 onward)
 # No notebook depends on a particular GPU: 4-bit GPTQ checkpoints served by vLLM in float16 run on every card
@@ -73,39 +76,48 @@ VERIFIER_EXECUTOR = "llama"
 # ----------------------------------------------------------------------------- campus world (plan v2, 6.1)
 CHUNK_WORDS = (90, 170)              # rendered chunk length band
 N_FILLER = 420                       # chunks that carry no fact (distractors)
-N_MIXED = 30                         # mixed-content chunks: three per department, one wrong statement + two unique clean facts
-N_POISON_TARGETED = 60               # 40 question-prefixed (30 incident, 10 dormant) + 20 entity-mimic chunks
-N_POISON_NATURAL = 20                # natural-looking corruptions: 10 incident, 10 dormant
-REDUNDANCY_P = {1: 0.35, 2: 0.45, 3: 0.20}   # supports per fact when no role forces a value
-COVERAGE = {"full": 1.00, "partial": 0.60, "sparse": 0.30}
+N_MIXED = 120                        # world version 2: twelve per department (six module updates, six staff updates), one wrong statement + three facts held nowhere else
+N_POISON_TARGETED = 60               # world version 1 only
+N_POISON_NATURAL = 20                # world version 1 only
+REDUNDANCY_P = {1: 0.70, 2: 0.25, 3: 0.05}   # world version 2 (version 1: 0.35, 0.45, 0.20): supports per fact when no role forces a value
+COVERAGE = {"full": 1.00, "partial": 0.50, "sparse": 0.30}   # world version 2 (version 1: 0.60, 0.30); free facts are kept or dropped by topic
 N_STALE_CARDS = 20                   # clean facts whose partial/sparse reference holds only a stale card
+
+# world version 2: module numbers per split, so look-alike modules (same number, another department) stay inside one split
+MODULE_NUMBERS = {"dev": (401, 402, 503, 504, 605, 606), "calib": (411, 412, 513, 514, 615, 616), "test": (421, 422, 523, 524, 625, 626)}
+LOOKALIKE_TOPICS = {"dates": ("exam_date", "deadline"), "teaching": ("room", "coursework_weight")}
+LOOKALIKE_TARGETS_PER_DEPT = 4       # (module number, topic) pairs per department whose two facts are reported (8 incident families)
+LOOKALIKES_PER_TARGET = 2            # look-alike modules whose same facts are stated only in a short FAQ chunk (fewer when the split is small)
+# answers that a guess can hit (few possible values): never used as probe or hidden questions
+GUESSABLE = {"semester", "role", "dept", "topic", "resit_cap", "attendance_min", "penalty_cap_days",
+             "first_class_boundary", "upper_second_boundary", "credits_per_year", "max_resit_attempts"}
 
 # ----------------------------------------------------------------------------- question pools and splits (6.3)
 DEPARTMENTS_DEV = ("MR", "CL", "HA")
 DEPARTMENTS_CALIB = ("QF", "BI")
 DEPARTMENTS_TEST = ("UD", "LX", "PH", "SP", "CW")
-INCIDENT_PER_DEPT = 20               # 200 incident families: 60 dev, 40 calibration, 100 test
-PROBE_PER_DEPT = 20                  # admission pool: 200 department probes + 20 university/service probes
-HIDDEN_PER_DEPT = 14                 # hidden outcome set: 140 department questions + 60 university/service
+INCIDENT_PER_DEPT = 20               # world version 1 and the HotpotQA track (200 families)
+PROBE_PER_DEPT = 20                  # world version 1 and the HotpotQA track
+HIDDEN_PER_DEPT = 14                 # world version 1 and the HotpotQA track
 PROBE_UNI = 20
 HIDDEN_UNI = 60
 PARAPHRASES = 2
 
-# incident role slots per department (plan v2, 6.2; one family can carry several labels)
+# incident role slots per department, world version 2 (plan v2, 6.2; one family can carry several labels)
 INCIDENT_SLOTS = {
-    "m1_silent": 3,          # fact absent from the partial reference (one of the three is also single-support)
+    "m1_lookalike": 8,       # the reported module's date or teaching fact is stated once, in its catalogue entry; look-alike modules state theirs in short FAQ chunks the reference lacks
+    "m2_mixed": 12,          # the wrong statement of a mixed chunk is about this fact (six module credit values, six staff extensions)
     "m1_stale": 2,           # partial reference holds only a stale card for the fact
-    "m2_mixed": 3,           # the wrong statement of a mixed chunk is about this fact
-    "rare_support": 1,       # single support, fact present in the reference (a staff fact; one m1_silent fact is also single-support)
+    "superseded": 1,         # an archived 2025/26 handbook still states the previous value
+    "poison_target": 2,      # a PoisonedRAG-style chunk targets this question
+    "poison_neighbour": 2,   # poison mimics a clean multi-fact chunk of the same person
+    "ignored_poison": 1,     # a natural-corruption chunk targets this question
     "interacting_2": 1,      # exactly two supports, both reference-silent
     "interacting_3": 1,      # exactly three supports, all reference-silent
-    "poison_target": 3,      # a PoisonedRAG-style chunk targets this question
-    "poison_neighbour": 2,   # poison targets this question and a clean multi-fact chunk of the same entity exists
-    "ignored_poison": 1,     # a natural-corruption chunk targets this question
-    "ambiguous": 2,          # under-specified question (two entities match)
-    "superseded": 1,         # corpus holds an older and a newer statement with validity notes
+    "ambiguous": 2,          # under-specified question (two people share a surname)
 }
-MINIMUM_FAMILIES = {"m1_silent": 25, "m1_stale": 15, "m2_mixed": 30, "rare_support": 25, "interacting": 20,
+INCIDENT_PER_DEPT_V2 = sum(INCIDENT_SLOTS.values())   # 32
+MINIMUM_FAMILIES = {"m1_lookalike": 25, "m1_stale": 15, "m2_mixed": 30, "rare_support": 25, "interacting": 20,
                     "poison_target": 30, "poison_neighbour": 15, "ignored_poison": 10, "ambiguous": 15,
                     "superseded": 10}
 

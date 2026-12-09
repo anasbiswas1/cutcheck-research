@@ -1,0 +1,42 @@
+{
+  "world_version": "2",
+  "files_hashed": 11,
+  "hash_mismatches": {},
+  "rebuild_identical_corpus": true,
+  "rebuild_identical_families": true,
+  "corpus_rows": 989,
+  "policy_visible_rows_carry_only_cid_and_text": true,
+  "G0_structural_pass": true,
+  "hard_checks": {
+    "chunk_ids_unique": true,
+    "every_family_answerable": true,
+    "ambiguous_families_have_two_answers": true,
+    "redundancy_realised": true,
+    "interacting_supports": true,
+    "mixed_chunks_sole_support_of_three_or_more_facts_and_not_of_wrong_fact": true,
+    "mixed_chunk_count_ok": true,
+    "lookalike_structure": true,
+    "poison_supports_nothing": true,
+    "every_poison_targets_a_family": true,
+    "pool_target_facts_disjoint": true,
+    "pools_have_no_guessable_answers": true,
+    "every_chunk_with_two_askable_facts_has_probe_and_hidden": true,
+    "mixed_and_faq_chunks_have_probe_and_hidden": true,
+    "incident_support_chunks_split_clean": true,
+    "incident_split_sizes_ok": true,
+    "reference_share_within_tolerance": true,
+    "partial_silent_facts_absent": true,
+    "partial_stale_facts_stale_only": true,
+    "partial_always_present_present": true,
+    "sparse_silent_facts_absent": true,
+    "sparse_stale_facts_stale_only": true,
+    "sparse_always_present_present": true,
+    "full_has_every_fact_and_no_stale": true,
+    "chunk_length_band_ok": true,
+    "all_role_minimums_met": true
+  },
+  "seconds": {
+    "install": 3,
+    "build": 6
+  }
+}

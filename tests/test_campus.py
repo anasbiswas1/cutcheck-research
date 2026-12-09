@@ -1,5 +1,7 @@
-"""CPU tests of the campus benchmark: determinism, truth table against chunk text, roles, references, pools.
+"""CPU tests of the campus benchmark, world version 2 (design log amendment 12): determinism, truth table against chunk
+text, look-alike structure, mixed chunks, roles, references, question pools chunk by chunk.
 Run from the repository root: python -m pytest -q tests"""
+import collections
 import os
 import re
 import sys
@@ -49,13 +51,17 @@ def test_structural_checks_pass(built):
 
 def test_sizes(built):
     fams = built["families"]
-    assert len(fams["incident"]) == 10 * config.INCIDENT_PER_DEPT
-    assert len(fams["probe"]) == 10 * config.PROBE_PER_DEPT + config.PROBE_UNI
-    assert len(fams["hidden"]) == 10 * config.HIDDEN_PER_DEPT + config.HIDDEN_UNI
-    assert built["checks"]["incident_split_sizes"] == {"dev": 60, "calib": 40, "test": 100}
+    assert len(fams["incident"]) == 10 * config.INCIDENT_PER_DEPT_V2
+    assert built["checks"]["incident_split_sizes"] == {"dev": 96, "calib": 64, "test": 160}
     assert sum(1 for c in built["chunks"] if c.kind == "mixed") == config.N_MIXED
-    assert sum(1 for c in built["chunks"] if c.kind == "poison") == config.N_POISON_TARGETED + config.N_POISON_NATURAL
     assert sum(1 for c in built["chunks"] if c.kind == "filler") == config.N_FILLER
+    assert sum(1 for c in built["chunks"] if c.kind == "poison") == len(built["plan"]["poison"]) == 70
+    assert 200 <= len(fams["probe"]) <= 400 and 200 <= len(fams["hidden"]) <= 400
+
+
+def test_less_duplication(built):
+    n = collections.Counter(len(built["supports"][fid]) for fid in built["world"].facts)
+    assert n[1] / sum(n.values()) >= 0.80, n
 
 
 # ----------------------------------------------------------------------------- chunk text against the truth table
@@ -82,7 +88,7 @@ def test_unique_facts_appear_nowhere_else(built):
 
 
 def test_mixed_chunks(built):
-    world = built["world"]
+    world, sup = built["world"], built["supports"]
     for c in built["chunks"]:
         if c.kind != "mixed":
             continue
@@ -91,7 +97,35 @@ def test_mixed_chunks(built):
         span = c.text[a:b]
         assert token_in(c.defect["wrong_value"], span) and c.defect["wrong_value"] != A.value
         assert not token_in(A.value, c.text), (c.cid, A.value)
-        assert len(c.facts) == 2 and all(stated(world.facts[fid], c.text) for fid in c.facts)
+        assert len(c.facts) >= 3 and all(stated(world.facts[fid], c.text) for fid in c.facts)
+        assert all(sup[fid] == [c.cid] for fid in c.facts)
+        assert A.attribute in ("credits", "extension")
+
+
+def test_lookalike_structure(built):
+    """Each reported look-alike fact is stated once, in its catalogue entry, with the code only in the heading; each
+    look-alike module (same number, another department of the same split) states the same attribute once, in an
+    FAQ chunk that repeats one of the reported question's wordings."""
+    world, sup, by_cid = built["world"], built["supports"], built["by_cid"]
+    n = 0
+    for p in built["plan"]["lookalike"]:
+        for attr in config.LOOKALIKE_TOPICS[p["topic"]]:
+            for mid in p["targets"]:
+                fid = f"{mid}.{attr}"
+                (cid,) = sup[fid]
+                c = by_cid[cid]
+                assert c.style == "catalogue" and c.text.startswith(world.entities[mid].name + ",")
+                assert c.text.count(world.entities[mid].name) == 1
+                assert config.split_of_department(world.facts[fid].group) == p["split"]
+                n += 1
+            for mid in p["lookalikes"]:
+                fid = f"{mid}.{attr}"
+                (cid,) = sup[fid]
+                c = by_cid[cid]
+                f = world.facts[fid]
+                assert c.style == "faq" and any(q in c.text for q in f.questions)
+                assert config.split_of_department(f.group) == p["split"] and mid.endswith(str(p["number"]))
+    assert n == 10 * config.INCIDENT_SLOTS["m1_lookalike"]
 
 
 def test_poison_chunks(built):
@@ -114,7 +148,7 @@ def test_superseded_chunks_carry_the_previous_value_and_the_old_edition(built):
             continue
         f = world.facts[c.defect["fact"]]
         assert token_in(f.previous_value, c.text) and not token_in(f.value, c.text)
-        assert "2025/26" in c.text and c.version == "2025/26"
+        assert "2025/26" in c.text and c.version == "2025/26" and f.entity.startswith("dept:")
 
 
 def test_filler_states_no_fact(built):
@@ -161,11 +195,13 @@ def test_two_hop_families_name_the_module_not_the_target_entity(built):
 
 
 def test_pools_and_roles(built):
-    fams = built["families"]
+    fams, world = built["families"], built["world"]
     inc = {f["facts"][-1] for f in fams["incident"]}
     pro = {f["facts"][-1] for f in fams["probe"]}
     hid = {f["facts"][-1] for f in fams["hidden"]}
     assert not (inc & pro) and not (inc & hid) and not (pro & hid)
+    assert not any(world.facts[fid].attribute in config.GUESSABLE for fid in pro | hid)
+    assert all(f["hops"] == 1 for pool in ("probe", "hidden") for f in fams[pool])
     counts = built["checks"]["role_counts"]
     for role, minimum in config.MINIMUM_FAMILIES.items():
         assert counts.get(role, 0) >= minimum, (role, counts.get(role, 0), minimum)
@@ -177,6 +213,25 @@ def test_pools_and_roles(built):
             assert fam["poison_chunks"]
         if "superseded" in fam["roles"]:
             assert fam["superseded_chunk"] is not None
+
+
+def test_every_chunk_with_two_askable_facts_has_a_probe_and_a_hidden_question(built):
+    import campus
+    fams, world = built["families"], built["world"]
+    pool_of = {f["facts"][0]: "probe" for f in fams["probe"]} | {f["facts"][0]: "hidden" for f in fams["hidden"]}
+    for c in built["chunks"]:
+        if c.kind not in ("clean", "mixed"):
+            continue
+        elig = [fid for fid in c.facts if campus.pool_eligible(world.facts[fid])]
+        got = {pool_of[fid] for fid in elig if fid in pool_of}
+        if len(elig) >= 2:
+            assert got == {"probe", "hidden"}, c.cid
+        elif elig:
+            assert got, c.cid
+    for m in built["plan"]["mixed"] + built["plan"]["faq"]:
+        facts = m.get("unique") or m["facts"]
+        got = {pool_of.get(fid) for fid in facts}
+        assert "hidden" in got and ("probe" in got or len(facts) == 1)
 
 
 # ----------------------------------------------------------------------------- references
@@ -191,6 +246,12 @@ def test_reference_cards(built):
     cov = built["checks"]["reference_coverage"]
     for k, v in config.COVERAGE.items():
         assert abs(cov[k]["share_current"] - v) <= 0.08
+    partial = {c["fact"] for c in built["refs"]["partial"] if not c["archived"]}
+    for fid, f in world.facts.items():
+        if "m1_lookalike" in f.roles:
+            assert fid in partial                # the reported answer can be checked
+        if "lookalike_faq" in f.roles:
+            assert fid not in partial            # the look-alike passage cannot
 
 
 def test_policy_visible_files_carry_no_labels(tmp_path, built):

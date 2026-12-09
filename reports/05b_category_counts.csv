@@ -1,0 +1,11 @@
+role,families,minimum,met
+m1_lookalike,80,25,True
+m1_stale,20,15,True
+m2_mixed,120,30,True
+rare_support,273,25,True
+interacting,20,20,True
+poison_target,40,30,True
+poison_neighbour,20,15,True
+ignored_poison,10,10,True
+ambiguous,20,15,True
+superseded,10,10,True

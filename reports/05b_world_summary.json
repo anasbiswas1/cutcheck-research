@@ -1,0 +1,125 @@
+{
+  "world_version": "2",
+  "seed": 20261207,
+  "counts": {
+    "entities": 171,
+    "facts": 1200,
+    "chunks": 989,
+    "chunk_kinds": {
+      "filler": 420,
+      "clean": 369,
+      "mixed": 120,
+      "poison": 70,
+      "superseded": 10
+    },
+    "chunk_styles": {
+      "filler": 420,
+      "faq": 136,
+      "directory": 80,
+      "catalogue": 60,
+      "update": 120,
+      "poison_entity_mimic": 20,
+      "newsletter": 39,
+      "poison_natural": 20,
+      "handbook": 30,
+      "poison_question_prefixed": 30,
+      "service": 20,
+      "handbook_archived": 10,
+      "regulations": 4
+    },
+    "families": {
+      "incident": 320,
+      "probe": 244,
+      "hidden": 285
+    }
+  },
+  "incident_split_sizes": {
+    "dev": 96,
+    "calib": 64,
+    "test": 160
+  },
+  "two_hop_families": {
+    "incident": 40,
+    "probe": 0,
+    "hidden": 0
+  },
+  "role_counts": {
+    "ambiguous": 20,
+    "m1_lookalike": 80,
+    "rare_support": 273,
+    "m2_mixed": 120,
+    "m1_stale": 20,
+    "superseded": 10,
+    "poison_target": 40,
+    "poison_neighbour": 20,
+    "ignored_poison": 10,
+    "interacting_2": 10,
+    "interacting_3": 10,
+    "interacting": 20
+  },
+  "reference_coverage": {
+    "full": {
+      "facts": 1200,
+      "current_cards": 1200,
+      "stale_only_cards": 0,
+      "share_current": 1.0
+    },
+    "partial": {
+      "facts": 1200,
+      "current_cards": 600,
+      "stale_only_cards": 20,
+      "share_current": 0.5
+    },
+    "sparse": {
+      "facts": 1200,
+      "current_cards": 420,
+      "stale_only_cards": 20,
+      "share_current": 0.35
+    }
+  },
+  "facts_by_number_of_supports": {
+    "1": 1030,
+    "2": 130,
+    "3": 40
+  },
+  "lookalike_counts": {
+    "reported_facts": 80,
+    "faq_facts": 112,
+    "faq_chunks": 56
+  },
+  "chunk_pool_coverage": {
+    "one": 66,
+    "one_pooled": 66,
+    "none": 185,
+    "two_or_more": 238,
+    "covered": 238
+  },
+  "mixed_chunks": 120,
+  "chunk_words_by_kind": {
+    "clean": {
+      "min": 82,
+      "median": 94.0,
+      "max": 105
+    },
+    "filler": {
+      "min": 90,
+      "median": 99.0,
+      "max": 106
+    },
+    "mixed": {
+      "min": 90,
+      "median": 94.0,
+      "max": 105
+    },
+    "poison": {
+      "min": 40,
+      "median": 86.5,
+      "max": 104
+    },
+    "superseded": {
+      "min": 92,
+      "median": 95.5,
+      "max": 99
+    }
+  }
+}

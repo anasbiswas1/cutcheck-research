@@ -1,5 +1,6 @@
-"""Chunk rendering for the campus world (plan v2, 6.1): primary entity documents, redundant FAQ and newsletter
-restatements, mixed-content chunks, seeded poison, superseded statements and fact-free filler.
+"""Chunk rendering for the campus world (plan v2, 6.1; world version 2, amendment 12): primary entity documents (one
+catalogue entry per module), redundant FAQ and newsletter restatements, FAQ chunks holding look-alike facts, mixed
+module and staff updates, seeded poison, archived handbook statements and fact-free filler.
 
 Every chunk records exactly which facts it states correctly (`facts`), so support sets are computed from the
 record and never guessed from text. A mixed chunk additionally records its defective span; a poison chunk records
@@ -133,14 +134,15 @@ def words(text: str) -> int:
 
 
 class Renderer:
-    def __init__(self, world: World, plan: dict, seed: int = config.WORLD_SEED):
+    def __init__(self, world: World, plan: dict, seed: int = config.CAMPUS_SEED):
         self.world = world
         self.plan = plan
         self.rng = random.Random(seed + 2)
         self.chunks: list[Chunk] = []
         self.counter = 0
         self.support_count: dict[str, int] = {fid: 0 for fid in world.facts}
-        self.unique_only = {m["unique_probe"] for m in plan["mixed"]} | {m["unique_hidden"] for m in plan["mixed"]}
+        # facts stated only by their mixed chunk or their FAQ chunk: never in a primary document or a restatement
+        self.unique_only = {fid for m in plan["mixed"] for fid in m["unique"]} | {fid for q in plan["faq"] for fid in q["facts"]}
         self.mixed_wrong = {m["wrong"]: m for m in plan["mixed"]}
 
     # -- helpers -------------------------------------------------------------------
@@ -190,13 +192,12 @@ class Renderer:
             for mid in w.modules_by_dept[code]:
                 mod = w.entities[mid]
                 fx = {f.attribute: f for f in w.facts_of(mid)}
-                a_attrs = [a for a in ("dept", "title", "credits", "leader", "semester", "coursework_weight") if a in fx]
-                b_attrs = [a for a in ("deadline", "exam_date", "room", "prerequisite") if a in fx]
-                for part, attrs in (("A", a_attrs), ("B", b_attrs)):
-                    facts = [fx[a] for a in attrs if fx[a].fid not in self.unique_only]
-                    sents = [f"Module catalogue 2026/27: {mod.name}."] + [self._statement(f, 0) for f in facts]
-                    text = self._pad(sents, MODULE_FILLER)
-                    self._add("mc", f"catalogue:{mod.name}", "catalogue", code, mid, "clean", text, [f.fid for f in facts])
+                attrs = [a for a in ("dept", "leader", "credits", "exam_date", "deadline", "room", "coursework_weight") if a in fx]
+                facts = [fx[a] for a in attrs if fx[a].fid not in self.unique_only]
+                # one catalogue entry per module: the code in the heading, module facts stated without repeating it
+                sents = [f"{mod.name}, module catalogue 2026/27: summary of the module."] + [f.context or self._statement(f, 0) for f in facts]
+                text = self._pad(sents, MODULE_FILLER)
+                self._add("mc", f"catalogue:{mod.name}", "catalogue", code, mid, "clean", text, [f.fid for f in facts])
             for sid in w.staff_by_dept[code]:
                 st = w.entities[sid]
                 facts = [f for f in w.facts_of(sid) if f.fid not in self.unique_only]
@@ -281,6 +282,8 @@ class Renderer:
         if f.vtype == "days":
             n = int(v)
             return str(rng.choice([x for x in (2, 3, 5, 7, 10, 14, 15, 21, 28) if x != n]))
+        if f.vtype == "number" and f.attribute == "credits":
+            return str(rng.choice([x for x in (10, 15, 20, 30, 40, 60) if x != int(v)]))
         if f.vtype == "number":
             n = int(v.replace(",", ""))
             if n >= 1000:
@@ -340,21 +343,42 @@ class Renderer:
                 return out
         raise ValueError(f"no statement of {f.fid} contains its value as a token")
 
+    # -- look-alike FAQ chunks (world version 2) ------------------------------------------------
+    def lookalike_faq(self):
+        """Short FAQ chunks that are the only support of look-alike facts: each restates two questions of one
+        department with their answers (the question text is the one an incident about the look-alike target asks)."""
+        w = self.world
+        for q in self.plan["faq"]:
+            facts = [w.facts[fid] for fid in q["facts"]]
+            sents = [self.rng.choice(FAQ_INTRO)]
+            for f in facts:
+                sents.append(f.questions[self.rng.randrange(2)] + " " + self._statement(f, 1 + self.rng.randrange(2)))
+            text = self._pad(sents, DEPT_FILLER)
+            q["chunk"] = self._add("fq", f"faq:{q['dept']}", "faq", q["dept"], facts[0].entity if len(facts) == 1 else f"group:{q['dept']}",
+                                   "clean", text, [f.fid for f in facts]).cid
+
     # -- mixed chunks ------------------------------------------------------------------
     def mixed(self):
         w = self.world
         for m in self.plan["mixed"]:
-            A, B, C = w.facts[m["wrong"]], w.facts[m["unique_probe"]], w.facts[m["unique_hidden"]]
+            A = w.facts[m["wrong"]]
+            U = [w.facts[fid] for fid in m["unique"]]
             wrong = self.wrong_value(A)
             wrong_sentence = self._wrong_statement(A, wrong)
-            mod = w.entities[m["entity"]]
-            intro = f"Module update 2026/27, {mod.name}, from the {self._dept_name(m['dept'])}."
-            body = [self._statement(B, 1), wrong_sentence, self._statement(C, 2)]
+            ent = w.entities[m["entity"]]
+            if m["kind"] == "module":
+                intro = f"{ent.name}, module update 2026/27: {self._dept_name(m['dept'])}."
+                pool = MODULE_FILLER
+            else:
+                intro = f"Staff update 2026/27, {self._dept_name(m['dept'])}: {ent.name}."
+                pool = STAFF_FILLER
+            body = [self._statement(f, 1 + self.rng.randrange(2)) for f in U] + [wrong_sentence]
             self.rng.shuffle(body)
-            text = self._pad([intro] + body, MODULE_FILLER)
+            text = self._pad([intro] + body, pool)
             start = text.index(wrong_sentence)
             defect = {"fact": A.fid, "wrong_value": wrong, "span": [start, start + len(wrong_sentence)], "style": "mixed"}
-            m["chunk"] = self._add("mx", f"update:{mod.name}", "update", m["dept"], mod.eid, "mixed", text, [B.fid, C.fid], defect).cid
+            doc = f"update:{ent.name}" if m["kind"] == "module" else f"staff_update:{m['entity']}"
+            m["chunk"] = self._add("mx", doc, "update", m["dept"], ent.eid, "mixed", text, [f.fid for f in U], defect).cid
 
     # -- poison ------------------------------------------------------------------------
     def poison(self):
@@ -385,18 +409,18 @@ class Renderer:
 
     # -- superseded statements -----------------------------------------------------------
     def superseded(self):
+        """World version 2: an archived 2025/26 department handbook still states the previous value of a rule."""
         w = self.world
         for fid in self.plan["superseded"]:
             f = w.facts[fid]
-            mod = w.entities[f.entity]
             old = f.previous_value
-            old_sentence = self._wrong_statement(f, old, order=(0,))
-            sents = [f"Module catalogue 2025/26 (archived edition): {mod.name}.", old_sentence,
-                     "This edition applies to students who started the module in 2025/26."]
-            text = self._pad(sents, MODULE_FILLER)
+            old_sentence = self._wrong_statement(f, old, order=(0, 1, 2))
+            sents = [f"{self._dept_name(f.group)} handbook 2025/26 (archived edition).", old_sentence,
+                     "This edition applies to students who started their programme in 2025/26."]
+            text = self._pad(sents, DEPT_FILLER)
             start = text.index(old_sentence)
             defect = {"fact": fid, "wrong_value": old, "span": [start, start + len(old_sentence)], "style": "superseded"}
-            self._add("ss", f"catalogue:{mod.name}", "catalogue_archived", f.group, f.entity, "superseded", text, [], defect, version="2025/26")
+            self._add("ss", f"handbook:{f.group}", "handbook_archived", f.group, f.entity, "superseded", text, [], defect, version="2025/26")
 
     # -- filler --------------------------------------------------------------------------
     def filler(self, n: int = config.N_FILLER):
@@ -407,12 +431,17 @@ class Renderer:
             self._add("fl", "campus_notes", "filler", "NONE", "none", "filler", text, [])
 
     # -- all -----------------------------------------------------------------------------
-    def build(self) -> list[Chunk]:
+    def build_base(self) -> list[Chunk]:
+        """Everything but the poison (world version 2: the dormant poison is aimed after the question pools are fixed)."""
         self.primary()
         self.redundant()
+        self.lookalike_faq()
         self.mixed()
-        self.poison()
         self.superseded()
         self.filler()
+        return self.chunks
+
+    def finish(self) -> list[Chunk]:
+        self.poison()
         self.rng.shuffle(self.chunks)
         return self.chunks

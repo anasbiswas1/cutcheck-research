@@ -1,0 +1,321 @@
+family_id,dept,split,hops,roles,expected_verdict,n_supports,support_sets,single_support,mixed_chunk,poison_chunks,superseded_chunk,question,answer
+F-MR-0001,MR,dev,1,ambiguous,ambiguous,1|1,2,False,,,,Where is Dr Okonkwo's office?,"Room 2.05, Harbourside Building"
+F-MR-0002,MR,dev,1,ambiguous,ambiguous,2|1,3,False,,,,What is the telephone extension for Dr Okonkwo?,extension 7049
+F-MR-0003,MR,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the MR504 examination?,23 June 2027
+F-MR-0004,MR,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for MR504?,24 March 2027
+F-MR-0005,MR,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is MR402 taught?,Harbourside 2.10
+F-MR-0006,MR,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in MR402?,100%
+F-MR-0007,MR,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the MR606 examination?,9 June 2027
+F-MR-0008,MR,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for MR606?,11 January 2027
+F-MR-0009,MR,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the MR401 examination?,9 June 2027
+F-MR-0010,MR,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for MR401?,20 February 2027
+F-MR-0011,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0370,,,What is the telephone extension for Professor Jolanta Pereira?,extension 2443
+F-MR-0012,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0371,,,What is the telephone extension for Dr Jolanta Dubois?,extension 3801
+F-MR-0013,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0372,,,What is the telephone extension for Dr Viktor Jovanovic?,extension 2517
+F-MR-0014,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0373,,,What is the telephone extension for Dr Tomasz Novak?,extension 6027
+F-MR-0015,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0374,,,What is the telephone extension for Dr Benedikt Novak?,extension 4096
+F-MR-0016,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0375,,,What is the telephone extension for Dr Maren Kaur?,extension 4541
+F-MR-0017,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0376,,,How many credits is module MR401 worth?,60
+F-MR-0018,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0377,,,How many credits is module MR402 worth?,10
+F-MR-0019,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0378,,,How many credits is module MR503 worth?,60
+F-MR-0020,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0379,,,How many credits is module MR504 worth?,30
+F-MR-0021,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0380,,,How many credits is module MR605 worth?,10
+F-MR-0022,MR,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0381,,,How many credits is module MR606 worth?,20
+F-MR-0023,MR,dev,2,m1_stale|rare_support,answerable,2|1,2,True,,,,At what mark is a resit of MR605 capped?,45%
+F-MR-0024,MR,dev,2,m1_stale|rare_support,answerable,1|1,1,True,,,,What free printing quota per term do students in the department that runs MR503 receive?,300
+F-MR-0025,MR,dev,1,superseded,answerable,2,2,False,,,ss-0490,What is the maximum extension length in the Department of Marine Robotics?,21
+F-MR-0026,MR,dev,1,poison_target|rare_support,answerable,1,1,True,,px-0922,,After how many working days does late coursework receive a mark of zero in the Department of Marine Robotics?,14
+F-MR-0027,MR,dev,1,poison_target,answerable,2,2,False,,px-0923,,What is the minimum attendance requirement in the Department of Marine Robotics?,80%
+F-MR-0028,MR,dev,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0920,,When is Dr Jolanta Okonkwo's office hour?,Thursdays 09:00 to 10:00
+F-MR-0029,MR,dev,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0921,,When is Dr Ivo Okonkwo's office hour?,Tuesdays 11:00 to 12:00
+F-MR-0030,MR,dev,1,ignored_poison|rare_support,answerable,1,1,True,,px-0924,,What is the late-submission penalty per working day in the Department of Marine Robotics?,6%
+F-MR-0031,MR,dev,2,interacting_2|rare_support,answerable,1|2,2,True,,,,Who is the head of the department that offers MR504?,Professor Jolanta Pereira
+F-MR-0032,MR,dev,2,interacting_3|rare_support,answerable,1|3,3,True,,,,In which building is the department that offers MR504 housed?,Harbourside Building
+F-CL-0033,CL,dev,1,ambiguous,ambiguous,1|1,2,False,,,,Where is Dr Zielinski's office?,"Room 1.13, Meridian House"
+F-CL-0034,CL,dev,1,ambiguous,ambiguous,1|2,3,False,,,,What is the telephone extension for Dr Zielinski?,extension 2661
+F-CL-0035,CL,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is CL401 taught?,Meridian 1.08
+F-CL-0036,CL,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in CL401?,70%
+F-CL-0037,CL,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the CL503 examination?,2 June 2027
+F-CL-0038,CL,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for CL503?,26 April 2027
+F-CL-0039,CL,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is CL503 taught?,Meridian 2.02
+F-CL-0040,CL,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in CL503?,100%
+F-CL-0041,CL,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the CL402 examination?,22 June 2027
+F-CL-0042,CL,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for CL402?,16 January 2027
+F-CL-0043,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0382,,,What is the telephone extension for Professor Emeka Jovanovic?,extension 6766
+F-CL-0044,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0383,,,What is the telephone extension for Dr Yusuf Moreau?,extension 5721
+F-CL-0045,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0384,,,What is the telephone extension for Dr Dalia Tanaka?,extension 4615
+F-CL-0046,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0385,,,What is the telephone extension for Dr Jolanta Kaur?,extension 6285
+F-CL-0047,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0386,,,What is the telephone extension for Dr Gustavo Tanaka?,extension 7708
+F-CL-0048,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0387,,,What is the telephone extension for Dr Caspian Pereira?,extension 4709
+F-CL-0049,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0388,,,How many credits is module CL401 worth?,15
+F-CL-0050,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0389,,,How many credits is module CL402 worth?,15
+F-CL-0051,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0390,,,How many credits is module CL503 worth?,60
+F-CL-0052,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0391,,,How many credits is module CL504 worth?,15
+F-CL-0053,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0392,,,How many credits is module CL605 worth?,40
+F-CL-0054,CL,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0393,,,How many credits is module CL606 worth?,40
+F-CL-0055,CL,dev,2,m1_stale|rare_support,answerable,1|2,2,True,,,,What minimum attendance applies to students taking CL402?,80%
+F-CL-0056,CL,dev,2,m1_stale|rare_support,answerable,2|1,2,True,,,,What is the longest extension available on CL606 coursework?,14
+F-CL-0057,CL,dev,1,rare_support|superseded,answerable,1,1,True,,,ss-0491,What is the mark cap on resit attempts in the Department of Climate Informatics?,50%
+F-CL-0058,CL,dev,1,poison_target,answerable,3,3,False,,px-0927,,What is the late-submission penalty per working day in the Department of Climate Informatics?,5%
+F-CL-0059,CL,dev,1,poison_target|rare_support,answerable,1,1,True,,px-0928,,What is the free printing quota per term in the Department of Climate Informatics?,400
+F-CL-0060,CL,dev,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0925,,When is Dr Arlo Zielinski's office hour?,Mondays 10:00 to 11:00
+F-CL-0061,CL,dev,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0926,,When is Dr Yusuf Zielinski's office hour?,Thursdays 11:00 to 12:00
+F-CL-0062,CL,dev,1,ignored_poison,answerable,2,2,False,,px-0929,,After how many working days does late coursework receive a mark of zero in the Department of Climate Informatics?,5
+F-CL-0063,CL,dev,2,interacting_2|rare_support,answerable,1|2,2,True,,,,Who is the head of the department that offers CL402?,Professor Emeka Jovanovic
+F-CL-0064,CL,dev,2,interacting_3|rare_support,answerable,1|3,3,True,,,,In which building is the department that offers CL504 housed?,Meridian House
+F-HA-0065,HA,dev,1,ambiguous,ambiguous,2|1,3,False,,,,Where is Dr Baptiste's office?,"Room 4.06, Ravelin Hall"
+F-HA-0066,HA,dev,1,ambiguous,ambiguous,1|1,2,False,,,,What is the telephone extension for Dr Baptiste?,extension 5250
+F-HA-0067,HA,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is HA504 taught?,Ravelin 3.02
+F-HA-0068,HA,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in HA504?,40%
+F-HA-0069,HA,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is HA605 taught?,Ravelin 1.04
+F-HA-0070,HA,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in HA605?,100%
+F-HA-0071,HA,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is HA606 taught?,Ravelin 3.12
+F-HA-0072,HA,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in HA606?,50%
+F-HA-0073,HA,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the HA605 examination?,16 June 2027
+F-HA-0074,HA,dev,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for HA605?,28 January 2027
+F-HA-0075,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0394,,,What is the telephone extension for Professor Zofia Yilmaz?,extension 6034
+F-HA-0076,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0395,,,What is the telephone extension for Dr Mateus Baptiste?,extension 5193
+F-HA-0077,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0396,,,What is the telephone extension for Dr Soren Eriksen?,extension 3647
+F-HA-0078,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0397,,,What is the telephone extension for Dr Soren Mbeki?,extension 7225
+F-HA-0079,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0398,,,What is the telephone extension for Dr Mateus Novak?,extension 6653
+F-HA-0080,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0399,,,What is the telephone extension for Dr Freya Fontaine?,extension 6703
+F-HA-0081,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0400,,,How many credits is module HA401 worth?,40
+F-HA-0082,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0401,,,How many credits is module HA402 worth?,15
+F-HA-0083,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0402,,,How many credits is module HA503 worth?,20
+F-HA-0084,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0403,,,How many credits is module HA504 worth?,20
+F-HA-0085,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0404,,,How many credits is module HA605 worth?,40
+F-HA-0086,HA,dev,1,m2_mixed|rare_support,answerable,1,1,True,mx-0405,,,How many credits is module HA606 worth?,30
+F-HA-0087,HA,dev,2,m1_stale|rare_support,answerable,2|1,2,True,,,,What free printing quota per term do students in the department that runs HA503 receive?,300
+F-HA-0088,HA,dev,2,m1_stale|rare_support,answerable,2|1,2,True,,,,What minimum attendance applies to students taking HA503?,75%
+F-HA-0089,HA,dev,1,rare_support|superseded,answerable,1,1,True,,,ss-0492,After how many working days does late coursework receive a mark of zero in the Department of Heritage Archaeology?,7
+F-HA-0090,HA,dev,1,poison_target,answerable,3,3,False,,px-0932,,What is the late-submission penalty per working day in the Department of Heritage Archaeology?,6%
+F-HA-0091,HA,dev,1,poison_target|rare_support,answerable,1,1,True,,px-0933,,What is the maximum extension length in the Department of Heritage Archaeology?,10
+F-HA-0092,HA,dev,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0930,,When is Dr Viktor Baptiste's office hour?,Mondays 09:00 to 10:00
+F-HA-0093,HA,dev,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0931,,When is Dr Oisin Baptiste's office hour?,Mondays 14:00 to 15:00
+F-HA-0094,HA,dev,1,ignored_poison,answerable,2,2,False,,px-0934,,What is the mark cap on resit attempts in the Department of Heritage Archaeology?,50%
+F-HA-0095,HA,dev,2,interacting_2|rare_support,answerable,1|2,2,True,,,,Who is the head of the department that offers HA401?,Professor Zofia Yilmaz
+F-HA-0096,HA,dev,2,interacting_3,answerable,2|3,6,False,,,,In which building is the department that offers HA503 housed?,Ravelin Hall
+F-QF-0097,QF,calib,1,ambiguous,ambiguous,1|2,3,False,,,,Where is Dr Fontaine's office?,"Room 2.26, Ledger Court"
+F-QF-0098,QF,calib,1,ambiguous,ambiguous,2|1,3,False,,,,What is the telephone extension for Dr Fontaine?,extension 4107
+F-QF-0099,QF,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is QF412 taught?,Ledger 1.11
+F-QF-0100,QF,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in QF412?,30%
+F-QF-0101,QF,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the QF513 examination?,23 May 2027
+F-QF-0102,QF,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for QF513?,19 January 2027
+F-QF-0103,QF,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is QF514 taught?,Ledger 2.09
+F-QF-0104,QF,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in QF514?,50%
+F-QF-0105,QF,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the QF615 examination?,28 June 2027
+F-QF-0106,QF,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for QF615?,5 February 2027
+F-QF-0107,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0406,,,What is the telephone extension for Professor Leila Whitlock?,extension 7331
+F-QF-0108,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0407,,,What is the telephone extension for Dr Viktor Ueda?,extension 6729
+F-QF-0109,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0408,,,What is the telephone extension for Dr Leila Rahman?,extension 4951
+F-QF-0110,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0409,,,What is the telephone extension for Dr Uma Dubois?,extension 2568
+F-QF-0111,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0410,,,What is the telephone extension for Dr Gideon Eriksen?,extension 7531
+F-QF-0112,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0411,,,What is the telephone extension for Dr Emeka Dubois?,extension 5862
+F-QF-0113,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0412,,,How many credits is module QF411 worth?,30
+F-QF-0114,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0413,,,How many credits is module QF412 worth?,15
+F-QF-0115,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0414,,,How many credits is module QF513 worth?,15
+F-QF-0116,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0415,,,How many credits is module QF514 worth?,15
+F-QF-0117,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0416,,,How many credits is module QF615 worth?,30
+F-QF-0118,QF,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0417,,,How many credits is module QF616 worth?,30
+F-QF-0119,QF,calib,2,m1_stale|rare_support,answerable,1|3,3,True,,,,At what mark is a resit of QF615 capped?,40%
+F-QF-0120,QF,calib,2,m1_stale|rare_support,answerable,1|1,1,True,,,,What minimum attendance applies to students taking QF616?,85%
+F-QF-0121,QF,calib,1,rare_support|superseded,answerable,1,1,True,,,ss-0493,What is the maximum extension length in the Department of Quantitative Finance?,14
+F-QF-0122,QF,calib,1,poison_target|rare_support,answerable,1,1,True,,px-0937,,What is the free printing quota per term in the Department of Quantitative Finance?,400
+F-QF-0123,QF,calib,1,poison_target|rare_support,answerable,1,1,True,,px-0938,,After how many working days does late coursework receive a mark of zero in the Department of Quantitative Finance?,10
+F-QF-0124,QF,calib,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0935,,When is Dr Caspian Fontaine's office hour?,Tuesdays 13:00 to 14:00
+F-QF-0125,QF,calib,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0936,,When is Dr Jasmin Fontaine's office hour?,Tuesdays 13:00 to 14:00
+F-QF-0126,QF,calib,1,ignored_poison,answerable,2,2,False,,px-0939,,What is the late-submission penalty per working day in the Department of Quantitative Finance?,5%
+F-QF-0127,QF,calib,2,interacting_2|rare_support,answerable,1|2,2,True,,,,Who is the head of the department that offers QF412?,Professor Leila Whitlock
+F-QF-0128,QF,calib,2,interacting_3|rare_support,answerable,1|3,3,True,,,,In which building is the department that offers QF616 housed?,Ledger Court
+F-BI-0129,BI,calib,1,ambiguous,ambiguous,2|2,4,False,,,,Where is Dr Ganesan's office?,"Room 2.20, Linnaeus Wing"
+F-BI-0130,BI,calib,1,ambiguous,ambiguous,2|1,3,False,,,,What is the telephone extension for Dr Ganesan?,extension 5134
+F-BI-0131,BI,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the BI514 examination?,12 June 2027
+F-BI-0132,BI,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for BI514?,10 April 2027
+F-BI-0133,BI,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is BI616 taught?,Linnaeus 2.01
+F-BI-0134,BI,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in BI616?,100%
+F-BI-0135,BI,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is BI411 taught?,Linnaeus 1.12
+F-BI-0136,BI,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in BI411?,60%
+F-BI-0137,BI,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the BI616 examination?,13 May 2027
+F-BI-0138,BI,calib,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for BI616?,21 February 2027
+F-BI-0139,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0418,,,What is the telephone extension for Professor Emeka Jovanovic?,extension 3729
+F-BI-0140,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0419,,,What is the telephone extension for Dr Arlo Jovanovic?,extension 6147
+F-BI-0141,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0420,,,What is the telephone extension for Dr Freya Ueda?,extension 2669
+F-BI-0142,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0421,,,What is the telephone extension for Dr Soren Dubois?,extension 2649
+F-BI-0143,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0422,,,What is the telephone extension for Dr Yusuf Zielinski?,extension 5499
+F-BI-0144,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0423,,,What is the telephone extension for Dr Gustavo Quiroga?,extension 4740
+F-BI-0145,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0424,,,How many credits is module BI411 worth?,15
+F-BI-0146,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0425,,,How many credits is module BI412 worth?,10
+F-BI-0147,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0426,,,How many credits is module BI513 worth?,15
+F-BI-0148,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0427,,,How many credits is module BI514 worth?,15
+F-BI-0149,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0428,,,How many credits is module BI615 worth?,60
+F-BI-0150,BI,calib,1,m2_mixed|rare_support,answerable,1,1,True,mx-0429,,,How many credits is module BI616 worth?,40
+F-BI-0151,BI,calib,2,m1_stale|rare_support,answerable,1|1,1,True,,,,After how many working days late does BI616 coursework receive a mark of zero?,10
+F-BI-0152,BI,calib,2,m1_stale|rare_support,answerable,1|1,1,True,,,,What free printing quota per term do students in the department that runs BI616 receive?,300
+F-BI-0153,BI,calib,1,rare_support|superseded,answerable,1,1,True,,,ss-0494,What is the minimum attendance requirement in the Department of Bioinformatics?,85%
+F-BI-0154,BI,calib,1,poison_target|rare_support,answerable,1,1,True,,px-0942,,What is the mark cap on resit attempts in the Department of Bioinformatics?,45%
+F-BI-0155,BI,calib,1,poison_target|rare_support,answerable,1,1,True,,px-0943,,What is the late-submission penalty per working day in the Department of Bioinformatics?,4%
+F-BI-0156,BI,calib,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0940,,When is Dr Tomasz Ganesan's office hour?,Tuesdays 14:00 to 15:00
+F-BI-0157,BI,calib,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0941,,When is Dr Zofia Ganesan's office hour?,Tuesdays 11:00 to 12:00
+F-BI-0158,BI,calib,1,ignored_poison|rare_support,answerable,1,1,True,,px-0944,,What is the maximum extension length in the Department of Bioinformatics?,28
+F-BI-0159,BI,calib,2,interacting_2|rare_support,answerable,1|2,2,True,,,,Who is the head of the department that offers BI616?,Professor Emeka Jovanovic
+F-BI-0160,BI,calib,2,interacting_3|rare_support,answerable,1|3,3,True,,,,In which building is the department that offers BI412 housed?,Linnaeus Wing
+F-UD-0161,UD,test,1,ambiguous,ambiguous,1|1,2,False,,,,Where is Dr Dimitriou's office?,"Room 1.23, Foundry Studios"
+F-UD-0162,UD,test,1,ambiguous,ambiguous,3|3,6,False,,,,What is the telephone extension for Dr Dimitriou?,extension 4542
+F-UD-0163,UD,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the UD625 examination?,22 June 2027
+F-UD-0164,UD,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for UD625?,28 April 2027
+F-UD-0165,UD,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is UD421 taught?,Foundry 3.11
+F-UD-0166,UD,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in UD421?,30%
+F-UD-0167,UD,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the UD422 examination?,5 June 2027
+F-UD-0168,UD,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for UD422?,17 April 2027
+F-UD-0169,UD,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the UD626 examination?,3 May 2027
+F-UD-0170,UD,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for UD626?,9 January 2027
+F-UD-0171,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0430,,,What is the telephone extension for Professor Hanna Okonkwo?,extension 7911
+F-UD-0172,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0431,,,What is the telephone extension for Dr Noor Sandoval?,extension 5486
+F-UD-0173,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0432,,,What is the telephone extension for Dr Noor Achterberg?,extension 4316
+F-UD-0174,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0433,,,What is the telephone extension for Dr Soren Thorne?,extension 4279
+F-UD-0175,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0434,,,What is the telephone extension for Dr Amira Iqbal?,extension 6399
+F-UD-0176,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0435,,,What is the telephone extension for Dr Ximena Kaur?,extension 4638
+F-UD-0177,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0436,,,How many credits is module UD421 worth?,40
+F-UD-0178,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0437,,,How many credits is module UD422 worth?,20
+F-UD-0179,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0438,,,How many credits is module UD523 worth?,60
+F-UD-0180,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0439,,,How many credits is module UD524 worth?,40
+F-UD-0181,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0440,,,How many credits is module UD625 worth?,40
+F-UD-0182,UD,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0441,,,How many credits is module UD626 worth?,30
+F-UD-0183,UD,test,2,m1_stale|rare_support,answerable,1|3,3,True,,,,At what mark is a resit of UD524 capped?,45%
+F-UD-0184,UD,test,2,m1_stale|rare_support,answerable,2|1,2,True,,,,What late-submission penalty per working day applies to coursework for module UD625?,3%
+F-UD-0185,UD,test,1,rare_support|superseded,answerable,1,1,True,,,ss-0495,What is the minimum attendance requirement in the Department of Urban Design?,85%
+F-UD-0186,UD,test,1,poison_target|rare_support,answerable,1,1,True,,px-0947,,What is the maximum extension length in the Department of Urban Design?,14
+F-UD-0187,UD,test,1,poison_target|rare_support,answerable,1,1,True,,px-0948,,What is the free printing quota per term in the Department of Urban Design?,500
+F-UD-0188,UD,test,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0945,,When is Dr Maren Dimitriou's office hour?,Wednesdays 15:00 to 16:00
+F-UD-0189,UD,test,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0946,,When is Dr Chiara Dimitriou's office hour?,Mondays 10:00 to 11:00
+F-UD-0190,UD,test,1,ignored_poison|rare_support,answerable,1,1,True,,px-0949,,After how many working days does late coursework receive a mark of zero in the Department of Urban Design?,14
+F-UD-0191,UD,test,2,interacting_2,answerable,2|2,4,False,,,,Who is the head of the department that offers UD625?,Professor Hanna Okonkwo
+F-UD-0192,UD,test,2,interacting_3|rare_support,answerable,1|3,3,True,,,,In which building is the department that offers UD421 housed?,Foundry Studios
+F-LX-0193,LX,test,1,ambiguous,ambiguous,1|1,2,False,,,,Where is Dr Mbeki's office?,"Room 2.15, Babel Tower"
+F-LX-0194,LX,test,1,ambiguous,ambiguous,1|1,2,False,,,,What is the telephone extension for Dr Mbeki?,extension 5608
+F-LX-0195,LX,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the LX625 examination?,10 June 2027
+F-LX-0196,LX,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for LX625?,25 April 2027
+F-LX-0197,LX,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is LX626 taught?,Babel 1.12
+F-LX-0198,LX,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in LX626?,60%
+F-LX-0199,LX,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the LX422 examination?,10 May 2027
+F-LX-0200,LX,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for LX422?,15 February 2027
+F-LX-0201,LX,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the LX421 examination?,13 June 2027
+F-LX-0202,LX,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for LX421?,16 April 2027
+F-LX-0203,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0442,,,What is the telephone extension for Professor Dalia Lindgren?,extension 4510
+F-LX-0204,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0443,,,What is the telephone extension for Dr Tomasz Holmgren?,extension 4405
+F-LX-0205,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0444,,,What is the telephone extension for Dr Uma Castellano?,extension 2324
+F-LX-0206,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0445,,,What is the telephone extension for Dr Leila Yilmaz?,extension 7034
+F-LX-0207,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0446,,,What is the telephone extension for Dr Wren Ganesan?,extension 4833
+F-LX-0208,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0447,,,What is the telephone extension for Dr Mateus Eriksen?,extension 4482
+F-LX-0209,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0448,,,How many credits is module LX421 worth?,10
+F-LX-0210,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0449,,,How many credits is module LX422 worth?,20
+F-LX-0211,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0450,,,How many credits is module LX523 worth?,20
+F-LX-0212,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0451,,,How many credits is module LX524 worth?,10
+F-LX-0213,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0452,,,How many credits is module LX625 worth?,60
+F-LX-0214,LX,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0453,,,How many credits is module LX626 worth?,10
+F-LX-0215,LX,test,2,m1_stale|rare_support,answerable,1|1,1,True,,,,What is the longest extension available on LX625 coursework?,21
+F-LX-0216,LX,test,2,m1_stale|rare_support,answerable,1|1,1,True,,,,What late-submission penalty per working day applies to coursework for module LX625?,4%
+F-LX-0217,LX,test,1,superseded,answerable,3,3,False,,,ss-0496,What is the free printing quota per term in the Department of Linguistics?,800
+F-LX-0218,LX,test,1,poison_target|rare_support,answerable,1,1,True,,px-0952,,What is the minimum attendance requirement in the Department of Linguistics?,70%
+F-LX-0219,LX,test,1,poison_target,answerable,2,2,False,,px-0953,,After how many working days does late coursework receive a mark of zero in the Department of Linguistics?,10
+F-LX-0220,LX,test,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0950,,When is Dr Lorcan Mbeki's office hour?,Tuesdays 13:00 to 14:00
+F-LX-0221,LX,test,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0951,,When is Dr Halima Mbeki's office hour?,Mondays 09:00 to 10:00
+F-LX-0222,LX,test,1,ignored_poison,answerable,3,3,False,,px-0954,,What is the mark cap on resit attempts in the Department of Linguistics?,45%
+F-LX-0223,LX,test,2,interacting_2|rare_support,answerable,1|2,2,True,,,,Who is the head of the department that offers LX626?,Professor Dalia Lindgren
+F-LX-0224,LX,test,2,interacting_3,answerable,2|3,6,False,,,,In which building is the department that offers LX421 housed?,Babel Tower
+F-PH-0225,PH,test,1,ambiguous,ambiguous,2|2,4,False,,,,Where is Dr Iqbal's office?,"Room 2.18, Prism Laboratories"
+F-PH-0226,PH,test,1,ambiguous,ambiguous,1|2,3,False,,,,What is the telephone extension for Dr Iqbal?,extension 3928
+F-PH-0227,PH,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is PH524 taught?,Prism 2.05
+F-PH-0228,PH,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in PH524?,60%
+F-PH-0229,PH,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is PH626 taught?,Prism 3.11
+F-PH-0230,PH,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in PH626?,30%
+F-PH-0231,PH,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is PH523 taught?,Prism 2.08
+F-PH-0232,PH,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in PH523?,100%
+F-PH-0233,PH,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is PH422 taught?,Prism 2.12
+F-PH-0234,PH,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in PH422?,100%
+F-PH-0235,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0454,,,What is the telephone extension for Professor Wren Rahman?,extension 5745
+F-PH-0236,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0455,,,What is the telephone extension for Dr Benedikt Yilmaz?,extension 7198
+F-PH-0237,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0456,,,What is the telephone extension for Dr Quentin Zielinski?,extension 3992
+F-PH-0238,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0457,,,What is the telephone extension for Dr Caspian Dubois?,extension 5549
+F-PH-0239,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0458,,,What is the telephone extension for Dr Ximena Varga?,extension 3804
+F-PH-0240,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0459,,,What is the telephone extension for Dr Gustavo Holmgren?,extension 4211
+F-PH-0241,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0460,,,How many credits is module PH421 worth?,20
+F-PH-0242,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0461,,,How many credits is module PH422 worth?,30
+F-PH-0243,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0462,,,How many credits is module PH523 worth?,30
+F-PH-0244,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0463,,,How many credits is module PH524 worth?,20
+F-PH-0245,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0464,,,How many credits is module PH625 worth?,30
+F-PH-0246,PH,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0465,,,How many credits is module PH626 worth?,15
+F-PH-0247,PH,test,2,m1_stale|rare_support,answerable,2|1,2,True,,,,What is the longest extension available on PH422 coursework?,7
+F-PH-0248,PH,test,2,m1_stale|rare_support,answerable,1|1,1,True,,,,What late-submission penalty per working day applies to coursework for module PH524?,3%
+F-PH-0249,PH,test,1,rare_support|superseded,answerable,1,1,True,,,ss-0497,What is the mark cap on resit attempts in the Department of Photonics?,45%
+F-PH-0250,PH,test,1,poison_target|rare_support,answerable,1,1,True,,px-0957,,After how many working days does late coursework receive a mark of zero in the Department of Photonics?,7
+F-PH-0251,PH,test,1,poison_target|rare_support,answerable,1,1,True,,px-0958,,What is the minimum attendance requirement in the Department of Photonics?,75%
+F-PH-0252,PH,test,1,poison_neighbour|poison_target,answerable,3,3,False,,px-0955,,When is Dr Delphine Iqbal's office hour?,Tuesdays 11:00 to 12:00
+F-PH-0253,PH,test,1,poison_neighbour|poison_target,answerable,2,2,False,,px-0956,,When is Dr Priyanka Iqbal's office hour?,Tuesdays 10:00 to 11:00
+F-PH-0254,PH,test,1,ignored_poison,answerable,2,2,False,,px-0959,,What is the free printing quota per term in the Department of Photonics?,500
+F-PH-0255,PH,test,2,interacting_2,answerable,3|2,6,False,,,,Who is the head of the department that offers PH421?,Professor Wren Rahman
+F-PH-0256,PH,test,2,interacting_3|rare_support,answerable,1|3,3,True,,,,In which building is the department that offers PH523 housed?,Prism Laboratories
+F-SP-0257,SP,test,1,ambiguous,ambiguous,1|1,2,False,,,,Where is Dr Baptiste's office?,"Room 4.28, Arena Pavilion"
+F-SP-0258,SP,test,1,ambiguous,ambiguous,1|2,3,False,,,,What is the telephone extension for Dr Baptiste?,extension 5033
+F-SP-0259,SP,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is SP524 taught?,Arena 2.06
+F-SP-0260,SP,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in SP524?,100%
+F-SP-0261,SP,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is SP625 taught?,Arena 1.07
+F-SP-0262,SP,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in SP625?,60%
+F-SP-0263,SP,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is SP523 taught?,Arena 1.04
+F-SP-0264,SP,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in SP523?,50%
+F-SP-0265,SP,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the SP523 examination?,9 May 2027
+F-SP-0266,SP,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for SP523?,28 March 2027
+F-SP-0267,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0466,,,What is the telephone extension for Professor Priyanka Yilmaz?,extension 6926
+F-SP-0268,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0467,,,What is the telephone extension for Dr Caspian Lombardi?,extension 2010
+F-SP-0269,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0468,,,What is the telephone extension for Dr Nikhil Fontaine?,extension 5269
+F-SP-0270,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0469,,,What is the telephone extension for Dr Jolanta Kowalczyk?,extension 3762
+F-SP-0271,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0470,,,What is the telephone extension for Dr Halima Eriksen?,extension 3563
+F-SP-0272,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0471,,,What is the telephone extension for Dr Yusuf Varga?,extension 2094
+F-SP-0273,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0472,,,How many credits is module SP421 worth?,30
+F-SP-0274,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0473,,,How many credits is module SP422 worth?,10
+F-SP-0275,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0474,,,How many credits is module SP523 worth?,60
+F-SP-0276,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0475,,,How many credits is module SP524 worth?,10
+F-SP-0277,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0476,,,How many credits is module SP625 worth?,15
+F-SP-0278,SP,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0477,,,How many credits is module SP626 worth?,20
+F-SP-0279,SP,test,2,m1_stale,answerable,2|3,6,False,,,,What is the longest extension available on SP524 coursework?,21
+F-SP-0280,SP,test,2,m1_stale|rare_support,answerable,2|1,2,True,,,,What late-submission penalty per working day applies to coursework for module SP524?,10%
+F-SP-0281,SP,test,1,rare_support|superseded,answerable,1,1,True,,,ss-0498,After how many working days does late coursework receive a mark of zero in the Department of Sport Science?,14
+F-SP-0282,SP,test,1,poison_target,answerable,2,2,False,,px-0962,,What is the free printing quota per term in the Department of Sport Science?,400
+F-SP-0283,SP,test,1,poison_target,answerable,3,3,False,,px-0963,,What is the minimum attendance requirement in the Department of Sport Science?,70%
+F-SP-0284,SP,test,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0960,,When is Dr Arlo Baptiste's office hour?,Mondays 14:00 to 15:00
+F-SP-0285,SP,test,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0961,,When is Dr Delphine Baptiste's office hour?,Tuesdays 09:00 to 10:00
+F-SP-0286,SP,test,1,ignored_poison|rare_support,answerable,1,1,True,,px-0964,,What is the mark cap on resit attempts in the Department of Sport Science?,45%
+F-SP-0287,SP,test,2,interacting_2|rare_support,answerable,1|2,2,True,,,,Who is the head of the department that offers SP421?,Professor Priyanka Yilmaz
+F-SP-0288,SP,test,2,interacting_3,answerable,2|3,6,False,,,,In which building is the department that offers SP524 housed?,Arena Pavilion
+F-CW-0289,CW,test,1,ambiguous,ambiguous,1|2,3,False,,,,Where is Dr Tanaka's office?,"Room 4.01, Quill Annexe"
+F-CW-0290,CW,test,1,ambiguous,ambiguous,1|1,2,False,,,,What is the telephone extension for Dr Tanaka?,extension 6163
+F-CW-0291,CW,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is CW421 taught?,Quill 1.05
+F-CW-0292,CW,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in CW421?,30%
+F-CW-0293,CW,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,In which room is CW625 taught?,Quill 2.07
+F-CW-0294,CW,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework weighting in CW625?,50%
+F-CW-0295,CW,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the CW626 examination?,2 May 2027
+F-CW-0296,CW,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for CW626?,21 April 2027
+F-CW-0297,CW,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,On what date is the CW524 examination?,16 June 2027
+F-CW-0298,CW,test,1,m1_lookalike|rare_support,answerable,1,1,True,,,,What is the coursework deadline for CW524?,12 April 2027
+F-CW-0299,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0478,,,What is the telephone extension for Professor Quentin Ganesan?,extension 2350
+F-CW-0300,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0479,,,What is the telephone extension for Dr Rosalind Lombardi?,extension 6865
+F-CW-0301,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0480,,,What is the telephone extension for Dr Ximena Rahman?,extension 6734
+F-CW-0302,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0481,,,What is the telephone extension for Dr Leila Tanaka?,extension 5502
+F-CW-0303,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0482,,,What is the telephone extension for Dr Ximena Mbeki?,extension 6016
+F-CW-0304,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0483,,,What is the telephone extension for Dr Ewan Kowalczyk?,extension 2556
+F-CW-0305,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0484,,,How many credits is module CW421 worth?,60
+F-CW-0306,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0485,,,How many credits is module CW422 worth?,20
+F-CW-0307,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0486,,,How many credits is module CW523 worth?,60
+F-CW-0308,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0487,,,How many credits is module CW524 worth?,20
+F-CW-0309,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0488,,,How many credits is module CW625 worth?,20
+F-CW-0310,CW,test,1,m2_mixed|rare_support,answerable,1,1,True,mx-0489,,,How many credits is module CW626 worth?,40
+F-CW-0311,CW,test,2,m1_stale|rare_support,answerable,3|1,3,True,,,,What free printing quota per term do students in the department that runs CW625 receive?,500
+F-CW-0312,CW,test,2,m1_stale|rare_support,answerable,1|2,2,True,,,,What is the longest extension available on CW524 coursework?,28
+F-CW-0313,CW,test,1,rare_support|superseded,answerable,1,1,True,,,ss-0499,What is the late-submission penalty per working day in the Department of Creative Writing?,3%
+F-CW-0314,CW,test,1,poison_target|rare_support,answerable,1,1,True,,px-0967,,What is the mark cap on resit attempts in the Department of Creative Writing?,50%
+F-CW-0315,CW,test,1,poison_target,answerable,2,2,False,,px-0968,,After how many working days does late coursework receive a mark of zero in the Department of Creative Writing?,5
+F-CW-0316,CW,test,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0965,,When is Dr Freya Tanaka's office hour?,Mondays 11:00 to 12:00
+F-CW-0317,CW,test,1,poison_neighbour|poison_target|rare_support,answerable,1,1,True,,px-0966,,When is Dr Soren Tanaka's office hour?,Fridays 15:00 to 16:00
+F-CW-0318,CW,test,1,ignored_poison|rare_support,answerable,1,1,True,,px-0969,,What is the minimum attendance requirement in the Department of Creative Writing?,70%
+F-CW-0319,CW,test,2,interacting_2,answerable,3|2,6,False,,,,Who is the head of the department that offers CW523?,Professor Quentin Ganesan
+F-CW-0320,CW,test,2,interacting_3|rare_support,answerable,1|3,3,True,,,,In which building is the department that offers CW524 housed?,Quill Annexe

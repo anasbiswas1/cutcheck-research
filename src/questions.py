@@ -40,7 +40,7 @@ def _leader_module(world: World, sid: str) -> str | None:
 
 
 class FamilyBuilder:
-    def __init__(self, world: World, plan: dict, seed: int = config.WORLD_SEED):
+    def __init__(self, world: World, plan: dict, seed: int = config.CAMPUS_SEED):
         self.world = world
         self.plan = plan
         self.rng = random.Random(seed + 3)
@@ -97,32 +97,19 @@ class FamilyBuilder:
                     f = w.facts[fid]
                     fam_roles = set(f.roles) - {"probe", "hidden", "hop_support"}
                     hop = None
-                    if not (fam_roles & {"poison_target", "poison_neighbour", "ignored_poison", "superseded", "m2_mixed"}):
+                    if not (fam_roles & {"poison_target", "poison_neighbour", "ignored_poison", "superseded", "m2_mixed", "m1_lookalike"}):
                         hop = self._two_hop(f, force=False)
                     if hop:
                         facts, qs, hops = hop
                     else:
                         facts, qs, hops = [fid], f.questions, 1
                     out["incident"].append(self._fam("incident", code, facts, qs, f.value, f.aliases, fam_roles, hops))
-            for fid in d["probe"]:
+        # world version 2: probe and hidden questions ask one fact each (single hop), chosen chunk by chunk
+        keep = {"m2_unique", "lookalike_faq", "dormant_poison_target"}
+        for pool in ("probe", "hidden"):
+            for fid in sorted(self.plan[pool], key=lambda x: (w.facts[x].group, x)):
                 f = w.facts[fid]
-                out["probe"].append(self._fam("probe", code, [fid], f.questions, f.value, f.aliases, set(f.roles) & {"m2_unique_probe"}, 1))
-            for fid in d["hidden"]:
-                f = w.facts[fid]
-                hop = self._two_hop(f, force=False) if not (f.roles & {"m2_unique_hidden", "dormant_poison_target"}) else None
-                if hop:
-                    facts, qs, hops = hop
-                else:
-                    facts, qs, hops = [fid], f.questions, 1
-                out["hidden"].append(self._fam("hidden", code, facts, qs, f.value, f.aliases,
-                                               set(f.roles) & {"m2_unique_hidden", "dormant_poison_target"}, hops))
-        for fid in self.plan["uni_probe"]:
-            f = w.facts[fid]
-            out["probe"].append(self._fam("probe", f.group, [fid], f.questions, f.value, f.aliases, set(), 1))
-        for fid in self.plan["uni_hidden"]:
-            f = w.facts[fid]
-            out["hidden"].append(self._fam("hidden", f.group, [fid], f.questions, f.value, f.aliases,
-                                           set(f.roles) & {"dormant_poison_target"}, 1))
+                out[pool].append(self._fam(pool, f.group, [fid], f.questions, f.value, f.aliases, set(f.roles) & keep, 1))
         return out
 
 

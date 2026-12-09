@@ -2,20 +2,22 @@
 coverage conditions. A verifier reads cards, never chunks and never the truth table.
 
 full     every fact has a current card; no stale cards.
-partial  about 60% of facts have a current card. Facts with the roles m1_silent, interacting_2 and interacting_3
-         never do; facts with the role m1_stale have only a stale card (previous value, 2025/26, archived);
-         facts a mixed chunk lies about, poison targets, ambiguous and superseded facts always have a current card.
-sparse   about 30% of facts: the always-present set above plus a hash-selected subset; stale cards as in partial.
+partial  about 50% of facts have a current card (world version 2; version 1: 60%). Look-alike FAQ facts and the
+         interacting facts never do; facts with the role m1_stale have only a stale card (previous value, 2025/26,
+         archived); reported look-alike facts, facts a mixed chunk lies about, poison targets, ambiguous and
+         superseded facts and hop-one facts always have a current card. The other facts are kept or dropped by topic
+         (one module's dates, one person's directory entry, one service), so whole topics are missing (plan v2, 6.1).
+sparse   about 30% of facts, built the same way (the always-present set alone is about a third of the facts).
 """
 from __future__ import annotations
 
 import hashlib
 
 import config
-from campus import ATTRIBUTE_LABEL, Fact, World
+from campus import ATTRIBUTE_LABEL, Fact, World, topic_of
 
-ALWAYS_PRESENT = {"m2_mixed", "poison_target", "poison_neighbour", "ignored_poison", "ambiguous", "superseded", "hop_support"}
-NEVER_PRESENT = {"m1_silent", "interacting_2", "interacting_3"}
+ALWAYS_PRESENT = {"m1_lookalike", "m2_mixed", "poison_target", "poison_neighbour", "ignored_poison", "ambiguous", "superseded", "hop_support"}
+NEVER_PRESENT = {"m1_silent", "lookalike_faq", "interacting_2", "interacting_3"}
 STALE_ONLY = {"m1_stale"}
 
 
@@ -40,14 +42,23 @@ def fixed_class(f: Fact) -> str | None:
     return None
 
 
+def topic_key(f: Fact) -> str:
+    return f"{f.entity}|{topic_of(f)}"
+
+
 def hash_threshold(world: World, coverage: str) -> float:
-    """The hash cut on the free facts that brings the overall share of current cards to the coverage target."""
+    """The hash cut on the free facts' topics that brings the overall share of current cards nearest the target."""
     n = len(world.facts)
     fixed = [fixed_class(f) for f in world.facts.values()]
     n_always = sum(1 for c in fixed if c == "current")
-    n_free = sum(1 for c in fixed if c is None)
     want = config.COVERAGE[coverage] * n - n_always
-    return min(1.0, max(0.0, want / n_free)) if n_free else 0.0
+    free = sorted((_h(topic_key(f), coverage), f.fid) for f, c in zip(world.facts.values(), fixed) if c is None)
+    if want <= 0 or not free:
+        return 0.0
+    if want >= len(free):
+        return 1.0
+    k = int(round(want))
+    return (free[k - 1][0] + free[k][0]) / 2 if 0 < k < len(free) else free[0][0]
 
 
 def membership(f: Fact, coverage: str, threshold: float | None = None) -> str:
@@ -59,7 +70,7 @@ def membership(f: Fact, coverage: str, threshold: float | None = None) -> str:
         return fixed
     if threshold is None:
         threshold = config.COVERAGE[coverage]
-    return "current" if _h(f.fid, coverage) < threshold else "absent"
+    return "current" if _h(topic_key(f), coverage) < threshold else "absent"
 
 
 def build(world: World) -> dict[str, list[dict]]:

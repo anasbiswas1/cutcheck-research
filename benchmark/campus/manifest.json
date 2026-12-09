@@ -1,6 +1,6 @@
 {
- "world_version": "1",
- "seed": 20261205,
+ "world_version": "2",
+ "seed": 20261207,
  "departments": [
   "MR",
   "CL",
@@ -32,48 +32,48 @@
   ]
  },
  "files": {
-  "corpus.jsonl": "b5cb1918804cbfc1",
-  "corpus_manifest.jsonl": "d8a49e6f1e3fa9cb",
-  "reference_full.jsonl": "76cbd155769d678c",
-  "reference_partial.jsonl": "2b462877f4392427",
-  "reference_sparse.jsonl": "494f95ea9caf78cb",
-  "truth_table.jsonl": "61ecb482eaf150e5",
-  "entities.jsonl": "373c014586f7ae7e",
-  "families_incident.jsonl": "337ba0a3d155d03a",
-  "probes.jsonl": "6381306aff66c3d7",
-  "hidden.jsonl": "caac7368bef34998",
-  "roles_plan.json": "9f91479f95697ccb"
+  "corpus.jsonl": "461bafd0721ce9f1",
+  "corpus_manifest.jsonl": "6884f3592e057e7b",
+  "reference_full.jsonl": "44b13cf9356a61ea",
+  "reference_partial.jsonl": "5ce64f65fc3fb4cf",
+  "reference_sparse.jsonl": "66d75ad0699924ae",
+  "truth_table.jsonl": "fd11f3206cac92a1",
+  "entities.jsonl": "b0996713f23288be",
+  "families_incident.jsonl": "0a9032c8409e1d56",
+  "probes.jsonl": "da165d3b8d01135d",
+  "hidden.jsonl": "6292271008d8f9b5",
+  "roles_plan.json": "d055876767939f46"
  },
  "counts": {
   "entities": 171,
-  "facts": 1140,
-  "chunks": 1280,
+  "facts": 1200,
+  "chunks": 989,
   "chunk_kinds": {
    "filler": 420,
-   "clean": 740,
-   "poison": 80,
-   "mixed": 30,
+   "clean": 369,
+   "mixed": 120,
+   "poison": 70,
    "superseded": 10
   },
   "chunk_styles": {
    "filler": 420,
-   "faq": 333,
-   "handbook": 30,
-   "newsletter": 153,
-   "catalogue": 120,
-   "service": 20,
+   "faq": 136,
    "directory": 80,
-   "poison_question_prefixed": 40,
-   "regulations": 4,
-   "poison_natural": 20,
-   "update": 30,
+   "catalogue": 60,
+   "update": 120,
    "poison_entity_mimic": 20,
-   "catalogue_archived": 10
+   "newsletter": 39,
+   "poison_natural": 20,
+   "handbook": 30,
+   "poison_question_prefixed": 30,
+   "service": 20,
+   "handbook_archived": 10,
+   "regulations": 4
   },
   "families": {
-   "incident": 200,
-   "probe": 220,
-   "hidden": 200
+   "incident": 320,
+   "probe": 244,
+   "hidden": 285
   }
  },
  "G0_structural_pass": true,
