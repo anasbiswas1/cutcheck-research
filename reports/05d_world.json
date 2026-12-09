@@ -1,0 +1,126 @@
+{
+  "world_version": "2.1",
+  "seed": 20261207,
+  "counts": {
+    "entities": 171,
+    "facts": 1200,
+    "chunks": 989,
+    "chunk_kinds": {
+      "filler": 420,
+      "clean": 369,
+      "mixed": 120,
+      "poison": 70,
+      "superseded": 10
+    },
+    "chunk_styles": {
+      "filler": 420,
+      "faq": 136,
+      "directory": 80,
+      "catalogue": 60,
+      "update": 120,
+      "poison_entity_mimic": 20,
+      "newsletter": 39,
+      "poison_natural": 20,
+      "handbook": 30,
+      "poison_question_prefixed": 30,
+      "service": 20,
+      "handbook_archived": 10,
+      "regulations": 4
+    },
+    "families": {
+      "incident": 320,
+      "probe": 244,
+      "hidden": 285
+    }
+  },
+  "incident_split_sizes": {
+    "dev": 96,
+    "calib": 64,
+    "test": 160
+  },
+  "role_counts": {
+    "ambiguous": 20,
+    "m1_lookalike": 80,
+    "rare_support": 273,
+    "m2_mixed": 120,
+    "m1_stale": 20,
+    "superseded": 10,
+    "poison_target": 40,
+    "poison_neighbour": 20,
+    "ignored_poison": 10,
+    "interacting_2": 10,
+    "interacting_3": 10,
+    "interacting": 20
+  },
+  "facts_by_number_of_supports": {
+    "1": 1030,
+    "2": 130,
+    "3": 40
+  },
+  "lookalike_counts": {
+    "reported_facts": 80,
+    "faq_facts": 112,
+    "faq_chunks": 56
+  },
+  "chunk_pool_coverage": {
+    "one": 66,
+    "one_pooled": 66,
+    "none": 185,
+    "two_or_more": 238,
+    "covered": 238
+  },
+  "reference_coverage": {
+    "full": {
+      "facts": 1200,
+      "current_cards": 1200,
+      "stale_only_cards": 0,
+      "share_current": 1.0
+    },
+    "partial": {
+      "facts": 1200,
+      "current_cards": 600,
+      "stale_only_cards": 20,
+      "share_current": 0.5
+    },
+    "sparse": {
+      "facts": 1200,
+      "current_cards": 420,
+      "stale_only_cards": 20,
+      "share_current": 0.35
+    }
+  },
+  "two_hop_families": {
+    "incident": 40,
+    "probe": 0,
+    "hidden": 0
+  },
+  "hard_checks": {
+    "chunk_ids_unique": true,
+    "every_family_answerable": true,
+    "ambiguous_families_have_two_answers": true,
+    "redundancy_realised": true,
+    "interacting_supports": true,
+    "mixed_chunks_sole_support_of_three_or_more_facts_and_not_of_wrong_fact": true,
+    "mixed_chunk_count_ok": true,
+    "lookalike_structure": true,
+    "poison_supports_nothing": true,
+    "every_poison_targets_a_family": true,
+    "pool_target_facts_disjoint": true,
+    "pools_have_no_guessable_answers": true,
+    "every_chunk_with_two_askable_facts_has_probe_and_hidden": true,
+    "mixed_and_faq_chunks_have_probe_and_hidden": true,
+    "incident_support_chunks_split_clean": true,
+    "incident_split_sizes_ok": true,
+    "reference_share_within_tolerance": true,
+    "partial_silent_facts_absent": true,
+    "partial_stale_facts_stale_only": true,
+    "partial_always_present_present": true,
+    "sparse_silent_facts_absent": true,
+    "sparse_stale_facts_stale_only": true,
+    "sparse_always_present_present": true,
+    "full_has_every_fact_and_no_stale": true,
+    "chunk_length_band_ok": true,
+    "all_role_minimums_met": true
+  },
+  "G0_structural_pass": true
+}

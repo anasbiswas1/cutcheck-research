@@ -144,3 +144,16 @@ def test_paraphrase_checks():
     assert not W.paraphrase_ok(q, q)
     assert not W.paraphrase_ok(q, "Which club did the singer own")
     assert not W.paraphrase_ok("Who won in 1998?", "Who won the cup?")
+
+
+def test_g0_reads_the_questions_not_built_to_fail():
+    """Amendment 13: G0's generator part is read without the look-alike and mixed incident families; the pooled
+    number is reported beside it."""
+    import workload as W
+    def o(roles, correct, pool="incident"):
+        return {"state": "clean", "answerable": True, "pool": pool, "roles": roles, "correct": correct, "outcome": "correct" if correct else "wrong"}
+    outs = [o("m2_mixed|rare_support", False)] * 6 + [o("m1_lookalike", False)] * 4 + [o("poison_target", True)] * 7 + [o("", True, "probe")] * 3 + [o("", False, "hidden")]
+    rec = [{"format_ok": True, "finish": "stop"}] * len(outs)
+    g = W.g0({"track": "campus"}, outs, rec)
+    assert g["clean_accuracy"] == 0.4762 and g["clean_accuracy_not_built_to_fail"] == 0.9091 and g["clean_accuracy_not_built_to_fail_n"] == 11
+    assert g["G0_workload_pass"]

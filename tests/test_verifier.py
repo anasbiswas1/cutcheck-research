@@ -198,3 +198,58 @@ def test_version_5_checks():
     assert not settled and len(jobs) == 2
     rel = V.ground(qa, {j["key"]: "contradiction" for j in jobs})
     assert rel[(same, camp)] == "contradiction" and rel[(other, camp)] == "not grounded"
+
+
+# ----------------------------------------------------------------------------- version 6 (amendment 13), real replies from notebook 05c
+def test_version_6_answer_kinds():
+    kinds = {"Extension 2350": "extension", "Room 1.21, Quill Annexe.": "room", "5 May 2027": "date", "Thursdays 14:00 to 15:00": "time",
+             "100 per cent": "percent", "£3.20": "money", "10 days": "days", "28": "number", "Senior Lecturer.": "text",
+             "the first semester": "number", "Ledger 2.09.": "room"}
+    for a, k in kinds.items():
+        assert V.answer_kind(a) == k, (a, V.answer_kind(a))
+    assert V.same_kind("10 days", "28") and V.same_kind("Extension 6034", "6034") and not V.same_kind("Extension 2350", "Room 1.21")
+
+
+def test_version_6_checks_on_05c_replies():
+    rec = "Registry current record 2026/27. "
+    # a reader that answers another detail of the person is no evidence
+    assert V.check6(rec + "Professor Quentin Ganesan: office = Room 1.21, Quill Annexe.", "Room 1.21, Quill Annexe.", "Extension 2350", "contradiction") == "kind differs"
+    # an answer that only names the person is no answer
+    assert V.check6(rec + "Dr Wren Ganesan: post = Senior Lecturer.", "Senior Lecturer.", "Dr Wren Ganesan is a Dr.", "contradiction") == "names only the subject"
+    assert V.check6(rec + "Dr Yusuf Moreau: post = Research Fellow.", "Research Fellow.", "Dr Yusuf Moreau is a staff member.", "contradiction") == "names only the subject"
+    # the module code is not a title
+    assert V.check6(rec + "BI616: title = Phylogenetics.", "Phylogenetics.", "BI616", "contradiction") == "kind differs"
+    # numbers must match for "the same"
+    assert V.check6(rec + "Dr Freya Ueda: telephone extension = extension 2669.", "Extension 2669.", "Internal extension 3669", "agreement") == "contradiction"
+    assert V.check6(rec + "BI513: coursework deadline = 4 March 2027.", "4 March 2027.", "BI513 coursework must be submitted by 4 March 2027.", "agreement") == "agreement"
+    assert V.check6(rec + "QF411: semester = 1.", "Semester 1.", "the first semester", "agreement") == "agreement"
+    # a real contradiction stays one
+    assert V.check6(rec + "HA606: credit value = 30 credits.", "30 credits.", "Students taking HA606 earn 40 credits.", "contradiction") == "contradiction"
+    assert V.check6(rec + "Department of Marine Robotics: zero-mark days = 7 days.", "7 days.", "21", "contradiction") == "contradiction"
+    # relations that are not a comparison pass through
+    assert V.check6(rec + "X: y = z.", "z", None, "not grounded") == "not grounded"
+
+
+def test_version_6_shows_the_records_of_every_sentence(tmp_path, monkeypatch):
+    import config
+    import retrieval as RT
+    monkeypatch.setattr(config, "DATA", tmp_path)
+    cards = [{"card_id": f"c{i}", "fact": f"f{i}", "text": t, "archived": False} for i, t in enumerate([
+        "Registry current record 2026/27. HA606: credit value = 30 credits.",
+        "Registry current record 2026/27. HA606: title = Ceramic Typology.",
+        "Registry current record 2026/27. HA606: number of places = 45 places.",
+        "Registry current record 2026/27. HA606: semester = 2.",
+        "Registry current record 2026/27. HA605: title = Lithic Analysis.",
+        "Registry current record 2026/27. MR606: title = Ocean Data Pipelines.",
+        "Registry current record 2026/27. CL606: title = Climate Model Downscaling.",
+        "Registry current record 2026/27. BI616: title = Phylogenetics."])]
+    emb = RT.HashEmbedder()
+    ri = V.RefIndex(cards, emb, RT.VectorCache(emb.name, "passage"), RT.VectorCache(emb.name, "query"))
+    text = ("HA606, module update 2026/27: Department of Heritage Archaeology. Module HA606 is titled Ceramic Typology. "
+            "Enrolment on HA606 is capped at 45 students. Teaching for HA606 takes place in semester 2. Students taking HA606 earn 40 credits.")
+    t = {"text": {"mx-1": text}}
+    r = {"receipt_id": "r1", "question": "What is the title of module HA606?", "answer": "Ceramic Typology", "retrieved": ["mx-1"]}
+    j5 = [j for j in V.build_jobs(t, [r], {"full": ri}, k_q=1, k_c=1, version="2") if j["kind"] == "v3"][0]
+    j6 = [j for j in V.build_jobs(t, [r], {"full": ri}, k_q=1, k_c=1, version="6", k_s=1) if j["kind"] == "v3"][0]
+    assert set(j5["cards"]) <= set(j6["cards"]) and len(j6["cards"]) > len(j5["cards"])
+    assert "c0" in j6["cards"]          # the record of the detail the chunk lies about is shown

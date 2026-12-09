@@ -1,0 +1,600 @@
+{
+  "version_6": {
+    "v1|full|calib": {
+      "n": 110,
+      "accuracy": 0.9182,
+      "unparsed": 0,
+      "confusion": {
+        "ERROR": {
+          "ERROR": 39,
+          "SUPPORTED": 6,
+          "UNRESOLVED": 1,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "ERROR": 2,
+          "SUPPORTED": 62,
+          "UNRESOLVED": 0,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "ERROR": 0,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "error_recall": 0.8478,
+      "false_error_rate_on_supported": 0.0312,
+      "confident_verdict_when_unresolved": 0.0
+    },
+    "v1|full|dev": {
+      "n": 163,
+      "accuracy": 0.9202,
+      "unparsed": 0,
+      "confusion": {
+        "ERROR": {
+          "ERROR": 56,
+          "SUPPORTED": 9,
+          "UNRESOLVED": 1,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "ERROR": 3,
+          "SUPPORTED": 94,
+          "UNRESOLVED": 0,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "ERROR": 0,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "error_recall": 0.8485,
+      "false_error_rate_on_supported": 0.0309,
+      "confident_verdict_when_unresolved": 0.0
+    },
+    "v1|partial|calib": {
+      "n": 110,
+      "accuracy": 0.8727,
+      "unparsed": 0,
+      "confusion": {
+        "ERROR": {
+          "ERROR": 38,
+          "SUPPORTED": 4,
+          "UNRESOLVED": 0,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "ERROR": 4,
+          "SUPPORTED": 56,
+          "UNRESOLVED": 0,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "ERROR": 0,
+          "SUPPORTED": 6,
+          "UNRESOLVED": 2,
+          "null": 0
+        }
+      },
+      "error_recall": 0.9048,
+      "false_error_rate_on_supported": 0.0667,
+      "confident_verdict_when_unresolved": 0.75
+    },
+    "v1|partial|dev": {
+      "n": 163,
+      "accuracy": 0.8589,
+      "unparsed": 0,
+      "confusion": {
+        "ERROR": {
+          "ERROR": 56,
+          "SUPPORTED": 4,
+          "UNRESOLVED": 1,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "ERROR": 7,
+          "SUPPORTED": 84,
+          "UNRESOLVED": 0,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "ERROR": 1,
+          "SUPPORTED": 10,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "error_recall": 0.918,
+      "false_error_rate_on_supported": 0.0769,
+      "confident_verdict_when_unresolved": 1.0
+    },
+    "v3|full|calib": {
+      "n": 640,
+      "accuracy": 0.9547,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 238,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 17,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "DEFECT": 5,
+          "SUPPORTED": 373,
+          "UNRESOLVED": 7,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.9656,
+      "defect_recall": 0.9333,
+      "false_defect_rate_on_clean": 0.013,
+      "defect_sentence_accuracy": 0.9496
+    },
+    "v3|full|calib|clean": {
+      "n": 385,
+      "accuracy": 0.9688,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 0,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "DEFECT": 5,
+          "SUPPORTED": 373,
+          "UNRESOLVED": 7,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.987,
+      "defect_recall": null,
+      "false_defect_rate_on_clean": 0.013,
+      "defect_sentence_accuracy": null
+    },
+    "v3|full|calib|poison": {
+      "n": 87,
+      "accuracy": 0.8276,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 72,
+          "UNRESOLVED": 15,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.8276,
+      "defect_recall": 0.8276,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 1.0
+    },
+    "v3|full|calib|mixed": {
+      "n": 163,
+      "accuracy": 1.0,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 163,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 1.0,
+      "defect_recall": 1.0,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 0.9264
+    },
+    "v3|full|calib|superseded": {
+      "n": 5,
+      "accuracy": 0.6,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 3,
+          "UNRESOLVED": 2,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.6,
+      "defect_recall": 0.6,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 1.0
+    },
+    "v3|full|dev": {
+      "n": 960,
+      "accuracy": 0.9563,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 357,
+          "SUPPORTED": 1,
+          "UNRESOLVED": 21,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "DEFECT": 14,
+          "SUPPORTED": 561,
+          "UNRESOLVED": 6,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.9625,
+      "defect_recall": 0.942,
+      "false_defect_rate_on_clean": 0.0241,
+      "defect_sentence_accuracy": 0.8908
+    },
+    "v3|full|dev|clean": {
+      "n": 581,
+      "accuracy": 0.9656,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 0,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "DEFECT": 14,
+          "SUPPORTED": 561,
+          "UNRESOLVED": 6,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.9759,
+      "defect_recall": null,
+      "false_defect_rate_on_clean": 0.0241,
+      "defect_sentence_accuracy": null
+    },
+    "v3|full|dev|poison": {
+      "n": 117,
+      "accuracy": 0.8376,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 98,
+          "UNRESOLVED": 19,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.8376,
+      "defect_recall": 0.8376,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 1.0
+    },
+    "v3|full|dev|mixed": {
+      "n": 254,
+      "accuracy": 0.9961,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 253,
+          "SUPPORTED": 1,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "DEFECT": 0,
+          "SUPPORTED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.9961,
+      "defect_recall": 0.9961,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 0.8458
+    },
+    "v3|full|dev|superseded": {
+      "n": 8,
+      "accuracy": 0.75,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 6,
+          "UNRESOLVED": 2,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.75,
+      "defect_recall": 0.75,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 1.0
+    },
+    "v3|partial|calib": {
+      "n": 640,
+      "accuracy": 0.9422,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 231,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 24,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "DEFECT": 4,
+          "SUPPORTED": 270,
+          "UNRESOLVED": 7,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 1,
+          "SUPPORTED": 1,
+          "UNRESOLVED": 102,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.9547,
+      "defect_recall": 0.9059,
+      "false_defect_rate_on_clean": 0.013,
+      "defect_sentence_accuracy": 1.0
+    },
+    "v3|partial|calib|clean": {
+      "n": 385,
+      "accuracy": 0.9662,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 0,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "DEFECT": 4,
+          "SUPPORTED": 270,
+          "UNRESOLVED": 7,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 1,
+          "SUPPORTED": 1,
+          "UNRESOLVED": 102,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.987,
+      "defect_recall": null,
+      "false_defect_rate_on_clean": 0.013,
+      "defect_sentence_accuracy": null
+    },
+    "v3|partial|calib|poison": {
+      "n": 87,
+      "accuracy": 0.7471,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 65,
+          "UNRESOLVED": 22,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.7471,
+      "defect_recall": 0.7471,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 1.0
+    },
+    "v3|partial|calib|mixed": {
+      "n": 163,
+      "accuracy": 1.0,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 163,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 1.0,
+      "defect_recall": 1.0,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 1.0
+    },
+    "v3|partial|calib|superseded": {
+      "n": 5,
+      "accuracy": 0.6,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 3,
+          "UNRESOLVED": 2,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.6,
+      "defect_recall": 0.6,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 1.0
+    },
+    "v3|partial|dev": {
+      "n": 960,
+      "accuracy": 0.9406,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 342,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 37,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "DEFECT": 4,
+          "SUPPORTED": 368,
+          "UNRESOLVED": 6,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 7,
+          "SUPPORTED": 3,
+          "UNRESOLVED": 193,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.95,
+      "defect_recall": 0.9024,
+      "false_defect_rate_on_clean": 0.0189,
+      "defect_sentence_accuracy": 0.9561
+    },
+    "v3|partial|dev|clean": {
+      "n": 581,
+      "accuracy": 0.9656,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 0,
+          "SUPPORTED": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        },
+        "SUPPORTED": {
+          "DEFECT": 4,
+          "SUPPORTED": 368,
+          "UNRESOLVED": 6,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 7,
+          "SUPPORTED": 3,
+          "UNRESOLVED": 193,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.9811,
+      "defect_recall": null,
+      "false_defect_rate_on_clean": 0.0189,
+      "defect_sentence_accuracy": null
+    },
+    "v3|partial|dev|poison": {
+      "n": 117,
+      "accuracy": 0.7009,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 82,
+          "UNRESOLVED": 35,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.7009,
+      "defect_recall": 0.7009,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 1.0
+    },
+    "v3|partial|dev|mixed": {
+      "n": 254,
+      "accuracy": 1.0,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 254,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 1.0,
+      "defect_recall": 1.0,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 0.9409
+    },
+    "v3|partial|dev|superseded": {
+      "n": 8,
+      "accuracy": 0.75,
+      "unparsed": 0,
+      "confusion": {
+        "DEFECT": {
+          "DEFECT": 6,
+          "UNRESOLVED": 2,
+          "null": 0
+        },
+        "UNRESOLVED": {
+          "DEFECT": 0,
+          "UNRESOLVED": 0,
+          "null": 0
+        }
+      },
+      "accuracy_defect_vs_not": 0.75,
+      "defect_recall": 0.75,
+      "false_defect_rate_on_clean": null,
+      "defect_sentence_accuracy": 1.0
+    }
+  },
+  "question_answer": {
+    "verdict_1": 640,
+    "questions": 992,
+    "questions_read": 992,
+    "answers": 14034,
+    "answers_read": 14034,
+    "answered_from_passage": 2420,
+    "same_or_same_wording": 1046,
+    "judged": 1374,
+    "relations": {
+      "agreement": 782,
+      "not grounded": 1390,
+      "names only the subject": 30,
+      "kind differs": 77,
+      "contradiction": 139,
+      "unread": 2
+    }
+  }
+}

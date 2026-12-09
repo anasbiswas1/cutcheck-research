@@ -1,0 +1,103 @@
+{
+  "card": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "kernel": {
+    "qwen": [],
+    "llama": []
+  },
+  "kv": {
+    "qwen": {
+      "kv_tokens": 101376,
+      "max_len": 4096,
+      "concurrency": 24.75
+    },
+    "llama": {
+      "kv_tokens": 49152,
+      "max_len": 4096,
+      "concurrency": 12.0
+    }
+  },
+  "generator_calls": {
+    "requested": 4291,
+    "served": 1554,
+    "generated": 2737,
+    "request_errors": 0,
+    "prompt_tokens": 1679311,
+    "completion_tokens": 38755,
+    "seconds": 42981.382000000005
+  },
+  "llama_calls": {
+    "requested": 17040,
+    "served": 6021,
+    "generated": 11019,
+    "request_errors": 0,
+    "prompt_tokens": 2837534,
+    "completion_tokens": 88809,
+    "seconds": 25638.40300000005
+  },
+  "scoring": {
+    "requested": 6482,
+    "served": 2654,
+    "scored": 3828
+  },
+  "scorer_mode": "prompt_logprobs",
+  "seconds": {
+    "install": 184,
+    "prep": 11,
+    "embeddings": 37,
+    "trial": 449,
+    "recording": 1072,
+    "narrowing": 222,
+    "grading": 11,
+    "llama_preflight": 370,
+    "llama_stage": 1555
+  },
+  "servers_started": {
+    "qwen": true,
+    "llama": true
+  },
+  "llama_preflight": {
+    "lengths": {
+      "verdict 1": 776,
+      "question from record": 191,
+      "answer from passage": 393,
+      "answer comparison": 318,
+      "proxy losses": 224
+    },
+    "limit": 4096,
+    "scorer_mode": "prompt_logprobs",
+    "loss_right": 4.4545,
+    "loss_wrong": 12.0897,
+    "verdict_1_read": 6,
+    "questions_read": 3,
+    "answers_read": 3,
+    "chains": 3,
+    "kernel": [],
+    "seconds": 366
+  },
+  "models": {
+    "qwen": "Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4",
+    "llama": "hugging-quants/Meta-Llama-3.1-8B-Instruct-AWQ-INT4"
+  },
+  "store": {
+    "in_memory": 44091,
+    "old_layout_files": 29285,
+    "unwritten": 0,
+    "shards_written": 36
+  },
+  "total_seconds": 3990,
+  "world_version": "2.1",
+  "generator_hash": "d4f2409ea42ff9dc",
+  "offline_dry_run": false
+}

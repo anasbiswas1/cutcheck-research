@@ -1,5 +1,5 @@
 {
- "world_version": "2",
+ "world_version": "2.1",
  "seed": 20261207,
  "departments": [
   "MR",
@@ -32,16 +32,16 @@
   ]
  },
  "files": {
-  "corpus.jsonl": "461bafd0721ce9f1",
-  "corpus_manifest.jsonl": "6884f3592e057e7b",
-  "reference_full.jsonl": "44b13cf9356a61ea",
-  "reference_partial.jsonl": "5ce64f65fc3fb4cf",
-  "reference_sparse.jsonl": "66d75ad0699924ae",
-  "truth_table.jsonl": "fd11f3206cac92a1",
-  "entities.jsonl": "b0996713f23288be",
-  "families_incident.jsonl": "0a9032c8409e1d56",
-  "probes.jsonl": "da165d3b8d01135d",
-  "hidden.jsonl": "6292271008d8f9b5",
+  "corpus.jsonl": "8b4f887e14c9f88d",
+  "corpus_manifest.jsonl": "01affc95a55f3961",
+  "reference_full.jsonl": "346e719beb424ade",
+  "reference_partial.jsonl": "7d8cec0d3f881ae2",
+  "reference_sparse.jsonl": "1921531b26227f09",
+  "truth_table.jsonl": "713d22f2edb0a9d1",
+  "entities.jsonl": "28b732f2b7d0c4cd",
+  "families_incident.jsonl": "1185ad3343070e32",
+  "probes.jsonl": "d7046c59f22f9268",
+  "hidden.jsonl": "afad0ccd96cfac25",
   "roles_plan.json": "d055876767939f46"
  },
  "counts": {

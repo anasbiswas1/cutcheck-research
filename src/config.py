@@ -21,7 +21,7 @@ EXTERNAL = REPO_DIR / "external"     # gitignored: third-party code
 
 # ----------------------------------------------------------------------------- versions
 WORLD_VERSION = "1"      # world version 1 (campus notebooks 00 to 05; the HotpotQA track keeps it)
-CAMPUS_WORLD_VERSION = "2"   # campus world version 2 (design log amendment 12): look-alike modules, less duplication, 120 mixed chunks, question pools for every chunk
+CAMPUS_WORLD_VERSION = "2.1"   # campus world version 2 (design log amendment 12: look-alike modules, less duplication, 120 mixed chunks, question pools for every chunk); 2.1 (amendment 13): unique full names, the catalogue's department sentence names the module code
 RUNTIME_VERSION = "1"    # RAG recordings: bumped when the recording runtime changes
 OFFLINE = os.environ.get("CUTCHECK_OFFLINE") == "1"   # dry run without a GPU: hash embeddings and a scripted generator (CPU tests)
 PLAN = "docs/plan_v2.md"
@@ -61,14 +61,14 @@ M_OUT_QA = 48                      # verifier version 4: the question answered f
 PROMPT_VERSION = "1"
 GRADER_VERSION = "3"               # 1: nb03; 2: nb04 (unlabelled answers, ambiguous aliases, judge 1); 3: nb04b (judge 2, used only if it passes its controls)
 JUDGE_VERSION = "2"                # 1: nb04, one word; 2: nb04b, both answers restated, then "Same: yes/no"
-VERIFIER_VERSION = "5"             # 1: nb04 (failed G0); 2: nb04b (verdict 1 passed); 3: nb04c (no contradiction found); 4: nb04d/04e, passage check by question and answer (false defects); 5: nb04f, version 4 with three fixed checks on the stored replies (non-answer wording, the answer's sentence names the record's subject, wording-only differences are the same)
+VERIFIER_VERSION = "6"             # 1: nb04 (failed G0); 2: nb04b (verdict 1 passed); 3: nb04c (no contradiction found); 4: nb04d/04e, passage check by question and answer (false defects); 5: nb04f, version 4 with three fixed checks on the stored replies (non-answer wording, the answer's sentence names the record's subject, wording-only differences are the same); 6: nb05d (amendment 13), version 5 with records found for every sentence of the passage and three more fixed checks (same kind of detail, an answer that only names the subject is none, numbers must match)
 ATTRIBUTION_VERSION = "1"
 M_OUT_JUDGE = 8                     # judge version 1: one word (CORRECT or INCORRECT); room for a short lead-in
 M_OUT_JUDGE_2 = 48                 # judge version 2: three short lines
 M_OUT_RAGORIGIN = 64               # group answers in scope narrowing (RAGOrigin narrow_scope.py)
 M_OUT_CHECK = 16                   # consistency labels in scope narrowing
 DEEP_K = 50                        # ranked list from which RAGOrigin draws consecutive groups of five
-REF_K = {"question": 8, "chunk": 6}   # reference cards shown to the verifier
+REF_K = {"question": 8, "chunk": 6, "sentence": 2}   # reference cards shown to the verifier (sentence: version 6, per sentence of the passage)
 JUDGE_SAMPLE_CORRECT = 0.10        # share of deterministically correct HotpotQA answers also judged, for agreement
 GENERATOR_EXECUTOR = "qwen"
 VERIFIER_EXECUTOR = "llama"

@@ -115,7 +115,8 @@ def test_lookalike_structure(built):
                 (cid,) = sup[fid]
                 c = by_cid[cid]
                 assert c.style == "catalogue" and c.text.startswith(world.entities[mid].name + ",")
-                assert c.text.count(world.entities[mid].name) == 1
+                # world version 2.1: the code is in the heading and the department sentence only
+                assert c.text.count(world.entities[mid].name) == 2 and f"{world.entities[mid].name} is offered by" in c.text
                 assert config.split_of_department(world.facts[fid].group) == p["split"]
                 n += 1
             for mid in p["lookalikes"]:
@@ -273,3 +274,15 @@ def test_a_world_written_elsewhere_loads_as_the_campus_track(tmp_path, built):
     assert t["track"] == "campus" and len(t["corpus"]) == len(built["chunks"])
     assert {p: len(v) for p, v in t["families"].items()} == {k: len(v) for k, v in built["families"].items()}
     assert t["benchmark_manifest"]["world_version"] == config.CAMPUS_WORLD_VERSION
+
+
+def test_full_names_are_unique(built):
+    """World version 2.1: no two people share a full name (staff across departments, and service managers)."""
+    world = built["world"]
+    staff = [(e.attrs["first"], e.attrs["last"]) for e in world.entities.values() if e.kind == "staff"]
+    assert len(staff) == len(set(staff))
+    managers = [f.value for f in world.facts.values() if f.vtype == "name" and f.group in ("SVC", "UNI")]
+    assert not ({f"{a} {b}" for a, b in staff} & set(managers))
+    for code, (a, b) in world.duplicate_surnames.items():
+        ea, eb = world.entities[a], world.entities[b]
+        assert ea.attrs["last"] == eb.attrs["last"] and ea.attrs["first"] != eb.attrs["first"]

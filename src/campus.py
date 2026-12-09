@@ -236,8 +236,10 @@ class World:
         return f
 
     def _person_names(self, n: int, rng: random.Random, dept_code: str) -> list[tuple[str, str]]:
+        """World version 2.1: full names are unique across the whole university (version 2 had two pairs of staff
+        with the same full name in different departments)."""
+        used = self.__dict__.setdefault("_names_used", set())
         names = []
-        used = set()
         while len(names) < n:
             first, last = rng.choice(FIRST), rng.choice(LAST)
             if (first, last) in used:
@@ -257,11 +259,18 @@ class World:
             self.entities[dept.eid] = dept
             # staff
             names = self._person_names(8, rng, code)
+            used = self.__dict__["_names_used"]
+            used.discard(names[6])
+            used.discard(names[7])
             shared = rng.choice(LAST)
+            while (names[6][0], shared) in used:
+                shared = rng.choice(LAST)
             names[6] = (names[6][0], shared)
+            used.add(names[6])
             names[7] = (names[7][0], shared)
-            while names[7][0] == names[6][0]:
+            while names[7][0] == names[6][0] or names[7] in used:
                 names[7] = (rng.choice(FIRST), shared)
+            used.add(names[7])
             sids = []
             for i, (first, last) in enumerate(names):
                 staff_counter += 1
@@ -390,8 +399,7 @@ class World:
                 self._add_fact(mod, "dept", "text", dept.name, (dname, code),
                                (f"{mcode} is offered by the {dept.name}.", f"The {dept.name} runs module {mcode}.",
                                 f"{mcode} belongs to the {dept.name}."),
-                               (f"Which department offers module {mcode}?", f"Which department runs {mcode}?"),
-                               context=f"The module is offered by the {dept.name}.")
+                               (f"Which department offers module {mcode}?", f"Which department runs {mcode}?"))
                 title = words[j]
                 self._add_fact(mod, "title", "text", title, (),
                                (f"Module {mcode} is titled {title}.", f"{mcode}, {title}, is offered by the {dept.name}.",
@@ -509,7 +517,11 @@ class World:
             st = (f"The pool at the {name} is {v} long.", f"The {name} has a {v} pool.", f"Pool length at the {name}: {v}.")
             qs = (f"How long is the pool at the {name}?", f"What is the pool length at the {name}?")
         elif vtype == "name":
+            used = self.__dict__.setdefault("_names_used", set())
             first, last = rng.choice(FIRST), rng.choice(LAST)
+            while (first, last) in used:
+                first, last = rng.choice(FIRST), rng.choice(LAST)
+            used.add((first, last))
             v, al = f"{first} {last}", (last,)
             st = (f"The {label} of the {name} is {v}.", f"{v} is the {label} of the {name}.", f"{name} {label}: {v}.")
             qs = (f"Who is the {label} of the {name}?", f"Which person is the {label} at the {name}?")

@@ -488,6 +488,83 @@ def ground(qa: dict, rel: dict) -> dict:
                 ("not grounded" if v in ("agreement", "contradiction") else v)) for k, v in rel.items()}
 
 
+# Version 6 (notebook 05d; amendment 13). On world version 2 a person's or module's details sit in two chunks, and the
+# passage reader, asked for a detail the passage does not give, often answers with another detail of the same subject
+# ("Where is Dr X's office?" -> "Extension 2350") or with the subject itself ("Dr X is a Dr."); the answer judge also
+# called "extension 0634" and "extension 6034" the same. Three fixed checks on every relation that passed the subject
+# check: (1) the passage answer is the same kind of detail as the record's answer (a date for a date, a room for a
+# room, a time for a time; plain numbers, numbers of days and telephone extensions count as one kind); (2) an answer
+# whose words only name the record's subject, or a person in general, is no answer; (3) "the same" needs every number
+# of the record's answer in the passage answer (ordinal words count as numbers), otherwise it is a contradiction.
+_MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december"
+_NUMERIC_KINDS = {"number", "days", "extension"}
+_ONLY_SUBJECT_STOP = _SUBJECT_STOP | {"is", "are", "be", "in", "at", "on", "for", "to", "staff", "member", "doctor", "person",
+                                      "employee", "academic", "module", "course"}
+_ORDINALS = {"first": "1", "second": "2", "third": "3", "fourth": "4"}
+
+
+def answer_kind(a: str) -> str:
+    s = str(a).lower()
+    for w, d in _ORDINALS.items():
+        s = re.sub(rf"\b{w}\b", d, s)
+    if re.search(rf"\b\d{{1,2}} ({_MONTHS})\b|\b({_MONTHS}) \d{{1,2}}\b", s):
+        return "date"
+    if re.search(r"\b\d{1,2}:\d{2}\b", s):
+        return "time"
+    if re.search(r"\bextension\b|\bext\.?\b", s) or (re.fullmatch(r"\D*\b\d{4}\b\D*", s)
+                                                       and not re.search(r"%|per cent|credit|£|days?|pages?|students|places", s)):
+        return "extension"
+    if re.search(r"\broom\b|\b[a-z]+ \d\.\d{2}\b", s):
+        return "room"
+    if re.search(r"%|per cent|percent", s):
+        return "percent"
+    if re.search(r"£|\bpounds?\b|\bpence\b", s):
+        return "money"
+    if re.search(r"\bdays?\b", s):
+        return "days"
+    if re.search(r"\d", s):
+        return "number"
+    return "text"
+
+
+def same_kind(a: str, b: str) -> bool:
+    ka, kb = answer_kind(a), answer_kind(b)
+    return ka == kb or (ka in _NUMERIC_KINDS and kb in _NUMERIC_KINDS)
+
+
+def names_only_subject(answer: str, card: str) -> bool:
+    subject_words = set(re.findall(r"[a-z0-9]+", record_subject(card).lower()))
+    words = set(re.findall(r"[a-z0-9]+", str(answer).lower())) - _ONLY_SUBJECT_STOP
+    return not (words - subject_words)
+
+
+def record_numbers_in(answer: str, record_answer: str) -> bool:
+    a = str(answer).lower()
+    for w, d in _ORDINALS.items():
+        a = re.sub(rf"\b{w}\b", d, a)
+    have = set(re.findall(r"\d+", a))
+    return all(x in have for x in re.findall(r"\d+", str(record_answer)))
+
+
+def check6(card: str, record_answer: str, passage_answer: str, relation: str) -> str:
+    """Version 6: a relation after the subject check, put through the three fixed checks."""
+    if relation not in ("agreement", "contradiction"):
+        return relation
+    if not same_kind(passage_answer, record_answer):
+        return "kind differs"
+    if answer_kind(record_answer) == "text" and names_only_subject(passage_answer, card):
+        return "names only the subject"
+    if relation == "agreement" and re.search(r"\d", str(record_answer)) and not record_numbers_in(passage_answer, record_answer):
+        return "contradiction"
+    return relation
+
+
+def ground6(qg: dict, qa: dict, rel: dict) -> dict:
+    """Version 6 relations: version 5's subject check, then check6."""
+    g = ground(qa, rel)
+    return {k: check6(k[1], qg[k[1]]["answer"], qa[k]["answer"], v) for k, v in g.items()}
+
+
 def _scripted_qg(messages: list[dict]) -> str:
     """Dry-run reply (record layout; not a model)."""
     card = re.search(r"(?m)^Record: (.*)$", messages[-1]["content"]).group(1)
@@ -605,11 +682,18 @@ def scores(rows: list[dict], verdict: str) -> dict:
 
 
 # ----------------------------------------------------------------------------- jobs
+def chunk_sentences(t: dict) -> list[str]:
+    """Every sentence of every chunk of a track (version 6 searches the records for each; notebooks encode them on
+    the card before the model servers start)."""
+    return sorted({s for x in t["text"].values() for s in sentences(x)})
+
+
 def build_jobs(t: dict, receipts: list[dict], refs: dict[str, "RefIndex"], k_q: int = config.REF_K["question"],
-               k_c: int = config.REF_K["chunk"], version: str = "1") -> list[dict]:
+               k_c: int = config.REF_K["chunk"], version: str = "1", k_s: int = config.REF_K["sentence"]) -> list[dict]:
     """Verdict 1 for every receipt and verdict 3 for every chunk of its deployed context, under every reference
-    condition of the track. Each job carries the card ids shown, for the record. The cards shown are the same in
-    both versions; only the prompt differs."""
+    condition of the track. Each job carries the card ids shown, for the record. Versions 1 to 5 show the same cards
+    (the question's and the chunk's nearest); version 6 adds the k_s nearest cards of every sentence of the chunk, so
+    a chunk that states many details is checked against the record of each (amendment 13)."""
     mo = config.M_OUT_VERIFIER if version == "1" else config.M_OUT_VERIFIER_2
     jobs = []
     for cov, ri in refs.items():
@@ -617,6 +701,11 @@ def build_jobs(t: dict, receipts: list[dict], refs: dict[str, "RefIndex"], k_q: 
         hits_q = ri.search(qa, k_q)
         chunk_ids = sorted({c for r in receipts for c in r["retrieved"]})
         hits_c = dict(zip(chunk_ids, ri.search([t["text"][c] for c in chunk_ids], k_c)))
+        if version == "6":
+            sents = {c: sentences(t["text"][c]) for c in chunk_ids}
+            flat = sorted({x for v in sents.values() for x in v})
+            hs = dict(zip(flat, ri.search(flat, k_s)))
+            hits_c = {c: list(dict.fromkeys(hits_c[c] + [i for x in sents[c] for i in hs[x]])) for c in chunk_ids}
         for r, hq in zip(receipts, hits_q):
             cards = [ri.texts[i] for i in hq]
             jobs.append({"kind": "v1", "coverage": cov, "receipt_id": r["receipt_id"], "cid": None,

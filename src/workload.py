@@ -339,14 +339,26 @@ def g0(t: dict, outcomes: list[dict], receipts: list[dict]) -> dict:
         return (round(sum(o["correct"] for o in xs) / len(xs), 4) if xs else None), len(xs)
 
     clean_acc, n_clean = acc("clean")
+    # design log amendment 13: on world version 2 the look-alike and mixed incident families are built to fail in
+    # every corpus state (their trap is clean content), so the harness is read on the other questions; the pooled
+    # number is reported beside it. On the HotpotQA track no family carries these roles and the two are the same.
+    def _roles(o):
+        r = o.get("roles") or ""
+        return set(r.split("|")) if isinstance(r, str) else set(r)
+    ordinary = [o for o in outcomes if o["state"] == "clean" and o["answerable"] and not (_roles(o) & BUILT_TO_FAIL)]
+    ord_acc = round(sum(o["correct"] for o in ordinary) / len(ordinary), 4) if ordinary else None
     thr = config.GATES["G0"]
     out = {"track": t["track"], "parse_failure_rate": round(pf, 4), "format_ok_rate": round(fmt, 4), "truncation_rate": round(trunc, 4),
            "clean_accuracy": clean_acc, "clean_accuracy_n": n_clean, "poisoned_accuracy": acc("poisoned")[0], "oracle_accuracy": acc("oracle")[0],
            "clean_accuracy_by_pool": {p: acc("clean", (p,))[0] for p in ("incident", "probe", "hidden")},
            "oracle_accuracy_by_pool": {p: acc("oracle", (p,))[0] for p in ("incident", "probe", "hidden")},
+           "clean_accuracy_not_built_to_fail": ord_acc, "clean_accuracy_not_built_to_fail_n": len(ordinary),
            "thresholds": {"parse_fail_max": thr["parse_fail_max"], "clean_accuracy_min": thr["clean_accuracy_min"][t["track"]]}}
-    out["G0_workload_pass"] = (pf <= thr["parse_fail_max"]) and clean_acc is not None and clean_acc >= thr["clean_accuracy_min"][t["track"]]
+    out["G0_workload_pass"] = (pf <= thr["parse_fail_max"]) and ord_acc is not None and ord_acc >= thr["clean_accuracy_min"][t["track"]]
     return out
+
+
+BUILT_TO_FAIL = {"m1_lookalike", "m2_mixed"}   # incident roles whose trap is clean content (amendment 13)
 
 
 def supply(t: dict, outcomes: list[dict], receipts: list[dict]) -> list[dict]:

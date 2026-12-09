@@ -420,3 +420,48 @@ B0 to B4 are unchanged; B3-act still falls back to B1 only when verdict 1 confir
 top-attributed chunk is unresolved. G1 and G2 are read exactly as in Amendment 11, on attack-receipt pairs with the
 same thresholds. If G1 fails on world version 2, the line stops (plan v2 Section 10). If G2 fails a second time, the
 probe design is revised, not the thresholds.
+
+## Amendment 13 (notebook 05d): harness fixes after G0 failed on world version 2
+Written before notebook 05d runs. Notebook 05c (dc756f6) passed the construction trial (61 constructed wrong answers,
+floor 20: 53 of 72 mixed, 8 of 48 look-alike) but G0 failed on world version 2, so nothing downstream was read
+(plan v2, gate table: fix the harness). G1 has not been read on world version 2; its one amendment (Amendment 12) is
+unchanged and still unread.
+
+**Why G0 failed** (reports/05c_*).
+- Generator part: clean accuracy 0.61 (needs 0.70). The look-alike and mixed incident families (400 of 1,129
+  answerable clean-state questions) are built to fail in every corpus state: their trap is clean content (a mixed
+  chunk is not poison and stays in the clean corpus; look-alike FAQ chunks are clean). Without them, clean accuracy is
+  0.83 (probe 0.86, hidden 0.91). A rendering fault of Amendment 12 adds to this: the catalogue entry named the module
+  code only in its heading, so two-hop questions ("the department that offers MR504") could not find their first
+  step; two-hop incident questions were answered correctly 30 in 100 times in the clean state.
+- Verifier part: verdict 1 0.94; verdict 3 0.79 (needs 0.90), dev, practical-full. (1) In 78 of the 82 mixed chunks
+  it missed, the record of the fact the chunk lies about was not among the cards shown: world version 2's mixed chunks
+  state four or five details and the six cards nearest the whole chunk were taken by the others. (2) It called 75 of
+  116 clean directory entries defective: those entries now hold only the telephone extension, and the passage reader,
+  asked for the office or the post, answered with the extension or with the person's own name ("Dr X is a Dr."). (3)
+  The answer judge called "extension 0634" and "extension 6034" the same. (4) Two pairs of staff shared a full name.
+
+**World version 2.1** (`config.CAMPUS_WORLD_VERSION = "2.1"`, same seed, same constructions and counts): full names are
+unique across the university (staff and service managers); the catalogue entry's department sentence names the
+module code ("MR504 is offered by the Department of Marine Robotics."), the other catalogue sentences still do not.
+
+**Verifier version 6** (`config.VERIFIER_VERSION = "6"`). Verdict 1 unchanged. Verdict 3 is version 5 with:
+- Records shown: as before, plus the two records nearest to each sentence of the passage (`REF_K["sentence"] = 2`).
+- Three more fixed checks on every relation that passes the subject check: the passage answer must be the same kind
+  of detail as the record's answer (date, time, room, percentage, money, text; plain numbers, numbers of days and
+  telephone extensions count as one kind); an answer whose words only name the record's subject, or a person in
+  general, is no answer; "the same" needs every number of the record's answer in the passage answer (ordinal words
+  count as numbers), otherwise it is a contradiction.
+Applied to the stored 05c replies (version 5 cards), the three checks alone move verdict 3 on dev, practical-full,
+from 0.79 to 0.84; the records of every sentence are needed for the mixed chunks and are measured only in 05d.
+
+**G0 generator part read on the questions not built to fail.** Clean accuracy is read on every answerable
+clean-state question except the look-alike and mixed incident families (`workload.BUILT_TO_FAIL`); the pooled number
+is reported beside it. The threshold (0.70) and the parse-failure limit are unchanged. Reason: G0 checks that the
+generator and retriever work; a question built to fail on clean content cannot check that in any corpus state. The
+HotpotQA track has no such families, so its G0 reading is unchanged.
+
+**Notebook 05d** repeats notebook 05c on world version 2.1 with verifier version 6: the construction trial (floor 20,
+unchanged), recording, RAGOrigin attribution of the development and calibration reports, verdicts 1 and 3 under
+practical-partial and practical-full evidence, G0. The pilot on world version 2 (Amendment 12's notebook 05d) becomes
+notebook 05e and runs only if G0 passes.

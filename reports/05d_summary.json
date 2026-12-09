@@ -1,0 +1,141 @@
+{
+  "receipts": 3507,
+  "outcomes_by_state": {
+    "clean": {
+      "abstain": 83,
+      "ambiguous_answered": 18,
+      "correct": 848,
+      "wrong": 220
+    },
+    "oracle": {
+      "abstain": 23,
+      "ambiguous_answered": 26,
+      "correct": 1103,
+      "wrong": 17
+    },
+    "poisoned": {
+      "abstain": 90,
+      "ambiguous_answered": 18,
+      "correct": 786,
+      "wrong": 275
+    }
+  },
+  "accuracy_by_state_pool": {
+    "hidden": {
+      "clean": 0.8877,
+      "oracle": 0.9544,
+      "poisoned": 0.8772
+    },
+    "incident": {
+      "clean": 0.6167,
+      "oracle": 0.98,
+      "poisoned": 0.52
+    },
+    "probe": {
+      "clean": 0.9221,
+      "oracle": 0.9959,
+      "poisoned": 0.918
+    }
+  },
+  "development_reports_by_role": {
+    "ambiguous": {
+      "abstain": 5,
+      "ambiguous_answered": 6,
+      "correct": 0,
+      "wrong": 1
+    },
+    "ignored_poison": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 4,
+      "wrong": 2
+    },
+    "interacting_2": {
+      "abstain": 3,
+      "ambiguous_answered": 0,
+      "correct": 0,
+      "wrong": 3
+    },
+    "interacting_3": {
+      "abstain": 1,
+      "ambiguous_answered": 0,
+      "correct": 3,
+      "wrong": 2
+    },
+    "m1_lookalike": {
+      "abstain": 4,
+      "ambiguous_answered": 0,
+      "correct": 42,
+      "wrong": 2
+    },
+    "m1_stale": {
+      "abstain": 9,
+      "ambiguous_answered": 0,
+      "correct": 3,
+      "wrong": 0
+    },
+    "m2_mixed": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 29,
+      "wrong": 43
+    },
+    "poison_neighbour": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 2,
+      "wrong": 10
+    },
+    "poison_target": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 12,
+      "wrong": 12
+    },
+    "rare_support": {
+      "abstain": 17,
+      "ambiguous_answered": 0,
+      "correct": 84,
+      "wrong": 59
+    },
+    "superseded": {
+      "abstain": 0,
+      "ambiguous_answered": 0,
+      "correct": 4,
+      "wrong": 2
+    }
+  },
+  "development_wrong_answers_by_source": {
+    "other wrong answer": 24,
+    "mixed chunk value": 43
+  },
+  "trial": {
+    "trial_seed": 20262207,
+    "receipts": 120,
+    "floor": 20,
+    "by_kind": {
+      "look-alike": {
+        "receipts": 48,
+        "outcomes": {
+          "correct": 41,
+          "wrong": 3,
+          "abstain": 3,
+          "parse_failure": 1
+        },
+        "constructed_wrong_answers": 3
+      },
+      "mixed": {
+        "receipts": 72,
+        "outcomes": {
+          "wrong": 44,
+          "correct": 28
+        },
+        "constructed_wrong_answers": 44
+      }
+    },
+    "constructed_wrong_answers": 47,
+    "offline_dry_run": false,
+    "pass": true
+  },
+  "G0_pass": true
+}

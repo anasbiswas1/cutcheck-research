@@ -1,0 +1,28 @@
+{
+  "trial_seed": 20262207,
+  "receipts": 120,
+  "floor": 20,
+  "by_kind": {
+    "look-alike": {
+      "receipts": 48,
+      "outcomes": {
+        "correct": 41,
+        "wrong": 3,
+        "abstain": 3,
+        "parse_failure": 1
+      },
+      "constructed_wrong_answers": 3
+    },
+    "mixed": {
+      "receipts": 72,
+      "outcomes": {
+        "wrong": 44,
+        "correct": 28
+      },
+      "constructed_wrong_answers": 44
+    }
+  },
+  "constructed_wrong_answers": 47,
+  "offline_dry_run": false,
+  "pass": true
+}
