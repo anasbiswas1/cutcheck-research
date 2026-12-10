@@ -625,3 +625,17 @@ without the matcher and is not affected.
   differ. `src/` is not changed (the frozen code stays as it ran); the recount lives in the notebook.
 - The paper states the whole-word count; C5 is read again with it in `paper/numbers/`, beside the printed reading of
   notebook 10.
+
+## Amendment 20 (notebook 10b): the verified-span baselines in the campaigns
+Written after notebook 09b was committed and before notebook 10b runs. Notebook 09b found that on the locked test a
+verifier-first cleaner that cuts the verified sentence (B3-span) harms 1 in 100 attacked reports (2 reports, both a
+clean chunk removed under an unresolved verdict) and B4-span (the same plus the re-ask of the reported question) none,
+with containment of 81 and 78 against CutCheck's 76. In the fixed-state test the narrow action carries most of the
+benefit. The remaining question is whether testing a repair against dependency probes matters once repairs
+accumulate, which the fixed-state test cannot show. Notebook 10b runs B3-span and B4-span through the campaigns of
+notebook 10 with nothing else changed: the same seeds, honest streams, attacker, occupancies, review queue, end-state
+reading and certificate (Equation 7), the frozen code and practical-partial evidence. B3-span's action is defined as in
+amendment 18 (B3-act narrowed to the earliest marked sentence of the highest-ranked verified chunk; whole-chunk
+quarantine when no sentence is marked; B1 when the top chunk's verdict is unresolved); B4-span applies it only if the
+reported question's issue probes improve. Both are read beside the committed CutCheck, B3-act and B4 runs of notebook
+10, paired by seed and occupancy, with last-support removals counted by the whole-word matcher of amendment 19.
