@@ -1,0 +1,52 @@
+{
+  "card": {
+    "gpu": "NVIDIA L4",
+    "capability": "8.9",
+    "memory_gib": 22.03
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "kernel": [],
+  "kv": {
+    "kv_tokens": 219136,
+    "max_len": 4096,
+    "concurrency": 53.5
+  },
+  "generator_calls": {
+    "requested": 3970,
+    "served": 2783,
+    "generated": 1187,
+    "request_errors": 0,
+    "prompt_tokens": 895401,
+    "completion_tokens": 16697,
+    "seconds": 5077.891999999993
+  },
+  "store": {
+    "in_memory": 60219,
+    "old_layout_files": 29285,
+    "unwritten": 0,
+    "shards_written": 3
+  },
+  "seconds": {
+    "install": 183,
+    "prep": 15,
+    "embeddings": 32,
+    "backend_b": 513,
+    "plans": 15,
+    "generator": 86
+  },
+  "servers_started": {
+    "qwen": true
+  },
+  "starting_state_mismatches": 0,
+  "answers_needed": 3040,
+  "frozen_code_checked": true,
+  "total_seconds": 925,
+  "offline_dry_run": false
+}

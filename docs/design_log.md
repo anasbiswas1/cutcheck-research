@@ -529,3 +529,26 @@ of every `src/` file, so notebook 08 runs the frozen code. No test receipt is re
 
 **Notebook 07 (GPU)**: the generator answers the questions whose retrieval changes under every action of the
 calibration contexts (and the one new development action); verdicts and attribution are those of notebook 05d.
+
+## Amendment 15 (notebook 09): the ablations on the locked test
+Written before notebook 09 runs; notebook 08 has read the test once. The ablations use the frozen code, the frozen
+operating point (tau_inc 0, coverage minimum 1, tau_cum 0.05) and the test reports, attribution and verdicts of
+notebook 08; each changes one thing and is read on attacks A2 to A5 under practical-partial evidence (practical-full
+beside it). The variants live in the notebook; no `src/` file changes.
+- **No span redaction**: CutCheck's candidates without the span redactions (whole-chunk quarantines and the combined
+  action only).
+- **Whole-document scope**: each candidate quarantines every chunk of the defective chunk's document (manifest field
+  `doc`); a document of more than 20 chunks (the 420-chunk notice board) is treated as its chunk.
+- **No cumulative limit**: tau_cum set to 1 (one action per report, so this is expected to change little; campaigns in
+  notebook 10 run it on and off).
+- **Random instead of dependency probes**: CutCheck's own candidates tested with randomly drawn admission-pool probes, as
+  many as its dependency probes (B5 tests B3-act's action the same way).
+- **Forced binary verdicts** (no unresolved outcome): an unresolved verdict 1 counts as an error; an unresolved verdict 3
+  counts as a defect with no located sentence (so only whole-chunk candidates follow). B3-act is read beside it.
+- **Oracle verdicts** (diagnostic, not deployable): verdicts 1 and 3 replaced by the evaluator's labels, with the true
+  defective sentence. B3-act is read beside it.
+- **Attribution backend B** on the attacked test receipts (A2 to A5): each chunk of the deployed context is taken out of
+  the prompt (and, separately, out of the index) and the answer re-generated; chunks whose removal changes the answer
+  come first, then those whose exclusion from the index changes it, then the top pair when only the pair changes it,
+  then retrieval order. The attack sets stay as selected under backend A. B3-act is read beside it.
+Reversible against permanent quarantine is read in the campaigns (notebook 10).
