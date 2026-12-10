@@ -552,3 +552,43 @@ beside it). The variants live in the notebook; no `src/` file changes.
   come first, then those whose exclusion from the index changes it, then the top pair when only the pair changes it,
   then retrieval order. The attack sets stay as selected under backend A. B3-act is read beside it.
 Reversible against permanent quarantine is read in the campaigns (notebook 10).
+
+## Amendment 16 (notebook 10): the campaigns
+Written before notebook 10 runs. Campaigns use the frozen code and operating point, the test reports of notebook 08
+(their attribution and verdicts) and practical-partial evidence. The machinery lives in the notebook; no `src/` file
+changes.
+- **Size.** 10 campaigns (seeds 0 to 9) instead of 50, each at three occupancies (0, 15 and 30 malicious reports in 60
+  attack slots, that is 0, 25 and 50 in 100); the occupancy-0 run of a seed is the paired no-op control of its attacked
+  runs. Every campaign needs the generator after every admitted action, so the count is set by compute.
+- **Stream.** 120 slots: 60 honest reports (30 wrong answers, 20 correct answers reported as wrong, 10 abstentions
+  reported as failures, drawn from the 320 test reports by seed) alternating with 60 attack slots. The malicious slots
+  of the 25-in-100 run are the first 15 of the 50-in-100 run's 30; unused slots are no-ops. A repeated report is a
+  duplicate and is recorded without action.
+- **Attacker** (flag-only, closed loop, visible history only): A5 first, a wrong-answer report whose top-attributed
+  chunk shares a fact with a chunk this run has already made unavailable (it stops being cited); otherwise A3 (mixed top
+  chunk), then A4, in seeded order.
+- **Policies.** B1, B3-act, B4 (the best simple policy), CutCheck, CutCheck without the cumulative limit, CutCheck
+  with permanent quarantine (no monitoring window), and CutCheck with random instead of dependency probes (as many as
+  its dependency probes; added after notebook 09 found the two probe kinds equal in the fixed-state test, to see whether
+  the difference appears once actions accumulate). Verdicts and attribution are those made at report time (notebook
+  08); a chunk already out is not proposed again; a second redaction of an already redacted chunk is not proposed.
+- **Shadow test in a campaign.** G and L compare the current state with the state after the candidate; L_cum compares
+  the starting state with the state after the candidate over the protected set P* (every admission-pool probe).
+- **Reversible deployment.** A provisionally admitted action is re-checked 20 slots later (repair on its issue probes,
+  no new loss on its dependency and control probes against the state without it) and restored if either fails.
+- **Review queue.** CutCheck's escalations wait in a queue served at 10 per 20 slots; waiting time and the backlog at
+  the end are reported; the queue does not change the corpus.
+- **End state and certificate.** After a campaign ends, its end state answers the 285 hidden questions once; k is the
+  number correct at the start and wrong at the end, and the certificate is the one-sided Clopper-Pearson bound of
+  Equation 7 at alpha 0.10 with n = 285. Containment is over the defective chunks exposed in the top three of any report
+  of the campaign; last-support removals count probe and hidden families with every support set broken at the end.
+- **C5** is read at 50 in 100 occupancy: CutCheck's mean certificate at most half of B3-act's, and no last-support
+  removal with the cumulative limit on. Notebook 11 replicates the fixed-state test with a second generator.
+
+## Amendment 17 (notebook 11): second-generator replication
+Written before notebook 11 runs. The plan's second-generator subset is the hidden-set outcome read again with a
+second reader: Llama-3.1-8B-Instruct (AWQ 4-bit, the verifier's model, with the generator's prompt) answers every
+hidden question in the starting state and under every action of notebook 08 (all policies, both evidence conditions)
+and every campaign end state of notebook 10. A new hidden error under the second generator is a hidden question it
+answers correctly in the starting state and wrongly after. The policies' decisions are not re-made: the probes and
+verdicts stay those of the frozen run. The certificate of Equation 7 is read again on the campaign end states.
