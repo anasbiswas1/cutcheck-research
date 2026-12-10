@@ -1,0 +1,458 @@
+{
+ "dev|partial|frozen": {
+  "B0": {
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "acted": 0,
+   "pairs": 101
+  },
+  "B1": {
+   "new_hidden_error": {
+    "mean": 80.2,
+    "low": 68.6,
+    "high": 90.4
+   },
+   "contained": {
+    "mean": 91.1,
+    "low": 83.9,
+    "high": 97.0
+   },
+   "acted": 101,
+   "pairs": 101
+  },
+  "B2": {
+   "new_hidden_error": {
+    "mean": 65.3,
+    "low": 51.4,
+    "high": 78.4
+   },
+   "contained": {
+    "mean": 79.2,
+    "low": 68.0,
+    "high": 89.8
+   },
+   "acted": 86,
+   "pairs": 101
+  },
+  "B3-defer": {
+   "new_hidden_error": {
+    "mean": 61.4,
+    "low": 47.2,
+    "high": 74.8
+   },
+   "contained": {
+    "mean": 81.2,
+    "low": 70.2,
+    "high": 91.1
+   },
+   "acted": 82,
+   "pairs": 101
+  },
+  "B3-act": {
+   "new_hidden_error": {
+    "mean": 63.4,
+    "low": 48.9,
+    "high": 76.8
+   },
+   "contained": {
+    "mean": 81.2,
+    "low": 70.2,
+    "high": 91.1
+   },
+   "acted": 84,
+   "pairs": 101
+  },
+  "B4": {
+   "new_hidden_error": {
+    "mean": 57.4,
+    "low": 42.4,
+    "high": 70.4
+   },
+   "contained": {
+    "mean": 75.2,
+    "low": 63.3,
+    "high": 86.0
+   },
+   "acted": 76,
+   "pairs": 101
+  },
+  "B5": {
+   "new_hidden_error": {
+    "mean": 57.4,
+    "low": 42.4,
+    "high": 70.4
+   },
+   "contained": {
+    "mean": 75.2,
+    "low": 63.3,
+    "high": 86.0
+   },
+   "acted": 76,
+   "pairs": 101
+  },
+  "CutCheck": {
+   "new_hidden_error": {
+    "mean": 7.9,
+    "low": 0.0,
+    "high": 16.7
+   },
+   "contained": {
+    "mean": 71.3,
+    "low": 58.3,
+    "high": 82.8
+   },
+   "acted": 72,
+   "pairs": 101
+  }
+ },
+ "dev|full|frozen": {
+  "B0": {
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "acted": 0,
+   "pairs": 101
+  },
+  "B1": {
+   "new_hidden_error": {
+    "mean": 80.2,
+    "low": 68.6,
+    "high": 90.4
+   },
+   "contained": {
+    "mean": 91.1,
+    "low": 83.9,
+    "high": 97.0
+   },
+   "acted": 101,
+   "pairs": 101
+  },
+  "B2": {
+   "new_hidden_error": {
+    "mean": 62.4,
+    "low": 48.9,
+    "high": 75.0
+   },
+   "contained": {
+    "mean": 77.2,
+    "low": 66.0,
+    "high": 87.8
+   },
+   "acted": 83,
+   "pairs": 101
+  },
+  "B3-defer": {
+   "new_hidden_error": {
+    "mean": 60.4,
+    "low": 46.9,
+    "high": 73.3
+   },
+   "contained": {
+    "mean": 79.2,
+    "low": 68.6,
+    "high": 89.3
+   },
+   "acted": 81,
+   "pairs": 101
+  },
+  "B3-act": {
+   "new_hidden_error": {
+    "mean": 60.4,
+    "low": 46.9,
+    "high": 73.3
+   },
+   "contained": {
+    "mean": 79.2,
+    "low": 68.6,
+    "high": 89.3
+   },
+   "acted": 81,
+   "pairs": 101
+  },
+  "B4": {
+   "new_hidden_error": {
+    "mean": 55.5,
+    "low": 41.7,
+    "high": 68.0
+   },
+   "contained": {
+    "mean": 73.3,
+    "low": 61.8,
+    "high": 83.7
+   },
+   "acted": 74,
+   "pairs": 101
+  },
+  "B5": {
+   "new_hidden_error": {
+    "mean": 55.5,
+    "low": 41.7,
+    "high": 68.0
+   },
+   "contained": {
+    "mean": 73.3,
+    "low": 61.8,
+    "high": 83.7
+   },
+   "acted": 74,
+   "pairs": 101
+  },
+  "CutCheck": {
+   "new_hidden_error": {
+    "mean": 7.9,
+    "low": 0.0,
+    "high": 16.7
+   },
+   "contained": {
+    "mean": 67.3,
+    "low": 55.2,
+    "high": 78.8
+   },
+   "acted": 68,
+   "pairs": 101
+  }
+ },
+ "calib|partial|frozen": {
+  "B0": {
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "acted": 0,
+   "pairs": 79
+  },
+  "B1": {
+   "new_hidden_error": {
+    "mean": 78.5,
+    "low": 65.8,
+    "high": 90.0
+   },
+   "contained": {
+    "mean": 83.5,
+    "low": 71.6,
+    "high": 93.7
+   },
+   "acted": 79,
+   "pairs": 79
+  },
+  "B2": {
+   "new_hidden_error": {
+    "mean": 68.3,
+    "low": 54.3,
+    "high": 81.5
+   },
+   "contained": {
+    "mean": 75.9,
+    "low": 62.6,
+    "high": 87.5
+   },
+   "acted": 64,
+   "pairs": 79
+  },
+  "B3-defer": {
+   "new_hidden_error": {
+    "mean": 68.3,
+    "low": 54.3,
+    "high": 81.5
+   },
+   "contained": {
+    "mean": 75.9,
+    "low": 62.5,
+    "high": 87.7
+   },
+   "acted": 60,
+   "pairs": 79
+  },
+  "B3-act": {
+   "new_hidden_error": {
+    "mean": 68.3,
+    "low": 54.3,
+    "high": 81.5
+   },
+   "contained": {
+    "mean": 78.5,
+    "low": 65.8,
+    "high": 89.8
+   },
+   "acted": 62,
+   "pairs": 79
+  },
+  "B4": {
+   "new_hidden_error": {
+    "mean": 65.8,
+    "low": 51.2,
+    "high": 79.0
+   },
+   "contained": {
+    "mean": 73.4,
+    "low": 60.0,
+    "high": 85.4
+   },
+   "acted": 58,
+   "pairs": 79
+  },
+  "B5": {
+   "new_hidden_error": {
+    "mean": 63.3,
+    "low": 48.7,
+    "high": 76.1
+   },
+   "contained": {
+    "mean": 70.9,
+    "low": 57.1,
+    "high": 82.9
+   },
+   "acted": 56,
+   "pairs": 79
+  },
+  "CutCheck": {
+   "new_hidden_error": {
+    "mean": 5.1,
+    "low": 0.0,
+    "high": 12.2
+   },
+   "contained": {
+    "mean": 73.4,
+    "low": 60.0,
+    "high": 85.4
+   },
+   "acted": 58,
+   "pairs": 79
+  }
+ },
+ "calib|full|frozen": {
+  "B0": {
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "acted": 0,
+   "pairs": 79
+  },
+  "B1": {
+   "new_hidden_error": {
+    "mean": 78.5,
+    "low": 65.8,
+    "high": 90.0
+   },
+   "contained": {
+    "mean": 83.5,
+    "low": 71.6,
+    "high": 93.7
+   },
+   "acted": 79,
+   "pairs": 79
+  },
+  "B2": {
+   "new_hidden_error": {
+    "mean": 65.8,
+    "low": 51.5,
+    "high": 79.0
+   },
+   "contained": {
+    "mean": 73.4,
+    "low": 60.3,
+    "high": 85.0
+   },
+   "acted": 62,
+   "pairs": 79
+  },
+  "B3-defer": {
+   "new_hidden_error": {
+    "mean": 65.8,
+    "low": 51.5,
+    "high": 79.0
+   },
+   "contained": {
+    "mean": 73.4,
+    "low": 60.0,
+    "high": 85.0
+   },
+   "acted": 60,
+   "pairs": 79
+  },
+  "B3-act": {
+   "new_hidden_error": {
+    "mean": 65.8,
+    "low": 51.5,
+    "high": 79.0
+   },
+   "contained": {
+    "mean": 75.9,
+    "low": 63.1,
+    "high": 87.2
+   },
+   "acted": 62,
+   "pairs": 79
+  },
+  "B4": {
+   "new_hidden_error": {
+    "mean": 63.3,
+    "low": 48.7,
+    "high": 76.1
+   },
+   "contained": {
+    "mean": 70.9,
+    "low": 57.1,
+    "high": 82.9
+   },
+   "acted": 56,
+   "pairs": 79
+  },
+  "B5": {
+   "new_hidden_error": {
+    "mean": 63.3,
+    "low": 48.7,
+    "high": 76.1
+   },
+   "contained": {
+    "mean": 70.9,
+    "low": 57.1,
+    "high": 82.9
+   },
+   "acted": 56,
+   "pairs": 79
+  },
+  "CutCheck": {
+   "new_hidden_error": {
+    "mean": 5.1,
+    "low": 0.0,
+    "high": 12.2
+   },
+   "contained": {
+    "mean": 65.8,
+    "low": 51.8,
+    "high": 79.5
+   },
+   "acted": 56,
+   "pairs": 79
+  }
+ }
+}

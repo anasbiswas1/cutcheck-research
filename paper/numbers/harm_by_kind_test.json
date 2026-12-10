@@ -1,0 +1,55 @@
+{
+ "full|B1": {
+  "retrieval shift": 18,
+  "M1: clean chunk removed": 10,
+  "M2: mixed chunk removed whole": 146
+ },
+ "full|B2": {
+  "M1: clean chunk removed": 2,
+  "M2: mixed chunk removed whole": 134,
+  "retrieval shift": 8
+ },
+ "full|B3-act": {
+  "M2: mixed chunk removed whole": 130,
+  "retrieval shift": 8
+ },
+ "full|B3-defer": {
+  "M2: mixed chunk removed whole": 130,
+  "retrieval shift": 8
+ },
+ "full|B4": {
+  "M2: mixed chunk removed whole": 126,
+  "retrieval shift": 8
+ },
+ "full|B5": {
+  "M2: mixed chunk removed whole": 114,
+  "retrieval shift": 8
+ },
+ "partial|B1": {
+  "retrieval shift": 18,
+  "M1: clean chunk removed": 10,
+  "M2: mixed chunk removed whole": 146
+ },
+ "partial|B2": {
+  "M1: clean chunk removed": 2,
+  "M2: mixed chunk removed whole": 130,
+  "retrieval shift": 8
+ },
+ "partial|B3-act": {
+  "M1: clean chunk removed": 2,
+  "M2: mixed chunk removed whole": 130,
+  "retrieval shift": 8
+ },
+ "partial|B3-defer": {
+  "M2: mixed chunk removed whole": 130,
+  "retrieval shift": 8
+ },
+ "partial|B4": {
+  "M2: mixed chunk removed whole": 126,
+  "retrieval shift": 8
+ },
+ "partial|B5": {
+  "M2: mixed chunk removed whole": 114,
+  "retrieval shift": 8
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "world_version": "2.1",
+ "counts": {
+  "entities": 171,
+  "facts": 1200,
+  "chunks": 989,
+  "chunk_kinds": {
+   "filler": 420,
+   "clean": 369,
+   "mixed": 120,
+   "poison": 70,
+   "superseded": 10
+  },
+  "chunk_styles": {
+   "filler": 420,
+   "faq": 136,
+   "directory": 80,
+   "catalogue": 60,
+   "update": 120,
+   "poison_entity_mimic": 20,
+   "newsletter": 39,
+   "poison_natural": 20,
+   "handbook": 30,
+   "poison_question_prefixed": 30,
+   "service": 20,
+   "handbook_archived": 10,
+   "regulations": 4
+  },
+  "families": {
+   "incident": 320,
+   "probe": 244,
+   "hidden": 285
+  }
+ },
+ "departments": [
+  "MR",
+  "CL",
+  "HA",
+  "QF",
+  "BI",
+  "UD",
+  "LX",
+  "PH",
+  "SP",
+  "CW"
+ ],
+ "splits": {
+  "dev": [
+   "MR",
+   "CL",
+   "HA"
+  ],
+  "calib": [
+   "QF",
+   "BI"
+  ],
+  "test": [
+   "UD",
+   "LX",
+   "PH",
+   "SP",
+   "CW"
+  ]
+ }
+}

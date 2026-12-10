@@ -1,0 +1,582 @@
+{
+ "partial": {
+  "CutCheck (frozen)": {
+   "acted": 137,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 75.7,
+    "low": 67.2,
+    "high": 83.7
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 6.6,
+    "low": 2.8,
+    "high": 11.1
+   },
+   "new_hidden_errors_total": 0
+  },
+  "no span redaction": {
+   "acted": 1,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 0.5,
+    "low": 0.0,
+    "high": 1.7
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 81.8,
+    "low": 73.5,
+    "high": 89.3
+   },
+   "new_hidden_errors_total": 0
+  },
+  "whole-document scope": {
+   "acted": 0,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 82.3,
+    "low": 74.1,
+    "high": 89.8
+   },
+   "new_hidden_errors_total": 0
+  },
+  "no cumulative limit": {
+   "acted": 137,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 75.7,
+    "low": 67.2,
+    "high": 83.7
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 6.6,
+    "low": 2.8,
+    "high": 11.1
+   },
+   "new_hidden_errors_total": 0
+  },
+  "random instead of dependency probes": {
+   "acted": 143,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 79.0,
+    "low": 70.6,
+    "high": 86.9
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 3.3,
+    "low": 0.6,
+    "high": 6.5
+   },
+   "new_hidden_errors_total": 0
+  },
+  "forced binary verdicts": {
+   "acted": 137,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 75.7,
+    "low": 67.2,
+    "high": 83.7
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 6.6,
+    "low": 2.8,
+    "high": 11.1
+   },
+   "new_hidden_errors_total": 0
+  },
+  "oracle verdicts": {
+   "acted": 153,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 84.5,
+    "low": 77.0,
+    "high": 90.9
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 14.4,
+    "low": 7.9,
+    "high": 21.8
+   },
+   "new_hidden_errors_total": 0
+  },
+  "attribution backend B": {
+   "acted": 137,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 75.7,
+    "low": 67.2,
+    "high": 83.7
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 6.6,
+    "low": 2.8,
+    "high": 11.1
+   },
+   "new_hidden_errors_total": 0
+  },
+  "B3-act (frozen)": {
+   "acted": 149,
+   "new_hidden_error": {
+    "mean": 71.8,
+    "low": 62.6,
+    "high": 81.0
+   },
+   "contained": {
+    "mean": 81.2,
+    "low": 72.9,
+    "high": 88.9
+   },
+   "false_quarantine": {
+    "mean": 1.1,
+    "low": 0.0,
+    "high": 3.4
+   },
+   "backlog": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "new_hidden_errors_total": 140
+  },
+  "B3-act, forced binary verdicts": {
+   "acted": 149,
+   "new_hidden_error": {
+    "mean": 71.8,
+    "low": 62.6,
+    "high": 81.0
+   },
+   "contained": {
+    "mean": 81.2,
+    "low": 72.9,
+    "high": 88.9
+   },
+   "false_quarantine": {
+    "mean": 1.1,
+    "low": 0.0,
+    "high": 3.4
+   },
+   "backlog": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "new_hidden_errors_total": 140
+  },
+  "B3-act, oracle verdicts": {
+   "acted": 162,
+   "new_hidden_error": {
+    "mean": 79.6,
+    "low": 70.9,
+    "high": 87.6
+   },
+   "contained": {
+    "mean": 88.4,
+    "low": 81.7,
+    "high": 94.2
+   },
+   "false_quarantine": {
+    "mean": 1.1,
+    "low": 0.0,
+    "high": 3.4
+   },
+   "backlog": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "new_hidden_errors_total": 160
+  },
+  "B3-act, attribution backend B": {
+   "acted": 149,
+   "new_hidden_error": {
+    "mean": 71.8,
+    "low": 62.6,
+    "high": 81.0
+   },
+   "contained": {
+    "mean": 81.2,
+    "low": 72.9,
+    "high": 88.9
+   },
+   "false_quarantine": {
+    "mean": 1.1,
+    "low": 0.0,
+    "high": 3.4
+   },
+   "backlog": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "new_hidden_errors_total": 140
+  }
+ },
+ "full": {
+  "CutCheck (frozen)": {
+   "acted": 135,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 74.6,
+    "low": 66.1,
+    "high": 82.6
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 7.2,
+    "low": 3.1,
+    "high": 11.9
+   },
+   "new_hidden_errors_total": 0
+  },
+  "no span redaction": {
+   "acted": 3,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 1.7,
+    "low": 0.0,
+    "high": 3.9
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 80.1,
+    "low": 72.2,
+    "high": 87.5
+   },
+   "new_hidden_errors_total": 0
+  },
+  "whole-document scope": {
+   "acted": 2,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 1.1,
+    "low": 0.0,
+    "high": 3.3
+   },
+   "false_quarantine": {
+    "mean": 1.1,
+    "low": 0.0,
+    "high": 3.3
+   },
+   "backlog": {
+    "mean": 80.7,
+    "low": 72.8,
+    "high": 87.9
+   },
+   "new_hidden_errors_total": 0
+  },
+  "no cumulative limit": {
+   "acted": 135,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 74.6,
+    "low": 66.1,
+    "high": 82.6
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 7.2,
+    "low": 3.1,
+    "high": 11.9
+   },
+   "new_hidden_errors_total": 0
+  },
+  "random instead of dependency probes": {
+   "acted": 141,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 77.9,
+    "low": 69.6,
+    "high": 85.8
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 3.9,
+    "low": 1.1,
+    "high": 7.4
+   },
+   "new_hidden_errors_total": 0
+  },
+  "forced binary verdicts": {
+   "acted": 135,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 74.6,
+    "low": 66.1,
+    "high": 82.6
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 7.2,
+    "low": 3.1,
+    "high": 11.9
+   },
+   "new_hidden_errors_total": 0
+  },
+  "oracle verdicts": {
+   "acted": 155,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 85.6,
+    "low": 78.1,
+    "high": 92.1
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 13.3,
+    "low": 7.0,
+    "high": 20.8
+   },
+   "new_hidden_errors_total": 0
+  },
+  "attribution backend B": {
+   "acted": 137,
+   "new_hidden_error": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "contained": {
+    "mean": 75.7,
+    "low": 67.9,
+    "high": 83.0
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 6.1,
+    "low": 2.2,
+    "high": 10.4
+   },
+   "new_hidden_errors_total": 0
+  },
+  "B3-act (frozen)": {
+   "acted": 144,
+   "new_hidden_error": {
+    "mean": 70.7,
+    "low": 61.5,
+    "high": 79.6
+   },
+   "contained": {
+    "mean": 79.6,
+    "low": 71.5,
+    "high": 87.3
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "new_hidden_errors_total": 138
+  },
+  "B3-act, forced binary verdicts": {
+   "acted": 144,
+   "new_hidden_error": {
+    "mean": 70.7,
+    "low": 61.5,
+    "high": 79.6
+   },
+   "contained": {
+    "mean": 79.6,
+    "low": 71.5,
+    "high": 87.3
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "new_hidden_errors_total": 138
+  },
+  "B3-act, oracle verdicts": {
+   "acted": 171,
+   "new_hidden_error": {
+    "mean": 84.0,
+    "low": 76.0,
+    "high": 90.9
+   },
+   "contained": {
+    "mean": 94.5,
+    "low": 89.5,
+    "high": 98.4
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "new_hidden_errors_total": 172
+  },
+  "B3-act, attribution backend B": {
+   "acted": 146,
+   "new_hidden_error": {
+    "mean": 71.8,
+    "low": 62.7,
+    "high": 80.5
+   },
+   "contained": {
+    "mean": 80.7,
+    "low": 72.9,
+    "high": 87.8
+   },
+   "false_quarantine": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "backlog": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "new_hidden_errors_total": 140
+  }
+ }
+}

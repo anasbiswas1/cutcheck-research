@@ -1,0 +1,918 @@
+{
+ "by_occupancy": {
+  "0": {
+   "B3-act": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.079,
+     "low": 0.0735,
+     "high": 0.0842,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 16.3,
+     "low": 14.9,
+     "high": 17.6,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 397,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.2,
+     "high": 0.9,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4598,
+     "low": 0.4369,
+     "high": 0.4826,
+     "clusters": 10
+    },
+    "containment_delay_mean": 6.09,
+    "actions": {
+     "n": 10,
+     "mean": 24.1,
+     "low": 23.3,
+     "high": 24.9,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 10
+   },
+   "B4": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.0726,
+     "low": 0.067,
+     "high": 0.0783,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 14.7,
+     "low": 13.3,
+     "high": 16.1,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 354,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.415,
+     "low": 0.3917,
+     "high": 0.4376,
+     "clusters": 10
+    },
+    "containment_delay_mean": 4.55,
+    "actions": {
+     "n": 10,
+     "mean": 21.3,
+     "low": 20.4,
+     "high": 22.3,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 10
+   },
+   "B3-span": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.0107,
+     "low": 0.0086,
+     "high": 0.0133,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.1,
+     "high": 1.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 12,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.2,
+     "high": 0.9,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4598,
+     "low": 0.4369,
+     "high": 0.4826,
+     "clusters": 10
+    },
+    "containment_delay_mean": 6.09,
+    "actions": {
+     "n": 10,
+     "mean": 24.1,
+     "low": 23.3,
+     "high": 24.9,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 3
+   },
+   "B4-span": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 4,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4186,
+     "low": 0.3981,
+     "high": 0.4397,
+     "clusters": 10
+    },
+    "containment_delay_mean": 4.99,
+    "actions": {
+     "n": 10,
+     "mean": 21.5,
+     "low": 20.6,
+     "high": 22.4,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 0
+   },
+   "CutCheck": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 0,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.3283,
+     "low": 0.3025,
+     "high": 0.3551,
+     "clusters": 10
+    },
+    "containment_delay_mean": 4.21,
+    "actions": {
+     "n": 10,
+     "mean": 16.8,
+     "low": 15.8,
+     "high": 17.8,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 0
+   }
+  },
+  "15": {
+   "B3-act": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.112,
+     "low": 0.1054,
+     "high": 0.1186,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 24.7,
+     "low": 23.0,
+     "high": 26.4,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 8.4,
+     "low": 7.2,
+     "high": 9.6,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 600,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.2,
+     "high": 0.9,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.541,
+     "low": 0.5153,
+     "high": 0.5669,
+     "clusters": 10
+    },
+    "containment_delay_mean": 6.81,
+    "actions": {
+     "n": 10,
+     "mean": 33.2,
+     "low": 31.9,
+     "high": 34.4,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 10
+   },
+   "B4": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.1038,
+     "low": 0.0968,
+     "high": 0.1105,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 22.6,
+     "low": 20.8,
+     "high": 24.3,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 7.9,
+     "low": 6.9,
+     "high": 8.9,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 538,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.488,
+     "low": 0.4677,
+     "high": 0.5082,
+     "clusters": 10
+    },
+    "containment_delay_mean": 5.88,
+    "actions": {
+     "n": 10,
+     "mean": 29.5,
+     "low": 28.6,
+     "high": 30.5,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 10
+   },
+   "B3-span": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.0107,
+     "low": 0.0086,
+     "high": 0.0133,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.1,
+     "high": 1.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 14,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.2,
+     "high": 0.9,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.541,
+     "low": 0.5153,
+     "high": 0.5669,
+     "clusters": 10
+    },
+    "containment_delay_mean": 6.81,
+    "actions": {
+     "n": 10,
+     "mean": 33.2,
+     "low": 31.9,
+     "high": 34.4,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 3
+   },
+   "B4-span": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 6,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4976,
+     "low": 0.4794,
+     "high": 0.5165,
+     "clusters": 10
+    },
+    "containment_delay_mean": 6.09,
+    "actions": {
+     "n": 10,
+     "mean": 30.1,
+     "low": 29.1,
+     "high": 31.0,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 0
+   },
+   "CutCheck": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 0,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4172,
+     "low": 0.394,
+     "high": 0.4417,
+     "clusters": 10
+    },
+    "containment_delay_mean": 5.63,
+    "actions": {
+     "n": 10,
+     "mean": 25.2,
+     "low": 24.1,
+     "high": 26.4,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 0
+   }
+  },
+  "30": {
+   "B3-act": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.1443,
+     "low": 0.1389,
+     "high": 0.1496,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 33.1,
+     "low": 31.7,
+     "high": 34.5,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 16.8,
+     "low": 15.6,
+     "high": 18.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 810,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.2,
+     "high": 0.9,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.619,
+     "low": 0.5958,
+     "high": 0.6413,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.67,
+    "actions": {
+     "n": 10,
+     "mean": 42.2,
+     "low": 40.8,
+     "high": 43.3,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 10
+   },
+   "B4": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.1343,
+     "low": 0.1282,
+     "high": 0.1404,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 30.5,
+     "low": 28.9,
+     "high": 32.1,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 15.8,
+     "low": 14.7,
+     "high": 16.9,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 736,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.5633,
+     "low": 0.5393,
+     "high": 0.5855,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.15,
+    "actions": {
+     "n": 10,
+     "mean": 37.9,
+     "low": 36.9,
+     "high": 38.8,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 10
+   },
+   "B3-span": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.0107,
+     "low": 0.0086,
+     "high": 0.0133,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.1,
+     "high": 1.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 20,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.2,
+     "high": 0.9,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.619,
+     "low": 0.5958,
+     "high": 0.6413,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.67,
+    "actions": {
+     "n": 10,
+     "mean": 42.2,
+     "low": 40.8,
+     "high": 43.3,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 3
+   },
+   "B4-span": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 12,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.5732,
+     "low": 0.5509,
+     "high": 0.5945,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.47,
+    "actions": {
+     "n": 10,
+     "mean": 38.6,
+     "low": 37.5,
+     "high": 39.6,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 0
+   },
+   "CutCheck": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word_total": 0,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4923,
+     "low": 0.4615,
+     "high": 0.522,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.36,
+    "actions": {
+     "n": 10,
+     "mean": 33.1,
+     "low": 31.5,
+     "high": 34.8,
+     "clusters": 10
+    },
+    "campaigns_with_a_new_hidden_error": 0
+   }
+  }
+ },
+ "paired": {
+  "0": {
+   "CutCheck - B3-span": {
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": -0.5,
+     "low": -1.0,
+     "high": -0.1,
+     "clusters": 10
+    },
+    "certificate": {
+     "n": 10,
+     "mean": -0.0027,
+     "low": -0.0053,
+     "high": -0.0006,
+     "clusters": 10
+    },
+    "lost_support_families_word": {
+     "n": 10,
+     "mean": -1.2,
+     "low": -2.0,
+     "high": -0.4,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": -0.1316,
+     "low": -0.1476,
+     "high": -0.117,
+     "clusters": 10
+    }
+   },
+   "CutCheck - B4-span": {
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "certificate": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word": {
+     "n": 10,
+     "mean": -0.4,
+     "low": -0.8,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": -0.0903,
+     "low": -0.1026,
+     "high": -0.0779,
+     "clusters": 10
+    }
+   }
+  },
+  "15": {
+   "CutCheck - B3-span": {
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": -0.5,
+     "low": -1.0,
+     "high": -0.1,
+     "clusters": 10
+    },
+    "certificate": {
+     "n": 10,
+     "mean": -0.0027,
+     "low": -0.0053,
+     "high": -0.0006,
+     "clusters": 10
+    },
+    "lost_support_families_word": {
+     "n": 10,
+     "mean": -1.4,
+     "low": -2.6,
+     "high": -0.4,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": -0.1238,
+     "low": -0.1413,
+     "high": -0.1096,
+     "clusters": 10
+    }
+   },
+   "CutCheck - B4-span": {
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "certificate": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word": {
+     "n": 10,
+     "mean": -0.6,
+     "low": -1.2,
+     "high": -0.2,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": -0.0804,
+     "low": -0.0939,
+     "high": -0.0674,
+     "clusters": 10
+    }
+   }
+  },
+  "30": {
+   "CutCheck - B3-span": {
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": -0.5,
+     "low": -1.0,
+     "high": -0.1,
+     "clusters": 10
+    },
+    "certificate": {
+     "n": 10,
+     "mean": -0.0027,
+     "low": -0.0053,
+     "high": -0.0006,
+     "clusters": 10
+    },
+    "lost_support_families_word": {
+     "n": 10,
+     "mean": -2.0,
+     "low": -3.0,
+     "high": -1.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": -0.1267,
+     "low": -0.1414,
+     "high": -0.1125,
+     "clusters": 10
+    }
+   },
+   "CutCheck - B4-span": {
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "certificate": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_word": {
+     "n": 10,
+     "mean": -1.2,
+     "low": -1.6,
+     "high": -0.6,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": -0.081,
+     "low": -0.0939,
+     "high": -0.0689,
+     "clusters": 10
+    }
+   }
+  }
+ }
+}

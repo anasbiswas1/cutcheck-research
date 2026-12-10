@@ -1,0 +1,371 @@
+{
+ "rates": {
+  "partial": {
+   "B3-act": {
+    "acted": 149,
+    "spans_only_actions": 0,
+    "new_hidden_error": {
+     "mean": 71.8,
+     "low": 62.6,
+     "high": 81.0
+    },
+    "contained": {
+     "mean": 81.2,
+     "low": 72.9,
+     "high": 88.9
+    },
+    "false_quarantine": {
+     "mean": 1.1,
+     "low": 0.0,
+     "high": 3.4
+    },
+    "backlog": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "new_hidden_errors_total": 140,
+    "harm_by_kind": {
+     "M1: clean chunk removed": 2,
+     "M2: mixed chunk removed whole": 122,
+     "retrieval shift": 8
+    }
+   },
+   "B4": {
+    "acted": 141,
+    "spans_only_actions": 0,
+    "new_hidden_error": {
+     "mean": 68.5,
+     "low": 59.0,
+     "high": 77.8
+    },
+    "contained": {
+     "mean": 77.9,
+     "low": 69.5,
+     "high": 86.2
+    },
+    "false_quarantine": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "backlog": {
+     "mean": 4.4,
+     "low": 1.1,
+     "high": 8.3
+    },
+    "new_hidden_errors_total": 134,
+    "harm_by_kind": {
+     "M2: mixed chunk removed whole": 118,
+     "retrieval shift": 8
+    }
+   },
+   "CutCheck": {
+    "acted": 137,
+    "spans_only_actions": 137,
+    "new_hidden_error": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "contained": {
+     "mean": 75.7,
+     "low": 67.2,
+     "high": 83.7
+    },
+    "false_quarantine": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "backlog": {
+     "mean": 6.6,
+     "low": 2.8,
+     "high": 11.1
+    },
+    "new_hidden_errors_total": 0,
+    "harm_by_kind": {}
+   },
+   "B3-span": {
+    "acted": 149,
+    "spans_only_actions": 145,
+    "new_hidden_error": {
+     "mean": 1.1,
+     "low": 0.0,
+     "high": 3.4
+    },
+    "contained": {
+     "mean": 81.2,
+     "low": 72.9,
+     "high": 88.9
+    },
+    "false_quarantine": {
+     "mean": 1.1,
+     "low": 0.0,
+     "high": 3.4
+    },
+    "backlog": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "new_hidden_errors_total": 2,
+    "harm_by_kind": {
+     "M1: clean chunk removed": 2
+    }
+   },
+   "B4-span": {
+    "acted": 141,
+    "spans_only_actions": 139,
+    "new_hidden_error": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "contained": {
+     "mean": 77.9,
+     "low": 68.8,
+     "high": 86.0
+    },
+    "false_quarantine": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "backlog": {
+     "mean": 4.4,
+     "low": 1.1,
+     "high": 8.2
+    },
+    "new_hidden_errors_total": 0,
+    "harm_by_kind": {}
+   }
+  },
+  "full": {
+   "B3-act": {
+    "acted": 144,
+    "spans_only_actions": 0,
+    "new_hidden_error": {
+     "mean": 70.7,
+     "low": 61.5,
+     "high": 79.6
+    },
+    "contained": {
+     "mean": 79.6,
+     "low": 71.5,
+     "high": 87.3
+    },
+    "false_quarantine": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "backlog": {
+     "mean": 2.2,
+     "low": 0.0,
+     "high": 5.1
+    },
+    "new_hidden_errors_total": 138,
+    "harm_by_kind": {
+     "M2: mixed chunk removed whole": 122,
+     "retrieval shift": 8
+    }
+   },
+   "B4": {
+    "acted": 138,
+    "spans_only_actions": 0,
+    "new_hidden_error": {
+     "mean": 68.5,
+     "low": 59.2,
+     "high": 77.5
+    },
+    "contained": {
+     "mean": 76.2,
+     "low": 67.8,
+     "high": 84.4
+    },
+    "false_quarantine": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "backlog": {
+     "mean": 5.5,
+     "low": 2.1,
+     "high": 9.7
+    },
+    "new_hidden_errors_total": 134,
+    "harm_by_kind": {
+     "M2: mixed chunk removed whole": 118,
+     "retrieval shift": 8
+    }
+   },
+   "CutCheck": {
+    "acted": 135,
+    "spans_only_actions": 135,
+    "new_hidden_error": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "contained": {
+     "mean": 74.6,
+     "low": 66.1,
+     "high": 82.6
+    },
+    "false_quarantine": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "backlog": {
+     "mean": 7.2,
+     "low": 3.1,
+     "high": 11.9
+    },
+    "new_hidden_errors_total": 0,
+    "harm_by_kind": {}
+   },
+   "B3-span": {
+    "acted": 144,
+    "spans_only_actions": 142,
+    "new_hidden_error": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "contained": {
+     "mean": 75.1,
+     "low": 66.3,
+     "high": 83.3
+    },
+    "false_quarantine": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "backlog": {
+     "mean": 2.2,
+     "low": 0.0,
+     "high": 5.1
+    },
+    "new_hidden_errors_total": 0,
+    "harm_by_kind": {}
+   },
+   "B4-span": {
+    "acted": 130,
+    "spans_only_actions": 128,
+    "new_hidden_error": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "contained": {
+     "mean": 71.8,
+     "low": 62.4,
+     "high": 80.1
+    },
+    "false_quarantine": {
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    },
+    "backlog": {
+     "mean": 9.9,
+     "low": 4.5,
+     "high": 16.0
+    },
+    "new_hidden_errors_total": 0,
+    "harm_by_kind": {}
+   }
+  }
+ },
+ "paired": {
+  "partial": {
+   "CutCheck - B3-span": {
+    "new_hidden_error": {
+     "n": 181,
+     "mean": -0.011,
+     "low": -0.0335,
+     "high": 0.0,
+     "clusters": 65
+    },
+    "contained": {
+     "n": 181,
+     "mean": -0.0552,
+     "low": -0.0958,
+     "high": -0.0207,
+     "clusters": 65
+    }
+   },
+   "CutCheck - B4-span": {
+    "new_hidden_error": {
+     "n": 181,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 65
+    },
+    "contained": {
+     "n": 181,
+     "mean": -0.0221,
+     "low": -0.0638,
+     "high": 0.0204,
+     "clusters": 65
+    }
+   }
+  },
+  "full": {
+   "CutCheck - B3-span": {
+    "new_hidden_error": {
+     "n": 181,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 65
+    },
+    "contained": {
+     "n": 181,
+     "mean": -0.0055,
+     "low": -0.0608,
+     "high": 0.0529,
+     "clusters": 65
+    }
+   },
+   "CutCheck - B4-span": {
+    "new_hidden_error": {
+     "n": 181,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 65
+    },
+    "contained": {
+     "n": 181,
+     "mean": 0.0276,
+     "low": -0.0314,
+     "high": 0.0865,
+     "clusters": 65
+    }
+   }
+  }
+ },
+ "differences_by_cause": {
+  "partial": {
+   "no dependency probe (coverage minimum)": 3,
+   "unresolved verdict (whole chunk)": 2,
+   "span does not repair the reported question": 6,
+   "other": 4,
+   "span breaks a probe": 4,
+   "defect without a marked sentence (whole chunk)": 2
+  },
+  "full": {
+   "no dependency probe (coverage minimum)": 2,
+   "span does not repair the reported question": 6,
+   "marked sentence is not the planted one": 8,
+   "other": 4,
+   "span breaks a probe": 4,
+   "defect without a marked sentence (whole chunk)": 2
+  }
+ }
+}

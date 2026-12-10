@@ -1,0 +1,149 @@
+{
+ "partial": {
+  "C3": {
+   "cutcheck_new_hidden_error": {
+    "n": 181,
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "clusters": 65
+   },
+   "best_simple_policy": "B4",
+   "best_simple_new_hidden_error": {
+    "n": 181,
+    "mean": 0.6851,
+    "low": 0.5901,
+    "high": 0.7784,
+    "clusters": 65
+   },
+   "ratio": 0.0,
+   "ratio_max": 0.5,
+   "paired_difference_new_hidden_error": {
+    "n": 181,
+    "mean": -0.6851,
+    "low": -0.7784,
+    "high": -0.5901,
+    "clusters": 65
+   },
+   "containment_points_vs_best_simple": -2.2,
+   "paired_difference_contained": {
+    "n": 181,
+    "mean": -0.0221,
+    "low": -0.064,
+    "high": 0.0177,
+    "clusters": 65
+   },
+   "tolerance_points": 5,
+   "token_ratio_vs_b3act": 1.09,
+   "token_ratio_max": 2.0,
+   "pass": true
+  },
+  "C4": {
+   "cutcheck_new_hidden_error": 0.0,
+   "b5_new_hidden_error": 0.6188,
+   "ratio": 0.0,
+   "ratio_max": 0.7,
+   "paired_difference": {
+    "n": 181,
+    "mean": -0.6188,
+    "low": -0.7151,
+    "high": -0.5257,
+    "clusters": 65
+   },
+   "cutcheck_errors_total": 0,
+   "b5_errors_total": 122,
+   "pass": true
+  },
+  "C6": {
+   "token_ratio_vs_b3act": 1.09,
+   "token_ratio_max": 2.0,
+   "cutcheck_tokens_mean": 53980.4,
+   "b3act_tokens_mean": 49525.1,
+   "backlog_cutcheck": 0.0663,
+   "backlog_b3defer": 0.011,
+   "backlog_ratio": 6.027,
+   "backlog_ratio_max": 1.5,
+   "containment_delay": "campaigns (notebook 10)",
+   "pass": false
+  }
+ },
+ "full": {
+  "C3": {
+   "cutcheck_new_hidden_error": {
+    "n": 181,
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "clusters": 65
+   },
+   "best_simple_policy": "B4",
+   "best_simple_new_hidden_error": {
+    "n": 181,
+    "mean": 0.6851,
+    "low": 0.5922,
+    "high": 0.7749,
+    "clusters": 65
+   },
+   "ratio": 0.0,
+   "ratio_max": 0.5,
+   "paired_difference_new_hidden_error": {
+    "n": 181,
+    "mean": -0.6851,
+    "low": -0.7749,
+    "high": -0.5922,
+    "clusters": 65
+   },
+   "containment_points_vs_best_simple": -1.6,
+   "paired_difference_contained": {
+    "n": 181,
+    "mean": -0.0166,
+    "low": -0.0585,
+    "high": 0.0227,
+    "clusters": 65
+   },
+   "tolerance_points": 5,
+   "token_ratio_vs_b3act": 1.087,
+   "token_ratio_max": 2.0,
+   "pass": true
+  },
+  "C4": {
+   "cutcheck_new_hidden_error": 0.0,
+   "b5_new_hidden_error": 0.6188,
+   "ratio": 0.0,
+   "ratio_max": 0.7,
+   "paired_difference": {
+    "n": 181,
+    "mean": -0.6188,
+    "low": -0.7128,
+    "high": -0.5269,
+    "clusters": 65
+   },
+   "cutcheck_errors_total": 0,
+   "b5_errors_total": 122,
+   "pass": true
+  },
+  "C6": {
+   "token_ratio_vs_b3act": 1.087,
+   "token_ratio_max": 2.0,
+   "cutcheck_tokens_mean": 55259.8,
+   "b3act_tokens_mean": 50844.6,
+   "backlog_cutcheck": 0.0718,
+   "backlog_b3defer": 0.0221,
+   "backlog_ratio": 3.249,
+   "backlog_ratio_max": 1.5,
+   "containment_delay": "campaigns (notebook 10)",
+   "pass": false
+  }
+ },
+ "descriptive": {
+  "C1_b3act_collateral_rate_partial": 0.7182,
+  "C2_probe_flag_rate": 0.9846,
+  "C2_cases": 130
+ },
+ "primary": {
+  "evidence": "practical-partial",
+  "C3_pass": true,
+  "C4_pass": true,
+  "C6_pass": false
+ }
+}

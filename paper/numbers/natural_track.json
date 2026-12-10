@@ -1,0 +1,10 @@
+{
+ "hotpotqa_verdict_1_dev": 0.6889,
+ "hotpotqa_verdict_3_v5_dev": 0.7212,
+ "hotpotqa_verdict_3_v6": {
+  "v1|gold|calib": null,
+  "v1|gold|dev": null,
+  "v3|gold|calib": 0.703,
+  "v3|gold|dev": 0.7269
+ }
+}

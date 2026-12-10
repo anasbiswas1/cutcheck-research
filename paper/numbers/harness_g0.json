@@ -1,0 +1,6 @@
+{
+ "generator_accuracy_not_built_to_fail": 0.8505,
+ "verdict_1_dev_full": 0.9202,
+ "verdict_3_dev_full": 0.9625,
+ "defect_sentence_accuracy_dev_full": 0.8908
+}

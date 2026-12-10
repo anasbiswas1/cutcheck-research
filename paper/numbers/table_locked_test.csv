@@ -1,0 +1,17 @@
+evidence,policy,acted,new_hidden_error,contained,false_quarantine,backlog,tokens
+partial,No maintenance (B0),0/181,"0 [0, 0]","0 [0, 0]",0,82,0
+partial,Report-trusting (B1),181/181,"86 [78, 93]","88 [81, 94]",12,0,0
+partial,Answer-verified (B2),149/181,"72 [63, 81]","80 [72, 88]",2,0,389
+partial,Verify-then-act (B3-act),149/181,"72 [63, 81]","81 [73, 89]",1,0,49525
+partial,Verify-then-defer (B3-defer),147/181,"71 [61, 80]","81 [73, 89]",0,1,49525
+partial,Verify plus re-ask (B4),141/181,"69 [59, 78]","78 [69, 86]",0,4,52986
+partial,Verify plus random probes (B5),129/181,"62 [53, 72]","71 [62, 80]",0,11,50906
+partial,CutCheck,137/181,"0 [0, 0]","76 [67, 84]",0,7,53980
+full,No maintenance (B0),0/181,"0 [0, 0]","0 [0, 0]",0,82,0
+full,Report-trusting (B1),181/181,"86 [78, 93]","88 [81, 94]",12,0,0
+full,Answer-verified (B2),148/181,"73 [64, 81]","80 [72, 87]",2,0,390
+full,Verify-then-act (B3-act),144/181,"71 [61, 80]","80 [72, 87]",0,2,50845
+full,Verify-then-defer (B3-defer),144/181,"71 [61, 80]","80 [72, 87]",0,2,50845
+full,Verify plus re-ask (B4),138/181,"69 [59, 77]","76 [68, 84]",0,6,54180
+full,Verify plus random probes (B5),126/181,"62 [53, 71]","70 [61, 78]",0,12,52196
+full,CutCheck,135/181,"0 [0, 0]","75 [66, 83]",0,7,55260

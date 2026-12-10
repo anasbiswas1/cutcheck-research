@@ -1,0 +1,12 @@
+{
+ "thresholds": {
+  "tau_inc": {
+   "verified": 0,
+   "provisional": 0
+  },
+  "tau_cum": 0.05,
+  "coverage_minimum": 1
+ },
+ "best_simple_policy": "B4",
+ "operating_point_rule": "within 5 points of the best simple policy's containment recall"
+}

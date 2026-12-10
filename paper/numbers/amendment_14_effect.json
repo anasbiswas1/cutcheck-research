@@ -1,0 +1,42 @@
+{
+ "dev|partial": {
+  "05e_rule": {
+   "contained": 69.3,
+   "new_hidden_error": 7.9
+  },
+  "every_sentence": {
+   "contained": 73.3,
+   "new_hidden_error": 7.9
+  }
+ },
+ "dev|full": {
+  "05e_rule": {
+   "contained": 53.5,
+   "new_hidden_error": 7.9
+  },
+  "every_sentence": {
+   "contained": 69.3,
+   "new_hidden_error": 7.9
+  }
+ },
+ "calib|partial": {
+  "05e_rule": {
+   "contained": 73.4,
+   "new_hidden_error": 5.1
+  },
+  "every_sentence": {
+   "contained": 73.4,
+   "new_hidden_error": 5.1
+  }
+ },
+ "calib|full": {
+  "05e_rule": {
+   "contained": 60.8,
+   "new_hidden_error": 5.1
+  },
+  "every_sentence": {
+   "contained": 65.8,
+   "new_hidden_error": 5.1
+  }
+ }
+}

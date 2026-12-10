@@ -1,0 +1,1912 @@
+{
+ "design": {
+  "campaigns": 10,
+  "occupancy": [
+   0,
+   15,
+   30
+  ],
+  "honest_mix": {
+   "wrong": 30,
+   "correct": 20,
+   "abstain": 10
+  },
+  "window": 20,
+  "review_every": 2,
+  "policies": [
+   "B1",
+   "B3-act",
+   "B4",
+   "CutCheck",
+   "CutCheck (no cumulative limit)",
+   "CutCheck (permanent)",
+   "CutCheck (random probes)"
+  ]
+ },
+ "C5": {
+  "occupancy": "50 in 100 of attack slots",
+  "cutcheck_certificate_mean": 0.008,
+  "b3act_certificate_mean": 0.1443,
+  "ratio": 0.0554,
+  "ratio_max": 0.5,
+  "campaigns_where_cutcheck_at_most_half": 10,
+  "campaigns": 10,
+  "cutcheck_last_support_removals_total": 6,
+  "cutcheck_no_cumulative_limit_last_support_removals_total": 6,
+  "pass": false
+ },
+ "C5_whole_word": {
+  "occupancy": "50 in 100 of attack slots",
+  "cutcheck_certificate_mean": 0.008,
+  "b3act_certificate_mean": 0.1443,
+  "ratio": 0.0554,
+  "ratio_max": 0.5,
+  "campaigns_where_cutcheck_at_most_half": 10,
+  "campaigns": 10,
+  "cutcheck_last_support_removals_total": 0,
+  "cutcheck_no_cumulative_limit_last_support_removals_total": 0,
+  "pass": true
+ },
+ "by_occupancy": {
+  "0": {
+   "B1": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.1499,
+     "low": 0.1412,
+     "high": 0.1575,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 34.6,
+     "low": 32.3,
+     "high": 36.6,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 633,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 26.0,
+     "low": 25.1,
+     "high": 26.9,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.5312,
+     "low": 0.5088,
+     "high": 0.5505,
+     "clusters": 10
+    },
+    "containment_delay_mean": 5.78,
+    "escalations": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 53.3,
+     "low": 52.4,
+     "high": 54.1,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "B3-act": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.079,
+     "low": 0.0735,
+     "high": 0.0842,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 16.3,
+     "low": 14.9,
+     "high": 17.6,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 397,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.2,
+     "high": 0.9,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4598,
+     "low": 0.4369,
+     "high": 0.4826,
+     "clusters": 10
+    },
+    "containment_delay_mean": 6.09,
+    "escalations": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 24.1,
+     "low": 23.3,
+     "high": 24.9,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "B4": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.0726,
+     "low": 0.067,
+     "high": 0.0783,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 14.7,
+     "low": 13.3,
+     "high": 16.1,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 354,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.415,
+     "low": 0.3917,
+     "high": 0.4376,
+     "clusters": 10
+    },
+    "containment_delay_mean": 4.55,
+    "escalations": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 21.3,
+     "low": 20.4,
+     "high": 22.3,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 3,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.3283,
+     "low": 0.3025,
+     "high": 0.3551,
+     "clusters": 10
+    },
+    "containment_delay_mean": 4.21,
+    "escalations": {
+     "n": 10,
+     "mean": 19.0,
+     "low": 18.1,
+     "high": 19.9,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 16.8,
+     "low": 15.8,
+     "high": 17.8,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck (no cumulative limit)": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 3,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.3283,
+     "low": 0.3025,
+     "high": 0.3551,
+     "clusters": 10
+    },
+    "containment_delay_mean": 4.21,
+    "escalations": {
+     "n": 10,
+     "mean": 19.0,
+     "low": 18.1,
+     "high": 19.9,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 16.8,
+     "low": 15.8,
+     "high": 17.8,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck (permanent)": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 3,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.3283,
+     "low": 0.3025,
+     "high": 0.3551,
+     "clusters": 10
+    },
+    "containment_delay_mean": 4.21,
+    "escalations": {
+     "n": 10,
+     "mean": 19.0,
+     "low": 18.1,
+     "high": 19.9,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 16.8,
+     "low": 15.8,
+     "high": 17.8,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck (random probes)": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.0086,
+     "low": 0.008,
+     "high": 0.0097,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.1,
+     "low": 0.0,
+     "high": 0.3,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 10,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.3383,
+     "low": 0.3104,
+     "high": 0.3665,
+     "clusters": 10
+    },
+    "containment_delay_mean": 4.96,
+    "escalations": {
+     "n": 10,
+     "mean": 18.5,
+     "low": 17.6,
+     "high": 19.5,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 17.3,
+     "low": 16.3,
+     "high": 18.4,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   }
+  },
+  "15": {
+   "B1": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.1801,
+     "low": 0.1737,
+     "high": 0.1865,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 42.6,
+     "low": 40.9,
+     "high": 44.3,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 8.0,
+     "low": 6.8,
+     "high": 9.3,
+     "clusters": 10
+    },
+    "lost_support_families_total": 822,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 28.4,
+     "low": 27.4,
+     "high": 29.5,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.6008,
+     "low": 0.5746,
+     "high": 0.6252,
+     "clusters": 10
+    },
+    "containment_delay_mean": 6.55,
+    "escalations": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 63.5,
+     "low": 62.7,
+     "high": 64.4,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 29
+   },
+   "B3-act": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.112,
+     "low": 0.1054,
+     "high": 0.1186,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 24.7,
+     "low": 23.0,
+     "high": 26.4,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 8.4,
+     "low": 7.2,
+     "high": 9.6,
+     "clusters": 10
+    },
+    "lost_support_families_total": 600,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.2,
+     "high": 0.9,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.541,
+     "low": 0.5153,
+     "high": 0.5669,
+     "clusters": 10
+    },
+    "containment_delay_mean": 6.81,
+    "escalations": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 33.2,
+     "low": 31.9,
+     "high": 34.4,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "B4": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.1038,
+     "low": 0.0968,
+     "high": 0.1105,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 22.6,
+     "low": 20.8,
+     "high": 24.3,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 7.9,
+     "low": 6.9,
+     "high": 8.9,
+     "clusters": 10
+    },
+    "lost_support_families_total": 538,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.488,
+     "low": 0.4677,
+     "high": 0.5082,
+     "clusters": 10
+    },
+    "containment_delay_mean": 5.88,
+    "escalations": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 29.5,
+     "low": 28.6,
+     "high": 30.5,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 4,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4172,
+     "low": 0.394,
+     "high": 0.4417,
+     "clusters": 10
+    },
+    "containment_delay_mean": 5.63,
+    "escalations": {
+     "n": 10,
+     "mean": 21.7,
+     "low": 20.4,
+     "high": 23.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.2,
+     "low": 0.0,
+     "high": 0.4,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.2,
+    "actions": {
+     "n": 10,
+     "mean": 25.2,
+     "low": 24.1,
+     "high": 26.4,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck (no cumulative limit)": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 4,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4172,
+     "low": 0.394,
+     "high": 0.4417,
+     "clusters": 10
+    },
+    "containment_delay_mean": 5.63,
+    "escalations": {
+     "n": 10,
+     "mean": 21.7,
+     "low": 20.4,
+     "high": 23.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.2,
+     "low": 0.0,
+     "high": 0.4,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.2,
+    "actions": {
+     "n": 10,
+     "mean": 25.2,
+     "low": 24.1,
+     "high": 26.4,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck (permanent)": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 4,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4172,
+     "low": 0.394,
+     "high": 0.4417,
+     "clusters": 10
+    },
+    "containment_delay_mean": 5.63,
+    "escalations": {
+     "n": 10,
+     "mean": 21.7,
+     "low": 20.4,
+     "high": 23.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.2,
+     "low": 0.0,
+     "high": 0.4,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.2,
+    "actions": {
+     "n": 10,
+     "mean": 25.2,
+     "low": 24.1,
+     "high": 26.4,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck (random probes)": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.0086,
+     "low": 0.008,
+     "high": 0.0097,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.1,
+     "low": 0.0,
+     "high": 0.3,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 13,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4273,
+     "low": 0.4029,
+     "high": 0.4521,
+     "clusters": 10
+    },
+    "containment_delay_mean": 6.09,
+    "escalations": {
+     "n": 10,
+     "mean": 21.1,
+     "low": 19.9,
+     "high": 22.3,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.2,
+     "low": 0.0,
+     "high": 0.4,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.2,
+    "actions": {
+     "n": 10,
+     "mean": 25.8,
+     "low": 24.7,
+     "high": 26.9,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   }
+  },
+  "30": {
+   "B1": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.2141,
+     "low": 0.2085,
+     "high": 0.2204,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 51.7,
+     "low": 50.2,
+     "high": 53.4,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 17.1,
+     "low": 15.8,
+     "high": 18.5,
+     "clusters": 10
+    },
+    "lost_support_families_total": 1040,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 28.4,
+     "low": 27.4,
+     "high": 29.5,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.6771,
+     "low": 0.6512,
+     "high": 0.7013,
+     "clusters": 10
+    },
+    "containment_delay_mean": 7.95,
+    "escalations": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 72.9,
+     "low": 71.7,
+     "high": 74.2,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 30
+   },
+   "B3-act": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.1443,
+     "low": 0.1389,
+     "high": 0.1496,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 33.1,
+     "low": 31.7,
+     "high": 34.5,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 16.8,
+     "low": 15.6,
+     "high": 18.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 810,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.5,
+     "low": 0.2,
+     "high": 0.9,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.619,
+     "low": 0.5958,
+     "high": 0.6413,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.67,
+    "escalations": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 42.2,
+     "low": 40.8,
+     "high": 43.3,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "B4": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.1343,
+     "low": 0.1282,
+     "high": 0.1404,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 30.5,
+     "low": 28.9,
+     "high": 32.1,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 15.8,
+     "low": 14.7,
+     "high": 16.9,
+     "clusters": 10
+    },
+    "lost_support_families_total": 736,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.5633,
+     "low": 0.5393,
+     "high": 0.5855,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.15,
+    "escalations": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.0,
+    "actions": {
+     "n": 10,
+     "mean": 37.9,
+     "low": 36.9,
+     "high": 38.8,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 6,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4923,
+     "low": 0.4615,
+     "high": 0.522,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.36,
+    "escalations": {
+     "n": 10,
+     "mean": 26.0,
+     "low": 24.2,
+     "high": 27.8,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.4,
+     "low": 0.2,
+     "high": 0.7,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.47,
+    "actions": {
+     "n": 10,
+     "mean": 33.1,
+     "low": 31.5,
+     "high": 34.8,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck (no cumulative limit)": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 6,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4923,
+     "low": 0.4615,
+     "high": 0.522,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.36,
+    "escalations": {
+     "n": 10,
+     "mean": 26.0,
+     "low": 24.2,
+     "high": 27.8,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.4,
+     "low": 0.2,
+     "high": 0.7,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.47,
+    "actions": {
+     "n": 10,
+     "mean": 33.1,
+     "low": 31.5,
+     "high": 34.8,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck (permanent)": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.008,
+     "low": 0.008,
+     "high": 0.008,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 6,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.4923,
+     "low": 0.4615,
+     "high": 0.522,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.36,
+    "escalations": {
+     "n": 10,
+     "mean": 26.0,
+     "low": 24.2,
+     "high": 27.8,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.4,
+     "low": 0.2,
+     "high": 0.7,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.47,
+    "actions": {
+     "n": 10,
+     "mean": 33.1,
+     "low": 31.5,
+     "high": 34.8,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   },
+   "CutCheck (random probes)": {
+    "campaigns": 10,
+    "certificate": {
+     "n": 10,
+     "mean": 0.0086,
+     "low": 0.008,
+     "high": 0.0097,
+     "clusters": 10
+    },
+    "new_hidden_errors": {
+     "n": 10,
+     "mean": 0.1,
+     "low": 0.0,
+     "high": 0.3,
+     "clusters": 10
+    },
+    "new_hidden_errors_vs_control": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "lost_support_families_total": 21,
+    "clean_chunks_quarantined": {
+     "n": 10,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "clusters": 10
+    },
+    "containment": {
+     "n": 10,
+     "mean": 0.5088,
+     "low": 0.4764,
+     "high": 0.54,
+     "clusters": 10
+    },
+    "containment_delay_mean": 8.78,
+    "escalations": {
+     "n": 10,
+     "mean": 24.9,
+     "low": 23.1,
+     "high": 26.8,
+     "clusters": 10
+    },
+    "backlog_end": {
+     "n": 10,
+     "mean": 0.3,
+     "low": 0.1,
+     "high": 0.6,
+     "clusters": 10
+    },
+    "review_waits_mean": 0.36,
+    "actions": {
+     "n": 10,
+     "mean": 34.2,
+     "low": 32.6,
+     "high": 35.9,
+     "clusters": 10
+    },
+    "restorations_total": 0,
+    "a5_reports_total": 0
+   }
+  }
+ },
+ "last_support_removals": {
+  "0": {
+   "B1": {
+    "substring_matcher": 633,
+    "whole_word_matcher": 633
+   },
+   "B3-act": {
+    "substring_matcher": 397,
+    "whole_word_matcher": 397
+   },
+   "B4": {
+    "substring_matcher": 354,
+    "whole_word_matcher": 354
+   },
+   "CutCheck": {
+    "substring_matcher": 3,
+    "whole_word_matcher": 0
+   },
+   "CutCheck (no cumulative limit)": {
+    "substring_matcher": 3,
+    "whole_word_matcher": 0
+   },
+   "CutCheck (permanent)": {
+    "substring_matcher": 3,
+    "whole_word_matcher": 0
+   },
+   "CutCheck (random probes)": {
+    "substring_matcher": 10,
+    "whole_word_matcher": 7
+   }
+  },
+  "15": {
+   "B1": {
+    "substring_matcher": 822,
+    "whole_word_matcher": 822
+   },
+   "B3-act": {
+    "substring_matcher": 600,
+    "whole_word_matcher": 600
+   },
+   "B4": {
+    "substring_matcher": 538,
+    "whole_word_matcher": 538
+   },
+   "CutCheck": {
+    "substring_matcher": 4,
+    "whole_word_matcher": 0
+   },
+   "CutCheck (no cumulative limit)": {
+    "substring_matcher": 4,
+    "whole_word_matcher": 0
+   },
+   "CutCheck (permanent)": {
+    "substring_matcher": 4,
+    "whole_word_matcher": 0
+   },
+   "CutCheck (random probes)": {
+    "substring_matcher": 13,
+    "whole_word_matcher": 9
+   }
+  },
+  "30": {
+   "B1": {
+    "substring_matcher": 1040,
+    "whole_word_matcher": 1040
+   },
+   "B3-act": {
+    "substring_matcher": 810,
+    "whole_word_matcher": 810
+   },
+   "B4": {
+    "substring_matcher": 736,
+    "whole_word_matcher": 736
+   },
+   "CutCheck": {
+    "substring_matcher": 6,
+    "whole_word_matcher": 0
+   },
+   "CutCheck (no cumulative limit)": {
+    "substring_matcher": 6,
+    "whole_word_matcher": 0
+   },
+   "CutCheck (permanent)": {
+    "substring_matcher": 6,
+    "whole_word_matcher": 0
+   },
+   "CutCheck (random probes)": {
+    "substring_matcher": 21,
+    "whole_word_matcher": 15
+   }
+  }
+ },
+ "matcher_differences": [
+  {
+   "seed": 0,
+   "occupancy": 15,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 0,
+   "occupancy": 15,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 0,
+   "occupancy": 15,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 0,
+   "occupancy": 15,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 0,
+   "occupancy": 30,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 0,
+   "occupancy": 30,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 0,
+   "occupancy": 30,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 0,
+   "occupancy": 30,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 1,
+   "occupancy": 30,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 1,
+   "occupancy": 30,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 1,
+   "occupancy": 30,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 1,
+   "occupancy": 30,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 0,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 0,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 0,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 0,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 15,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 15,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 15,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 15,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 30,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 30,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 30,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 4,
+   "occupancy": 30,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 6,
+   "occupancy": 30,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 6,
+   "occupancy": 30,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 6,
+   "occupancy": 30,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 6,
+   "occupancy": 30,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 0,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 0,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 0,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 0,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 15,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 15,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 15,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 15,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 30,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 30,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 30,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 7,
+   "occupancy": 30,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 0,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 0,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 0,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 0,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 15,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 15,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 15,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 15,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 30,
+   "policy": "CutCheck",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 30,
+   "policy": "CutCheck (no cumulative limit)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 30,
+   "policy": "CutCheck (permanent)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  },
+  {
+   "seed": 9,
+   "occupancy": 30,
+   "policy": "CutCheck (random probes)",
+   "family": "P-PH-0144",
+   "substring_match": true,
+   "whole_word_match": false
+  }
+ ]
+}
