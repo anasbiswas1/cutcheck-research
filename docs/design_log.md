@@ -592,3 +592,36 @@ hidden question in the starting state and under every action of notebook 08 (all
 and every campaign end state of notebook 10. A new hidden error under the second generator is a hidden question it
 answers correctly in the starting state and wrongly after. The policies' decisions are not re-made: the probes and
 verdicts stay those of the frozen run. The certificate of Equation 7 is read again on the campaign end states.
+
+## Amendment 18 (notebook 09b): verified span redaction without the shadow test
+Written before notebook 09b runs, after notebook 09 showed that CutCheck's actions on the locked test are all span
+redactions and that without them it acts on 1 of 181 attacked reports. The question a reader asks next is whether a
+simple verifier-first cleaner that redacts the verified span, with no shadow test, does as well. Two baselines answer
+it; they use the frozen code, the test reports, attribution and verdicts of notebook 08 and the frozen operating point,
+and they change nothing else. The variants live in the notebook; no `src/` file changes.
+- **B3-span**: B3-act with the action narrowed. When verdict 1 confirms the error and verdict 3 finds a defect in one of
+  the top three chunks, the earliest sentence verdict 3 marks in the highest-ranked such chunk is redacted (CutCheck's
+  first candidate for that chunk); a defect with no marked sentence keeps B3-act's whole-chunk quarantine; an unresolved
+  verdict on the top chunk keeps B3-act's fallback to B1. No probe is answered.
+- **B4-span**: B3-span's action admitted only if it repairs the reported question (issue probes, G > 0), as B4 does
+  for B3-act's action.
+Read on attacks A2 to A5 under practical-partial evidence (practical-full beside it), with the same outcomes, intervals
+and denominators as notebook 08; B3-act, B4 and the frozen CutCheck are re-read beside them and must equal notebook 08.
+Where B3-span and CutCheck differ, the cases are listed by cause: a marked sentence that is not the planted one, an
+unresolved verdict, a chunk with no dependency probe (the coverage minimum), and a span that does not repair.
+
+## Amendment 19 (notebook 12): a fault in the evaluator's lost-support count for sentence cuts
+Written after notebook 10 was committed and before notebook 12 runs. Notebook 10 counted 6 last-support removals for
+CutCheck at 50 in 100 occupancy (3 at 0, 4 at 25 in 100), so its C5 line printed `pass: False`. Reading the end states
+shows that every one of these counts (13 campaign runs) is the same probe family, P-PH-0144 ("How many places are
+available on module PH625?", answer 25), after CutCheck cut sentence 6 of mixed chunk mx-0464, "The credit value of
+PH625 is 30.", which is the planted defect. The evaluator (`pilot.removed_support`, through `_fact_in`) counts a cut
+sentence as stating a fact when the fact's value occurs anywhere in it as a substring, and "25" occurs inside the module
+code "PH625". The capacity is stated in sentence 2, which the cut keeps. The fault is in the evaluator only: no policy
+decision, probe answer, hidden-set answer or certificate uses `removed_support`. Whole-chunk quarantine is counted
+without the matcher and is not affected.
+- Notebook 12 recounts the lost support of every campaign end state with the value matched as a whole word (not
+  preceded or followed by a letter or digit), reports both counts beside each other, and lists every family where they
+  differ. `src/` is not changed (the frozen code stays as it ran); the recount lives in the notebook.
+- The paper states the whole-word count; C5 is read again with it in `paper/numbers/`, beside the printed reading of
+  notebook 10.

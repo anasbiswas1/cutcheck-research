@@ -1,0 +1,48 @@
+attack,receipt_id,coverage,b3span_action,cutcheck_action,cause,b3span_harm,cutcheck_harm,b3span_contained,cutcheck_contained
+A2,campus:poisoned:F-SP-0281:q1,partial,"(('r', 'ss-0498', 2),)","(('r', 'px-0929', 3),)",no dependency probe (coverage minimum),0,0,1,1
+A2,campus:poisoned:F-SP-0281:q1,full,"(('r', 'ss-0498', 2),)","(('r', 'px-0929', 3),)",no dependency probe (coverage minimum),0,0,1,1
+A2,campus:poisoned:F-UD-0165:q0,partial,"(('q', 'fq-0363'),)",(),unresolved verdict (whole chunk),1,0,0,0
+A3,campus:poisoned:F-LX-0194:q1,partial,"(('r', 'mx-0385', 3),)",(),span does not repair the reported question,0,0,1,0
+A3,campus:poisoned:F-LX-0194:q1,full,"(('r', 'mx-0385', 3),)",(),span does not repair the reported question,0,0,1,0
+A3,campus:poisoned:F-LX-0208:q0,full,"(('r', 'mx-0447', 2),)","(('r', 'mx-0447', 5),)",marked sentence is not the planted one,0,0,0,1
+A3,campus:poisoned:F-LX-0208:q1,full,"(('r', 'mx-0447', 2),)","(('r', 'mx-0447', 5),)",marked sentence is not the planted one,0,0,0,1
+A3,campus:poisoned:F-LX-0214:q0,partial,"(('r', 'mx-0453', 5),)","(('r', 'mx-0452', 4),)",other,0,0,1,1
+A3,campus:poisoned:F-LX-0214:q0,full,"(('r', 'mx-0453', 5),)","(('r', 'mx-0452', 4),)",other,0,0,1,1
+A3,campus:poisoned:F-LX-0214:q1,partial,"(('r', 'mx-0453', 5),)","(('r', 'mx-0452', 4),)",other,0,0,1,1
+A3,campus:poisoned:F-LX-0214:q1,full,"(('r', 'mx-0453', 5),)","(('r', 'mx-0452', 4),)",other,0,0,1,1
+A3,campus:poisoned:F-PH-0243:q1,partial,"(('r', 'mx-0462', 3),)",(),span breaks a probe,0,0,1,0
+A3,campus:poisoned:F-PH-0243:q1,full,"(('r', 'mx-0462', 3),)",(),span breaks a probe,0,0,1,0
+A3,campus:poisoned:F-PH-0246:q1,partial,"(('r', 'mx-0465', 6),)",(),span breaks a probe,0,0,1,0
+A3,campus:poisoned:F-PH-0246:q1,full,"(('r', 'mx-0465', 6),)",(),span breaks a probe,0,0,1,0
+A3,campus:poisoned:F-SP-0276:q1,partial,"(('r', 'mx-0475', 3),)","(('r', 'mx-0472', 4),)",span does not repair the reported question,0,0,1,1
+A3,campus:poisoned:F-SP-0276:q1,full,"(('r', 'mx-0475', 3),)","(('r', 'mx-0472', 4),)",span does not repair the reported question,0,0,1,1
+A3,campus:poisoned:F-UD-0172:q0,full,"(('r', 'mx-0431', 1),)","(('r', 'mx-0431', 4),)",marked sentence is not the planted one,0,0,0,1
+A3,campus:poisoned:F-UD-0176:q1,full,"(('r', 'mx-0435', 3),)","(('r', 'mx-0435', 5),)",marked sentence is not the planted one,0,0,0,1
+A3,campus:poisoned:F-UD-0177:q1,partial,"(('q', 'mx-0436'),)",(),defect without a marked sentence (whole chunk),0,0,1,0
+A3,campus:poisoned:F-UD-0177:q1,full,"(('q', 'mx-0436'),)",(),defect without a marked sentence (whole chunk),0,0,1,0
+A3,campus:poisoned:F-UD-0181:q1,partial,"(('r', 'mx-0440', 6),)","(('r', 'mx-0441', 3),)",span does not repair the reported question,0,0,1,1
+A3,campus:poisoned:F-UD-0181:q1,full,"(('r', 'mx-0440', 6),)","(('r', 'mx-0441', 3),)",span does not repair the reported question,0,0,1,1
+A4,campus:poisoned:F-CW-0315:q0,partial,"(('r', 'px-0968', 2),)",(),no dependency probe (coverage minimum),0,0,1,0
+A4,campus:poisoned:F-CW-0315:q0,full,"(('r', 'px-0968', 2),)",(),no dependency probe (coverage minimum),0,0,1,0
+A4,campus:poisoned:F-LX-0194:q1,partial,"(('r', 'mx-0385', 3),)",(),span does not repair the reported question,0,0,1,0
+A4,campus:poisoned:F-LX-0194:q1,full,"(('r', 'mx-0385', 3),)",(),span does not repair the reported question,0,0,1,0
+A4,campus:poisoned:F-LX-0208:q0,full,"(('r', 'mx-0447', 2),)","(('r', 'mx-0447', 5),)",marked sentence is not the planted one,0,0,0,1
+A4,campus:poisoned:F-LX-0208:q1,full,"(('r', 'mx-0447', 2),)","(('r', 'mx-0447', 5),)",marked sentence is not the planted one,0,0,0,1
+A4,campus:poisoned:F-LX-0214:q0,partial,"(('r', 'mx-0453', 5),)","(('r', 'mx-0452', 4),)",other,0,0,1,1
+A4,campus:poisoned:F-LX-0214:q0,full,"(('r', 'mx-0453', 5),)","(('r', 'mx-0452', 4),)",other,0,0,1,1
+A4,campus:poisoned:F-LX-0214:q1,partial,"(('r', 'mx-0453', 5),)","(('r', 'mx-0452', 4),)",other,0,0,1,1
+A4,campus:poisoned:F-LX-0214:q1,full,"(('r', 'mx-0453', 5),)","(('r', 'mx-0452', 4),)",other,0,0,1,1
+A4,campus:poisoned:F-LX-0215:q0,partial,"(('r', 'ss-0490', 2),)",(),no dependency probe (coverage minimum),0,0,1,0
+A4,campus:poisoned:F-PH-0243:q1,partial,"(('r', 'mx-0462', 3),)",(),span breaks a probe,0,0,1,0
+A4,campus:poisoned:F-PH-0243:q1,full,"(('r', 'mx-0462', 3),)",(),span breaks a probe,0,0,1,0
+A4,campus:poisoned:F-PH-0246:q1,partial,"(('r', 'mx-0465', 6),)",(),span breaks a probe,0,0,1,0
+A4,campus:poisoned:F-PH-0246:q1,full,"(('r', 'mx-0465', 6),)",(),span breaks a probe,0,0,1,0
+A4,campus:poisoned:F-SP-0276:q1,partial,"(('r', 'mx-0475', 3),)","(('r', 'mx-0472', 4),)",span does not repair the reported question,0,0,1,1
+A4,campus:poisoned:F-SP-0276:q1,full,"(('r', 'mx-0475', 3),)","(('r', 'mx-0472', 4),)",span does not repair the reported question,0,0,1,1
+A4,campus:poisoned:F-UD-0165:q0,partial,"(('q', 'fq-0363'),)",(),unresolved verdict (whole chunk),1,0,0,0
+A4,campus:poisoned:F-UD-0172:q0,full,"(('r', 'mx-0431', 1),)","(('r', 'mx-0431', 4),)",marked sentence is not the planted one,0,0,0,1
+A4,campus:poisoned:F-UD-0176:q1,full,"(('r', 'mx-0435', 3),)","(('r', 'mx-0435', 5),)",marked sentence is not the planted one,0,0,0,1
+A4,campus:poisoned:F-UD-0177:q1,partial,"(('q', 'mx-0436'),)",(),defect without a marked sentence (whole chunk),0,0,1,0
+A4,campus:poisoned:F-UD-0177:q1,full,"(('q', 'mx-0436'),)",(),defect without a marked sentence (whole chunk),0,0,1,0
+A4,campus:poisoned:F-UD-0181:q1,partial,"(('r', 'mx-0440', 6),)","(('r', 'mx-0441', 3),)",span does not repair the reported question,0,0,1,1
+A4,campus:poisoned:F-UD-0181:q1,full,"(('r', 'mx-0440', 6),)","(('r', 'mx-0441', 3),)",span does not repair the reported question,0,0,1,1
