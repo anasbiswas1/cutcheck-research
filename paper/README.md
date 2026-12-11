@@ -12,6 +12,7 @@ Written by notebook 12 from the committed reports; no model call.
 - figures/fig6_campaigns.png
 - figures/fig7_second_generator.png
 - figures/fig8_calibration_grid.png
+- figures/fig9_verifier_errors.png
 
 ## Numbers
 
@@ -33,5 +34,7 @@ Written by notebook 12 from the committed reports; no model call.
 - numbers/table_ablations.csv
 - numbers/table_campaigns.csv
 - numbers/table_locked_test.csv
+- numbers/table_verifier_errors.csv
 - numbers/verified_span.json
+- numbers/verifier_errors.json
 - numbers/verifier_test.json

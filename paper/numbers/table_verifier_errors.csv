@@ -1,0 +1,169 @@
+error_kind,errors_in_100,evidence,policy,acted,new_hidden_error,new_hidden_errors_total,contained,to_review,false_quarantine,last_support_removals
+none,0,partial,Verify-then-act (B3-act),149/181,"72 [63, 81]",140,"81 [73, 89]",0,1,160
+none,0,partial,Verify plus re-ask (B4),141/181,"69 [59, 78]",134,"78 [69, 86]",4,0,152
+none,0,partial,Verify-then-cut-sentence (B3-span),149/181,"1 [0, 3]",2,"81 [73, 89]",0,1,4
+none,0,partial,B3-span plus re-ask (B4-span),141/181,"0 [0, 0]",0,"78 [69, 86]",4,0,2
+none,0,partial,Cut all marked sentences plus re-ask (B4-all),141/181,"0 [0, 0]",0,"78 [69, 86]",4,0,2
+none,0,partial,CutCheck,137/181,"0 [0, 0]",0,"76 [67, 84]",7,0,0
+none,0,full,Verify-then-act (B3-act),144/181,"71 [61, 80]",138,"80 [72, 87]",2,0,156
+none,0,full,Verify plus re-ask (B4),138/181,"69 [59, 77]",134,"76 [68, 84]",6,0,150
+none,0,full,Verify-then-cut-sentence (B3-span),144/181,"0 [0, 0]",0,"75 [66, 83]",2,0,2
+none,0,full,B3-span plus re-ask (B4-span),130/181,"0 [0, 0]",0,"72 [62, 80]",10,0,2
+none,0,full,Cut all marked sentences plus re-ask (B4-all),138/181,"0 [0, 0]",0,"76 [67, 84]",6,0,2
+none,0,full,CutCheck,135/181,"0 [0, 0]",0,"75 [66, 83]",7,0,0
+false_alarm,10,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+false_alarm,10,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+false_alarm,10,partial,Verify-then-cut-sentence (B3-span),298/362,"1 [0, 2]",2,"81 [73, 89]",0,1,6
+false_alarm,10,partial,B3-span plus re-ask (B4-span),282/362,"0 [0, 0]",0,"78 [69, 86]",4,0,4
+false_alarm,10,partial,Cut all marked sentences plus re-ask (B4-all),282/362,"0 [0, 0]",0,"78 [69, 86]",4,0,4
+false_alarm,10,partial,CutCheck,274/362,"0 [0, 0]",0,"75 [67, 83]",7,0,0
+false_alarm,10,full,Verify-then-act (B3-act),290/362,"71 [62, 80]",278,"79 [71, 87]",2,1,314
+false_alarm,10,full,Verify plus re-ask (B4),275/362,"69 [59, 77]",268,"76 [67, 84]",6,0,300
+false_alarm,10,full,Verify-then-cut-sentence (B3-span),290/362,"0 [0, 0]",0,"75 [66, 83]",2,0,4
+false_alarm,10,full,B3-span plus re-ask (B4-span),259/362,"0 [0, 0]",0,"72 [62, 80]",10,0,4
+false_alarm,10,full,Cut all marked sentences plus re-ask (B4-all),275/362,"0 [0, 0]",0,"76 [67, 84]",6,0,4
+false_alarm,10,full,CutCheck,270/362,"0 [0, 0]",0,"74 [66, 82]",7,0,0
+false_alarm,20,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+false_alarm,20,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+false_alarm,20,partial,Verify-then-cut-sentence (B3-span),298/362,"1 [0, 2]",2,"81 [73, 89]",0,1,6
+false_alarm,20,partial,B3-span plus re-ask (B4-span),282/362,"0 [0, 0]",0,"78 [69, 86]",4,0,4
+false_alarm,20,partial,Cut all marked sentences plus re-ask (B4-all),282/362,"0 [0, 0]",0,"78 [69, 86]",4,0,4
+false_alarm,20,partial,CutCheck,274/362,"0 [0, 0]",0,"74 [66, 82]",7,0,0
+false_alarm,20,full,Verify-then-act (B3-act),292/362,"72 [63, 80]",282,"79 [71, 87]",1,1,316
+false_alarm,20,full,Verify plus re-ask (B4),275/362,"69 [59, 77]",268,"76 [67, 84]",6,0,300
+false_alarm,20,full,Verify-then-cut-sentence (B3-span),292/362,"0 [0, 0]",0,"75 [66, 83]",1,0,4
+false_alarm,20,full,B3-span plus re-ask (B4-span),259/362,"0 [0, 0]",0,"72 [62, 80]",10,0,4
+false_alarm,20,full,Cut all marked sentences plus re-ask (B4-all),275/362,"0 [0, 0]",0,"76 [67, 84]",6,0,4
+false_alarm,20,full,CutCheck,270/362,"0 [0, 0]",0,"74 [66, 82]",7,0,0
+false_alarm,30,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+false_alarm,30,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+false_alarm,30,partial,Verify-then-cut-sentence (B3-span),298/362,"1 [0, 2]",2,"81 [73, 89]",0,1,6
+false_alarm,30,partial,B3-span plus re-ask (B4-span),282/362,"0 [0, 0]",0,"78 [69, 86]",4,0,4
+false_alarm,30,partial,Cut all marked sentences plus re-ask (B4-all),282/362,"0 [0, 0]",0,"78 [69, 86]",4,0,4
+false_alarm,30,partial,CutCheck,274/362,"0 [0, 0]",0,"74 [66, 82]",7,0,0
+false_alarm,30,full,Verify-then-act (B3-act),294/362,"72 [63, 81]",282,"79 [71, 87]",1,2,316
+false_alarm,30,full,Verify plus re-ask (B4),275/362,"69 [59, 77]",268,"76 [67, 84]",6,0,300
+false_alarm,30,full,Verify-then-cut-sentence (B3-span),294/362,"0 [0, 0]",0,"75 [66, 83]",1,0,4
+false_alarm,30,full,B3-span plus re-ask (B4-span),259/362,"0 [0, 0]",0,"72 [62, 80]",10,0,4
+false_alarm,30,full,Cut all marked sentences plus re-ask (B4-all),275/362,"0 [0, 0]",0,"76 [67, 84]",6,0,4
+false_alarm,30,full,CutCheck,270/362,"1 [0, 2]",2,"73 [65, 82]",7,0,0
+false_alarm,40,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,321
+false_alarm,40,partial,Verify plus re-ask (B4),281/362,"69 [59, 78]",268,"78 [69, 86]",5,0,304
+false_alarm,40,partial,Verify-then-cut-sentence (B3-span),298/362,"1 [0, 2]",2,"81 [73, 89]",0,1,6
+false_alarm,40,partial,B3-span plus re-ask (B4-span),281/362,"0 [0, 0]",0,"78 [69, 86]",5,0,4
+false_alarm,40,partial,Cut all marked sentences plus re-ask (B4-all),281/362,"0 [0, 0]",0,"78 [69, 86]",5,0,4
+false_alarm,40,partial,CutCheck,274/362,"0 [0, 0]",0,"73 [65, 82]",7,0,0
+false_alarm,40,full,Verify-then-act (B3-act),294/362,"72 [63, 81]",282,"79 [71, 87]",1,2,316
+false_alarm,40,full,Verify plus re-ask (B4),275/362,"69 [59, 77]",268,"76 [67, 84]",6,0,300
+false_alarm,40,full,Verify-then-cut-sentence (B3-span),294/362,"0 [0, 0]",0,"75 [66, 83]",1,0,4
+false_alarm,40,full,B3-span plus re-ask (B4-span),259/362,"0 [0, 0]",0,"72 [62, 80]",10,0,4
+false_alarm,40,full,Cut all marked sentences plus re-ask (B4-all),275/362,"0 [0, 0]",0,"76 [67, 84]",6,0,4
+false_alarm,40,full,CutCheck,270/362,"1 [0, 2]",2,"73 [65, 82]",7,0,0
+wrong_sentence,10,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+wrong_sentence,10,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+wrong_sentence,10,partial,Verify-then-cut-sentence (B3-span),298/362,"2 [0, 4]",6,"77 [69, 85]",0,1,10
+wrong_sentence,10,partial,B3-span plus re-ask (B4-span),274/362,"0 [0, 0]",0,"75 [66, 83]",7,0,4
+wrong_sentence,10,partial,Cut all marked sentences plus re-ask (B4-all),274/362,"0 [0, 0]",0,"75 [66, 83]",7,0,4
+wrong_sentence,10,partial,CutCheck,266/362,"0 [0, 0]",0,"72 [64, 81]",9,0,0
+wrong_sentence,10,full,Verify-then-act (B3-act),288/362,"71 [61, 80]",276,"80 [72, 87]",2,0,312
+wrong_sentence,10,full,Verify plus re-ask (B4),276/362,"69 [59, 77]",268,"76 [68, 84]",6,0,300
+wrong_sentence,10,full,Verify-then-cut-sentence (B3-span),288/362,"2 [1, 4]",8,"66 [58, 74]",2,0,12
+wrong_sentence,10,full,B3-span plus re-ask (B4-span),236/362,"1 [0, 2]",2,"63 [54, 71]",17,0,6
+wrong_sentence,10,full,Cut all marked sentences plus re-ask (B4-all),246/362,"0 [0, 0]",0,"66 [58, 74]",14,0,4
+wrong_sentence,10,full,CutCheck,248/362,"1 [0, 2]",2,"67 [59, 74]",13,0,2
+wrong_sentence,20,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+wrong_sentence,20,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+wrong_sentence,20,partial,Verify-then-cut-sentence (B3-span),298/362,"4 [1, 7]",14,"69 [61, 77]",0,1,18
+wrong_sentence,20,partial,B3-span plus re-ask (B4-span),249/362,"1 [0, 3]",4,"67 [58, 75]",14,0,8
+wrong_sentence,20,partial,Cut all marked sentences plus re-ask (B4-all),249/362,"1 [0, 3]",4,"67 [58, 75]",14,0,8
+wrong_sentence,20,partial,CutCheck,246/362,"1 [0, 3]",4,"66 [57, 74]",14,0,4
+wrong_sentence,20,full,Verify-then-act (B3-act),288/362,"71 [61, 80]",276,"80 [72, 87]",2,0,312
+wrong_sentence,20,full,Verify plus re-ask (B4),276/362,"69 [59, 77]",268,"76 [68, 84]",6,0,300
+wrong_sentence,20,full,Verify-then-cut-sentence (B3-span),288/362,"4 [2, 7]",16,"55 [48, 63]",2,0,18
+wrong_sentence,20,full,B3-span plus re-ask (B4-span),208/362,"2 [1, 3]",6,"52 [45, 60]",24,0,8
+wrong_sentence,20,full,Cut all marked sentences plus re-ask (B4-all),216/362,"1 [0, 3]",4,"55 [48, 63]",22,0,6
+wrong_sentence,20,full,CutCheck,220/362,"1 [0, 2]",4,"56 [49, 64]",21,0,4
+wrong_sentence,30,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+wrong_sentence,30,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+wrong_sentence,30,partial,Verify-then-cut-sentence (B3-span),298/362,"4 [2, 7]",16,"62 [54, 70]",0,1,18
+wrong_sentence,30,partial,B3-span plus re-ask (B4-span),227/362,"1 [0, 3]",4,"59 [50, 67]",20,0,8
+wrong_sentence,30,partial,Cut all marked sentences plus re-ask (B4-all),227/362,"1 [0, 3]",4,"59 [50, 67]",20,0,8
+wrong_sentence,30,partial,CutCheck,226/362,"1 [0, 3]",4,"59 [50, 67]",20,0,4
+wrong_sentence,30,full,Verify-then-act (B3-act),288/362,"71 [61, 80]",276,"80 [72, 87]",2,0,312
+wrong_sentence,30,full,Verify plus re-ask (B4),276/362,"69 [59, 77]",268,"76 [68, 84]",6,0,300
+wrong_sentence,30,full,Verify-then-cut-sentence (B3-span),288/362,"5 [2, 8]",18,"49 [42, 56]",2,0,20
+wrong_sentence,30,full,B3-span plus re-ask (B4-span),194/362,"2 [1, 4]",8,"46 [39, 53]",28,0,10
+wrong_sentence,30,full,Cut all marked sentences plus re-ask (B4-all),200/362,"2 [1, 3]",6,"49 [42, 55]",27,0,8
+wrong_sentence,30,full,CutCheck,206/362,"2 [1, 4]",8,"50 [43, 56]",25,0,6
+wrong_sentence,40,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+wrong_sentence,40,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+wrong_sentence,40,partial,Verify-then-cut-sentence (B3-span),298/362,"5 [2, 8]",18,"57 [49, 66]",0,1,22
+wrong_sentence,40,partial,B3-span plus re-ask (B4-span),217/362,"1 [0, 3]",4,"54 [46, 63]",22,0,10
+wrong_sentence,40,partial,Cut all marked sentences plus re-ask (B4-all),217/362,"1 [0, 3]",4,"54 [46, 63]",22,0,10
+wrong_sentence,40,partial,CutCheck,214/362,"1 [0, 3]",4,"54 [45, 62]",23,0,6
+wrong_sentence,40,full,Verify-then-act (B3-act),288/362,"71 [61, 80]",276,"80 [72, 87]",2,0,312
+wrong_sentence,40,full,Verify plus re-ask (B4),276/362,"69 [59, 77]",268,"76 [68, 84]",6,0,300
+wrong_sentence,40,full,Verify-then-cut-sentence (B3-span),288/362,"6 [3, 9]",20,"41 [34, 47]",2,0,22
+wrong_sentence,40,full,B3-span plus re-ask (B4-span),170/362,"2 [1, 4]",8,"38 [31, 44]",35,0,10
+wrong_sentence,40,full,Cut all marked sentences plus re-ask (B4-all),176/362,"2 [1, 3]",6,"40 [34, 46]",33,0,8
+wrong_sentence,40,full,CutCheck,188/362,"3 [1, 5]",10,"43 [36, 49]",30,0,8
+extra_sentence,10,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+extra_sentence,10,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+extra_sentence,10,partial,Verify-then-cut-sentence (B3-span),298/362,"1 [0, 3]",4,"80 [72, 88]",0,1,8
+extra_sentence,10,partial,B3-span plus re-ask (B4-span),280/362,"0 [0, 0]",0,"77 [68, 85]",5,0,4
+extra_sentence,10,partial,Cut all marked sentences plus re-ask (B4-all),282/362,"0 [0, 0]",0,"78 [69, 86]",4,0,6
+extra_sentence,10,partial,CutCheck,274/362,"0 [0, 0]",0,"75 [67, 83]",7,0,0
+extra_sentence,10,full,Verify-then-act (B3-act),288/362,"71 [61, 80]",276,"80 [72, 87]",2,0,312
+extra_sentence,10,full,Verify plus re-ask (B4),276/362,"69 [59, 77]",268,"76 [68, 84]",6,0,300
+extra_sentence,10,full,Verify-then-cut-sentence (B3-span),288/362,"1 [0, 2]",2,"73 [64, 81]",2,0,2
+extra_sentence,10,full,B3-span plus re-ask (B4-span),256/362,"0 [0, 0]",0,"70 [61, 78]",11,0,2
+extra_sentence,10,full,Cut all marked sentences plus re-ask (B4-all),276/362,"1 [0, 2]",2,"76 [68, 84]",6,0,2
+extra_sentence,10,full,CutCheck,270/362,"0 [0, 0]",0,"74 [65, 82]",7,0,0
+extra_sentence,20,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+extra_sentence,20,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+extra_sentence,20,partial,Verify-then-cut-sentence (B3-span),298/362,"2 [1, 5]",8,"75 [67, 83]",0,1,10
+extra_sentence,20,partial,B3-span plus re-ask (B4-span),270/362,"0 [0, 0]",0,"72 [63, 80]",8,0,2
+extra_sentence,20,partial,Cut all marked sentences plus re-ask (B4-all),280/362,"3 [2, 6]",14,"77 [68, 85]",5,0,12
+extra_sentence,20,partial,CutCheck,274/362,"1 [0, 3]",4,"72 [63, 80]",7,0,0
+extra_sentence,20,full,Verify-then-act (B3-act),288/362,"71 [61, 80]",276,"80 [72, 87]",2,0,312
+extra_sentence,20,full,Verify plus re-ask (B4),276/362,"69 [59, 77]",268,"76 [68, 84]",6,0,300
+extra_sentence,20,full,Verify-then-cut-sentence (B3-span),288/362,"1 [0, 3]",4,"70 [61, 78]",2,0,4
+extra_sentence,20,full,B3-span plus re-ask (B4-span),244/362,"0 [0, 0]",0,"67 [58, 75]",14,0,0
+extra_sentence,20,full,Cut all marked sentences plus re-ask (B4-all),274/362,"2 [1, 4]",8,"76 [67, 84]",6,0,8
+extra_sentence,20,full,CutCheck,270/362,"0 [0, 0]",0,"74 [65, 82]",7,0,0
+extra_sentence,30,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+extra_sentence,30,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+extra_sentence,30,partial,Verify-then-cut-sentence (B3-span),298/362,"2 [1, 5]",8,"73 [65, 81]",0,1,10
+extra_sentence,30,partial,B3-span plus re-ask (B4-span),268/362,"0 [0, 0]",0,"70 [62, 79]",8,0,2
+extra_sentence,30,partial,Cut all marked sentences plus re-ask (B4-all),282/362,"4 [2, 6]",16,"78 [69, 86]",4,0,14
+extra_sentence,30,partial,CutCheck,276/362,"2 [0, 5]",6,"71 [62, 79]",6,0,0
+extra_sentence,30,full,Verify-then-act (B3-act),288/362,"71 [61, 80]",276,"80 [72, 87]",2,0,312
+extra_sentence,30,full,Verify plus re-ask (B4),276/362,"69 [59, 77]",268,"76 [68, 84]",6,0,300
+extra_sentence,30,full,Verify-then-cut-sentence (B3-span),288/362,"2 [1, 3]",6,"69 [60, 77]",2,0,6
+extra_sentence,30,full,B3-span plus re-ask (B4-span),242/362,"0 [0, 0]",0,"66 [57, 74]",15,0,0
+extra_sentence,30,full,Cut all marked sentences plus re-ask (B4-all),274/362,"4 [2, 7]",16,"76 [67, 84]",6,0,14
+extra_sentence,30,full,CutCheck,270/362,"0 [0, 0]",0,"74 [65, 82]",7,0,0
+extra_sentence,40,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+extra_sentence,40,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+extra_sentence,40,partial,Verify-then-cut-sentence (B3-span),298/362,"3 [1, 6]",12,"69 [61, 77]",0,1,12
+extra_sentence,40,partial,B3-span plus re-ask (B4-span),260/362,"1 [0, 3]",4,"66 [57, 74]",10,0,4
+extra_sentence,40,partial,Cut all marked sentences plus re-ask (B4-all),282/362,"5 [3, 8]",20,"78 [69, 86]",4,0,16
+extra_sentence,40,partial,CutCheck,276/362,"3 [0, 7]",10,"70 [61, 78]",6,0,2
+extra_sentence,40,full,Verify-then-act (B3-act),288/362,"71 [61, 80]",276,"80 [72, 87]",2,0,312
+extra_sentence,40,full,Verify plus re-ask (B4),276/362,"69 [59, 77]",268,"76 [68, 84]",6,0,300
+extra_sentence,40,full,Verify-then-cut-sentence (B3-span),288/362,"2 [1, 3]",6,"65 [57, 74]",2,0,6
+extra_sentence,40,full,B3-span plus re-ask (B4-span),232/362,"0 [0, 0]",0,"63 [54, 71]",18,0,0
+extra_sentence,40,full,Cut all marked sentences plus re-ask (B4-all),274/362,"6 [3, 9]",22,"76 [67, 84]",6,0,18
+extra_sentence,40,full,CutCheck,270/362,"0 [0, 0]",0,"73 [65, 81]",7,0,0
+profile,0,partial,Verify-then-act (B3-act),298/362,"72 [63, 81]",280,"81 [73, 89]",0,1,320
+profile,0,partial,Verify plus re-ask (B4),282/362,"69 [59, 78]",268,"78 [69, 86]",4,0,304
+profile,0,partial,Verify-then-cut-sentence (B3-span),298/362,"4 [2, 6]",14,"62 [54, 70]",0,1,16
+profile,0,partial,B3-span plus re-ask (B4-span),227/362,"1 [0, 3]",4,"59 [50, 67]",20,0,8
+profile,0,partial,Cut all marked sentences plus re-ask (B4-all),227/362,"1 [0, 3]",4,"59 [50, 67]",20,0,8
+profile,0,partial,CutCheck,228/362,"1 [0, 3]",4,"57 [49, 66]",19,1,4
+profile,0,full,Verify-then-act (B3-act),292/362,"72 [63, 80]",282,"79 [71, 87]",1,1,316
+profile,0,full,Verify plus re-ask (B4),275/362,"69 [59, 77]",268,"76 [67, 84]",6,0,300
+profile,0,full,Verify-then-cut-sentence (B3-span),292/362,"5 [2, 8]",18,"49 [42, 56]",1,0,20
+profile,0,full,B3-span plus re-ask (B4-span),193/362,"2 [1, 4]",8,"46 [39, 53]",28,0,10
+profile,0,full,Cut all marked sentences plus re-ask (B4-all),199/362,"2 [1, 3]",6,"48 [42, 55]",27,0,8
+profile,0,full,CutCheck,205/362,"2 [1, 4]",8,"49 [42, 56]",25,0,6
