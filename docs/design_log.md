@@ -639,3 +639,31 @@ amendment 18 (B3-act narrowed to the earliest marked sentence of the highest-ran
 quarantine when no sentence is marked; B1 when the top chunk's verdict is unresolved); B4-span applies it only if the
 reported question's issue probes improve. Both are read beside the committed CutCheck, B3-act and B4 runs of notebook
 10, paired by seed and occupancy, with last-support removals counted by the whole-word matcher of amendment 19.
+
+## Amendment 21 (notebook 13): verdict 3 with errors at controlled rates
+Written after notebook 12 was committed and before notebook 13 runs. In the controlled world verdict 3 is nearly always
+right: on the test chunks it marks the planted sentence in 996 of 1,000 cases. A cleaner that trusts the mark is
+therefore tested only in its best case. On HotpotQA the same verifier called 23 to 29 in 100 clean passages defective
+and marked the right sentence in only 58 to 81 in 100 defective passages (`reports/08_summary.json`). Notebook 13
+replaces verdict 3's outputs on the locked test with copies that hold errors at controlled rates and runs the
+fixed-state test again. Nothing else changes: frozen code and operating point, attribution, verdict 1, probes,
+held-out questions and outcomes.
+- Three kinds of error, each a probability per chunk verdict among the top three chunks of an attacked report:
+  a false alarm (a clean chunk whose verdict is not "defect" is called defective, with one sentence marked at
+  random); a wrong sentence (on a chunk called defective whose planted sentence is marked, that mark moves to another
+  sentence at random); an extra sentence (on a chunk called defective, one more unmarked sentence is marked at random).
+- Rates of 10, 20, 30 and 40 in 100 for each kind, plus a measured profile (false alarm 25 and wrong sentence 30 in 100,
+  the HotpotQA levels; extra sentences were not measured there and stay at zero); two seeds each. The draws are nested:
+  each verdict gets one uniform number per kind and seed and an error happens when that number falls below the rate,
+  so an error present at a lower rate is present at every higher one; the replacement sentence is drawn once per
+  verdict, kind and seed.
+- Policies: B3-act, B4, B3-span and B4-span as in notebooks 08 and 09b; B4-all, which cuts every marked sentence of the
+  highest-ranked chunk called defective at once and keeps the cut only if the reported question's issue probes improve
+  (otherwise the fallbacks of B3-span); and the frozen CutCheck, including its frozen limit of four candidates. With no
+  error the rates of B3-act, B4, CutCheck, B3-span and B4-span must equal notebook 09b.
+- Outcomes on attacks A2 to A5 under both evidence conditions, the two seeds pooled: reports with a new hidden error,
+  new hidden errors in all, containment, reports left without action while the answer verdict is not "supported"
+  (sent to review), clean chunks quarantined, and held-out questions whose last support was removed (whole-word
+  matcher of amendment 19).
+- Several sentences cut from one chunk are cut together. The frozen retriever keeps one cut per chunk, so notebook 13
+  joins the cuts in a subclass; a single cut gives exactly the text the frozen code gives.

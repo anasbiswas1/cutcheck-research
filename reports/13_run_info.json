@@ -1,0 +1,52 @@
+{
+  "card": {
+    "gpu": "Tesla T4",
+    "capability": "7.5",
+    "memory_gib": 14.56
+  },
+  "versions": {
+    "vllm": "0.35.0",
+    "torch": "2.14.0",
+    "transformers": "5.24.1",
+    "sentence-transformers": "5.7.0",
+    "openai": "2.54.0",
+    "scikit-learn": "1.6.1"
+  },
+  "kernel": [],
+  "kv": {
+    "kv_tokens": 101376,
+    "max_len": 4096,
+    "concurrency": 24.75
+  },
+  "generator_calls": {
+    "requested": 6021,
+    "served": 1939,
+    "generated": 4082,
+    "request_errors": 0,
+    "prompt_tokens": 3311053,
+    "completion_tokens": 63492,
+    "seconds": 73334.68399999988
+  },
+  "store": {
+    "in_memory": 68025,
+    "old_layout_files": 29285,
+    "unwritten": 0,
+    "shards_written": 9
+  },
+  "seconds": {
+    "install": 155,
+    "prep": 15,
+    "corrupt": 1,
+    "plans": 59,
+    "generator": 2643
+  },
+  "servers_started": {
+    "qwen": true
+  },
+  "starting_state_mismatches": 0,
+  "answers_needed": 6021,
+  "distinct_actions": 686,
+  "frozen_code_checked": true,
+  "total_seconds": 2981,
+  "offline_dry_run": false
+}
