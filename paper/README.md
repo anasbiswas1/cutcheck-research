@@ -38,3 +38,4 @@ Written by notebook 12 from the committed reports; no model call.
 - numbers/verified_span.json
 - numbers/verifier_errors.json
 - numbers/verifier_test.json
+- numbers/zero_count_upper_limit.json

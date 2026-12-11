@@ -1,0 +1,7 @@
+{
+ "level": "90% two-sided, exact (Clopper-Pearson)",
+ "families": 65,
+ "pairs": 181,
+ "upper_in_100_by_family": 4.5,
+ "upper_in_100_by_pair": 1.6
+}
