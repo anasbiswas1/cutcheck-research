@@ -10,6 +10,7 @@ Written by notebook 12 from the committed reports; no model call.
 - figures/fig4_harm_by_kind.png
 - figures/fig5_ablations.png
 - figures/fig6_campaigns.png
+- figures/fig6c_campaigns_certificate.png
 - figures/fig7_second_generator.png
 - figures/fig8_calibration_grid.png
 - figures/fig9_verifier_errors.png
